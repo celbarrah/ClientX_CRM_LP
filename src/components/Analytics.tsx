@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Script from "next/script";
 import { captureAttribution } from "@/lib/attribution";
+import { captureFunnelAttribution } from "@/lib/funnel";
 
 // IDs are injected into inline scripts, so only allow their expected characters.
 const clean = (v?: string) => v?.trim().replace(/[^A-Za-z0-9-]/g, "") || undefined;
@@ -19,6 +20,7 @@ const isGTM = GOOGLE_TAG_ID?.startsWith("GTM-");
 export function Analytics() {
   useEffect(() => {
     captureAttribution();
+    captureFunnelAttribution(); // same campaign parameters, kept for the landing funnels (brief webhook payload)
   }, []);
 
   return (

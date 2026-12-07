@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { detectCountry } from "@/lib/geo";
 
 /* LeadConnector chat bubble, chosen by visitor location (IP, see lib/geo): a dedicated widget for Morocco,
