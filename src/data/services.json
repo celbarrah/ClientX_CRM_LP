@@ -1,0 +1,423 @@
+[
+ {
+  "slug": "strategie-dacquisition",
+  "title": "Stratégie d’acquisition",
+  "blurb": "Nous créons des stratégies de rendez-vous basées sur votre offre, votre zone et vos objectifs business.",
+  "services": [
+   {
+    "slug": "cadrage-des-objectifs-kpis",
+    "title": "Cadrage des objectifs & KPIs",
+    "lead": "Définir ce qui est atteignable avant d’investir",
+    "points": [
+     "Aligner investissement et retour",
+     "Suivre ce qui compte vraiment"
+    ],
+    "sections": [
+     {
+      "h": "Piloter",
+      "paras": [
+       "Sans indicateurs clairs, aucune performance durable",
+       "Tournages agiles ou productions haut de gamme : spots TV, interviews, capsules réseaux, packshots produits. Des formats adaptés à chaque canal, tournés en studio ou sur site",
+       "Animations sur mesure pour donner vie à vos idées, capter l’attention et renforcer la mémorisation"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "diagnostic-dacquisition",
+    "title": "Diagnostic d’acquisition",
+    "lead": "Analysez votre marché, votre zone et votre offre pour identifier ce qui peut réellement générer des leads et des opportunités business",
+    "points": [
+     "Identifier la demande réelle, la concurrence et le potentiel local d’acquisition",
+     "Évaluer la clarté de votre offre et sa capacité à déclencher une action (appel, lead, contact)",
+     "Déterminer les canaux les plus pertinents pour générer des opportunités (ads, social, search, inbound)",
+     "Aligner génération de leads, traitement et parcours de conversion selon votre organisation commerciale",
+     "Diagnostics d’acquisition réalisés (B2C, local, réseaux)",
+     "Leads générés, opportunités créées et parcours de conversion optimisés"
+    ],
+    "sections": [
+     {
+      "h": "Identifier le potentiel réel",
+      "paras": [
+       "Construisez une stratégie d’acquisition basée sur des données concrètes, un marché réel et des objectifs atteignables, avant toute activation",
+       "Nous structurons votre plateforme de marque pour qu’elle soit lisible, alignée, différenciante et activable sur tous vos supports de communication",
+       "Nous révélons l’histoire, les valeurs et la mission de votre marque à travers un storytelling structuré et une architecture claire, fondée sur vos ambitions"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "messages-offres-orientes-action",
+    "title": "Messages & offres orientés action",
+    "lead": "Clarifier votre discours pour déclencher une action immédiate",
+    "points": [
+     "Compréhensible en quelques secondes",
+     "Parler du vrai problème client",
+     "Pas de jargon, pas de flou",
+     "Un message ≠ un format unique"
+    ],
+    "sections": [
+     {
+      "h": "Déclencher",
+      "paras": [
+       "Un bon message ne fait pas réfléchir, il fait agir",
+       "Déploiement simultané Branding, Digital, Influence et Activation terrain pour maximiser la portée",
+       "Gestion intégrée des campagnes online, offline, social, CRM et médias"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "structuration-de-tunnel",
+    "title": "Structuration de tunnel",
+    "lead": "Transformer un lead généré en opportunité réellement exploitable",
+    "points": [
+     "Définir chaque étape entre lead et client",
+     "Limiter les pertes liées au délai",
+     "Qui traite quoi, quand et comment",
+     "Identifier où la conversion casse"
+    ],
+    "sections": [
+     {
+      "h": "Structurer",
+      "paras": [
+       "Un bon tunnel ne dépend pas du volume de leads, mais de la façon dont ils sont traités",
+       "Des récits stratégiques pour affirmer votre positionnement et enrichir vos prises de parole",
+       "Contenus ciblés pour capter l’attention et nourrir la relation avec vos audiences"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "contenus-ugc-terrain",
+  "title": "Contenus UGC & terrain",
+  "blurb": "Nous produisons des contenus réels, tournés chez vous, pensés pour la publicité et la conversion.",
+  "services": [
+   {
+    "slug": "contenu-social-videos-courtes",
+    "title": "Contenu social & vidéos courtes",
+    "lead": "Créer des contenus réels qui inspirent confiance",
+    "points": [
+     "Dans votre environnement réel",
+     "Clients, équipes, lieux réels",
+     "Formats directement exploitables",
+     "Un tournage, plusieurs leviers",
+     "Vidéos terrain produites et exploitées en ads"
+    ],
+    "sections": [
+     {
+      "h": "Crédibiliser",
+      "paras": [
+       "La confiance ne se décrète pas, elle se montre",
+       "Des vidéos verticales rythmées, pensées pour capter l’attention et générer de l’engagement sur chaque plateforme",
+       "Des créations conçues pour performer dans l’algorithme, captiver l’audience et générer des signaux forts"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "declinaisons-multi-formats",
+    "title": "Déclinaisons multi-formats",
+    "lead": "Rentabiliser chaque contenu sur tous les canaux",
+    "points": [
+     "Un contenu, plusieurs usages",
+     "Moins produire, mieux exploiter",
+     "Stratégies de déclinaison mises en place"
+    ],
+    "sections": [
+     {
+      "h": "Rentabiliser",
+      "paras": [
+       "Créer moins, exploiter mieux",
+       "Alignement stratégique des profils créateurs selon vos cibles, votre univers de marque et vos objectifs de campagne",
+       "Accompagnement créatif et média, du script à la diffusion, pour maximiser l’impact des contenus produits"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "scripts-orientes-conversion",
+    "title": "Scripts orientés conversion",
+    "lead": "Dire les bons mots au bon moment",
+    "points": [
+     "Capter l’attention rapidement",
+     "Problème → solution → action",
+     "Pensé pour la pub et le lead",
+     "Angles éditoriaux construits",
+     "Scripts déployés sur différents canaux"
+    ],
+    "sections": [
+     {
+      "h": "Dire",
+      "paras": [
+       "Un bon contenu commence par un bon scrip",
+       "Nous publions, répondons et échangeons chaque jour pour renforcer la proximité avec votre audience",
+       "Nous modérons en continu et suivons vos retours clients pour affiner votre stratégie et votre image"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "videos-courtes-pour-la-publicite",
+    "title": "Vidéos courtes pour la publicité",
+    "lead": "Capter l’attention et provoquer l’action",
+    "points": [
+     "Identifier ce qui fonctionne",
+     "Impressions publicitaires générées",
+     "Campagnes vidéo diffusées"
+    ],
+    "sections": [
+     {
+      "h": "Accrocher",
+      "paras": [
+       "Une bonne vidéo doit convaincre avant la 5ᵉ seconde",
+       "Surveillance automatisée des mentions, articles et interactions impactant votre marque",
+       "Accompagnement sur la gestion des avis négatifs et stratégies de protection de votre image"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "publicite-generation-de-leads",
+  "title": "Publicité & génération de leads",
+  "blurb": "Nous diffusons vos contenus via des campagnes ciblées, pensées pour générer des leads qualifiés.",
+  "services": [
+   {
+    "slug": "campagnes-meta-google-tiktok",
+    "title": "Campagnes Meta, Google & TikTok",
+    "lead": "Activer les bons canaux au bon mome",
+    "points": [
+     "Selon la cible et l’offre",
+     "Leads, appels, conversions",
+     "Créa, audiences, messages",
+     "Impressions publicitaires générées"
+    ],
+    "sections": [
+     {
+      "h": "Activer",
+      "paras": [
+       "Chaque canal a un rôle dans la performance globale",
+       "Nous sélectionnons les bons mots-clés et les audiences stratégiques pour capter vos prospects au moment le plus décisif, sur les moteurs de recherche et les réseaux Display",
+       "Nous analysons en continu vos performances pour optimiser chaque dirham investi et garantir un retour sur investissement mesurable"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "campagnes-whatsapp",
+    "title": "Campagnes WhatsApp",
+    "lead": "Faire de WhatsApp un canal de conversion : bons messages, bon timing, suivi et traçabilité.",
+    "points": [
+     "Scripts courts orientés prise de contact",
+     "Réactiver les prospects au bon moment",
+     "Scénarios automatisés, passage humain si besoin",
+     "Traçabilité complète du lead à l’opportunité"
+    ],
+    "sections": [
+     {
+      "h": "Converser",
+      "paras": [
+       "WhatsApp devient un canal de conversion quand il est structuré : bons messages, bon timing, suivi et traçabilité",
+       "Nous mesurons précisément l’impact de chaque canal offline pour ajuster vos plans média en temps réel et renforcer l’efficacité globale de la campagne",
+       "Nous intégrons vos campagnes offline à votre écosystème digital afin d’optimiser le reach, la répétition publicitaire et le retour sur investissement"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "generation-de-leads-qualifies",
+    "title": "Génération de leads qualifiés",
+    "lead": "Attirer des prospects exploitables par vos équipes",
+    "points": [
+     "Prospects réellement intéressés",
+     "Pensés pour la qualification",
+     "Adapter selon vos capacités",
+     "Rendez-vous pris via agents IA & call center intégré",
+     "Des leads issus de funnels pilotés, enrichis et scorés en continu"
+    ],
+    "sections": [
+     {
+      "h": "Générer",
+      "paras": [
+       "La performance commence par la qualité des leads",
+       "Nous concevons des pages et formulaires personnalisés selon vos personas, en optimisant chaque point de contact pour maximiser la conversion et qualifier finement vos prospects dès le premier clic",
+       "Grâce à des scénarios automatisés, nous nourrissons vos leads avec le bon message au bon moment. Notre système de scoring identifie les prospects les plus mûrs pour déclencher un suivi ou une prise de rendez-vous au bon timing"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "optimisation-couts-volumes",
+    "title": "Optimisation coûts & volumes",
+    "lead": "Mieux performer sans surinvestir",
+    "points": [
+     "Optimisations de campagnes réalisées",
+     "De baisse moyenne du CPL sur les dispositifs suivis"
+    ],
+    "sections": [
+     {
+      "h": "Optimiser",
+      "paras": [
+       "La performance se construit dans la durée",
+       "Nous mesurons précisément l’impact de chaque canal offline pour ajuster vos plans média en temps réel et renforcer l’efficacité globale de la campagne",
+       "Nous intégrons vos campagnes offline à votre écosystème digital afin d’optimiser le reach, la répétition publicitaire et le retour sur investissement"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "tracking-pilotage-de-la-performance",
+    "title": "Tracking & pilotage de la performance",
+    "lead": "Voir clair dans vos chiffres",
+    "points": [
+     "Actionnable, pas décoratif",
+     "Systèmes de tracking déployés",
+     "Rapports analysés et exploités"
+    ],
+    "sections": [
+     {
+      "h": "Mesurer",
+      "paras": [
+       "Ce qui ne se mesure pas ne s’améliore pas",
+       "Nous créons des audiences sur‑mesure, lookalike et de retargeting multi‑plateformes",
+       "Nous concevons des visuels et vidéos optimisés pour chaque format et réseau social et effectuons des tests A/B pour améliorer les performances"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "conversion-ia-relation-client",
+  "title": "Conversion, IA & relation client",
+  "blurb": "Nous transformons les leads en rendez-vous confirmés, sans surcharge pour vos équipes.",
+  "services": [
+   {
+    "slug": "avis-google-e-reputation",
+    "title": "Avis Google & e-réputation",
+    "lead": "Transformer la satisfaction en preuve sociale et augmenter la conversion",
+    "points": [
+     "Après interaction, achat ou rendez-vous",
+     "Améliorer présence et confiance sur Google",
+     "Process clair pour traiter les avis négatifs",
+     "Avis reliés à WhatsApp, CRM et relances"
+    ],
+    "sections": [
+     {
+      "h": "Mesurer",
+      "paras": [
+       "Les avis Google sont un levier direct de conversion : ils rassurent, augmentent le taux de clic et facilitent la décision",
+       "Nous créons des audiences sur‑mesure, lookalike et de retargeting multi‑plateformes",
+       "Nous concevons des visuels et vidéos optimisés pour chaque format et réseau social et effectuons des tests A/B pour améliorer les performances"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "call-center-integre",
+    "title": "Call center intégré",
+    "lead": "Traiter les leads sans perte de valeur",
+    "points": [
+     "Comprendre le besoin réel",
+     "Même qualité, même discours",
+     "Scénarios d’appels déployés",
+     "Leads traités par des équipes dédiées"
+    ],
+    "sections": [
+     {
+      "h": "Traiter",
+      "paras": [
+       "Un lead non traité est un budget perdu",
+       "Architecture cloud évolutive et multicanale, qui s’adapte à vos pics d’activité. Tous les échanges sont synchronisés avec votre CRM pour garantir une continuité parfaite",
+       "Des pitchs personnalisés et mis à jour en continu grâce à l’IA. Analyse en temps réel des performances, taux de réponse, objections fréquentes et feedbacks clients"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "chatbot-whatsapp-agents-ia",
+    "title": "Chatbot WhatsApp & agents IA",
+    "lead": "Automatiser sans dégrader l’expérience",
+    "points": [
+     "Canaux préférés des clients",
+     "Spécialistes IA & data scientists certifiés",
+     "Nous automatisons vos ventes et votre support client"
+    ],
+    "sections": [
+     {
+      "h": "Automatiser",
+      "paras": [
+       "L’IA doit servir la relation, pas la dégrader",
+       "ClientX centralise tous vos échanges, données, scoring et tâches dans une interface unique et personnalisable, pour un pilotage simple, structuré et sans perte d’information",
+       "Grâce à ClientX, chaque étape du parcours (prise de contact, relance, nurturing) est automatisée intelligemment pour faire progresser vos leads sans intervention manuelle"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "crm-automatisations",
+    "title": "CRM & automatisations",
+    "lead": "Centraliser, suivre et piloter",
+    "points": [
+     "Relances, suivis, alertes",
+     "De l’opportunité au client",
+     "CRM structurés ou optimisés",
+     "Nous automatisons vos ventes et votre support client"
+    ],
+    "sections": [
+     {
+      "h": "Centraliser",
+      "paras": [
+       "Un bon CRM fait gagner du temps et de la clarté",
+       "ClientX centralise tous vos échanges, données, scoring et tâches dans une interface unique et personnalisable, pour un pilotage simple, structuré et sans perte d’information",
+       "Grâce à ClientX, chaque étape du parcours (prise de contact, relance, nurturing) est automatisée intelligemment pour faire progresser vos leads sans intervention manuelle"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "prise-de-rendez-vous",
+    "title": "Prise de rendez-vous",
+    "lead": "Structurer la rencontre quand c’est pertinent",
+    "points": [
+     "De baisse moyenne des no-shows"
+    ],
+    "sections": [
+     {
+      "h": "Planifier",
+      "paras": [
+       "Le rendez-vous est un levier, pas une obligation",
+       "Nous rédigeons les scripts de qualification, d’information et de conversion adaptés à votre audience et à vos objectifs",
+       "Nous transformons chaque interaction en opportunité en connectant vos bots à votre écosystème digital"
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "qualification-mise-en-relation",
+    "title": "Qualification & mise en relation",
+    "lead": "Orienter chaque prospect au bon endroit",
+    "points": [
+     "Vers le bon interlocuteur",
+     "Basée sur les retours terrain",
+     "Process de qualification structurés",
+     "Prospects qualifiés et orientés"
+    ],
+    "sections": [
+     {
+      "h": "Orienter",
+      "paras": [
+       "Tous les leads n’ont pas la même valeur",
+       "Nous cartographions vos parcours pour maximiser la rétention, la navigation fluide et les taux de conversion optimaux",
+       "Nos équipes design & tech conçoivent des interfaces modernes, rapides et optimisées SEO & mobile-first, parfaitement alignées avec vos objectifs business"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

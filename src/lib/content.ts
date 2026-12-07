@@ -2,11 +2,15 @@
 // Items marked PLACEHOLDER must be replaced with real client data before going live.
 
 export const DEMO_VIDEO =
-  // #t=0.5 shows a frame of the video as its thumbnail before play.
-  "https://res.cloudinary.com/dofyrwzop/video/upload/v1792158049/Explainer_V2_AI_Employee_1__fr-FR_dubbed_a8ogus.mp4#t=0.5";
+  "https://res.cloudinary.com/dofyrwzop/video/upload/v1792158049/Explainer_V2_AI_Employee_1__fr-FR_dubbed_a8ogus.mp4";
+
+// Cloudinary renders a frame of the video as a small JPEG: the page loads no video bytes before the visitor presses play.
+export const DEMO_POSTER =
+  "https://res.cloudinary.com/dofyrwzop/video/upload/so_1,w_1280,q_auto,f_auto/v1792158049/Explainer_V2_AI_Employee_1__fr-FR_dubbed_a8ogus.jpg";
 
 export const CTA = {
   primary: "Réserver une Démo",
+  short: "Réserver",
   secondary: "Découvrir la plateforme",
 };
 
@@ -23,6 +27,8 @@ export const NAV = [
   { label: "Cas d'usage", href: "#cas-usage" },
   { label: "Tarifs", href: "#tarifs" },
   { label: "FAQ", href: "#faq" },
+  { label: "Services", href: "/services" },
+  { label: "Blog", href: "/blog" },
   { label: "Partenaires", href: "/partenaires" },
 ];
 

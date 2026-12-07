@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/gen-sitemap.mjs && next build",
     "start": "next start",
     "pages:dev": "wrangler pages dev out --compatibility-date=2026-10-01"
   },

@@ -7,8 +7,11 @@ type C<K extends keyof typeof fr> = Widen<(typeof fr)[K]>;
 
 export const DEMO_VIDEO: C<"DEMO_VIDEO"> = fr.DEMO_VIDEO;
 
+export const DEMO_POSTER: C<"DEMO_POSTER"> = fr.DEMO_POSTER;
+
 export const CTA: C<"CTA"> = {
   primary: "Book a Demo",
+  short: "Book a demo",
   secondary: "Explore the platform",
 };
 
@@ -19,6 +22,8 @@ export const NAV: C<"NAV"> = [
   { label: "Modules", href: "#modules" },
   { label: "Use cases", href: "#cas-usage" },
   { label: "Pricing", href: "#tarifs" },
+  { label: "Services", href: "/services" },
+  { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "#faq" },
   { label: "Partners", href: "/en/partners" },
 ];

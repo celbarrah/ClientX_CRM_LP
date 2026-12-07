@@ -43,7 +43,7 @@ export function Footer({ cta = false, lang = "fr" }: { cta?: boolean; lang?: Lan
               <ul className="mt-5 grid gap-3 text-[15px]">
                 {NAV.map((n) => (
                   <li key={n.href}>
-                    <a href={navHref(n.href, cta, lang)} className="text-white/70 transition-colors hover:text-brand">{n.label}</a>
+                    <a href={navHref(n.href, cta, lang)} className="inline-block py-1 text-white/70 transition-colors hover:text-brand">{n.label}</a>
                   </li>
                 ))}
               </ul>
@@ -64,6 +64,13 @@ export function Footer({ cta = false, lang = "fr" }: { cta?: boolean; lang?: Lan
               </ul>
             </div>
           </div>
+          {lang === "fr" && (
+            <nav aria-label="Plan du site" className="container-x flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 py-6 text-[13px] text-white/55">
+              {[["Services", "/services"], ["Secteurs", "/secteurs"], ["Cas d’usage", "/cas-d-usage"], ["Blog", "/blog"], ["Innovations", "/innovations"], ["Academy", "/academy"], ["Contact", "/contact"], ["CGV", "/cgv"]].map(([label, href]) => (
+                <a key={href} href={href} className="py-1 hover:text-brand">{label}</a>
+              ))}
+            </nav>
+          )}
           <div className="border-t border-white/10">
             <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-white/45 md:flex-row md:items-center md:justify-between">
               <p>© {new Date().getFullYear()} {CONTACT.entities}. {t.rights}</p>

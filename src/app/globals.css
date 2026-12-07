@@ -10,7 +10,7 @@
   --color-brand-soft: #e8f9e8;
   --color-ink: #0a0a0a;
   --color-ink-soft: #3d4440;
-  --color-muted: #6b736e;
+  --color-muted: #5a625d;
   --color-canvas: #f1f4f1;
   /* Cards sit a hair deeper than the canvas instead of popping out in white */
   --color-surface: #ebefeb;
@@ -161,3 +161,16 @@ html {
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
 }
+
+/* Long-form text (blog, legal pages) */
+.prose-cx { font-size: 1.0625rem; line-height: 1.75; color: var(--color-ink-soft); }
+.prose-cx > * + * { margin-top: 1.25rem; }
+.prose-cx h2 { margin-top: 3rem; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 600; color: var(--color-ink); text-wrap: balance; }
+.prose-cx h3 { margin-top: 2.25rem; font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; color: var(--color-ink); text-wrap: balance; }
+.prose-cx ul, .prose-cx ol { padding-left: 1.4rem; display: grid; gap: 0.5rem; }
+.prose-cx ul { list-style: none; padding-left: 0; }
+.prose-cx ul li { position: relative; padding-left: 1.6rem; }
+.prose-cx ul li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--color-brand); box-shadow: 0 0 0 4px rgb(50 220 50 / 0.18); }
+.prose-cx ol { list-style: decimal; }
+.prose-cx blockquote { border-left: 3px solid var(--color-brand); padding-left: 1.25rem; font-family: var(--font-serif); font-style: italic; font-size: 1.35rem; color: var(--color-ink); }
+.prose-cx a { color: var(--color-brand-deep); text-decoration: underline; text-underline-offset: 3px; }

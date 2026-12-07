@@ -34,12 +34,12 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         <a href={home ? "#top" : homeOf(lang)} aria-label={UI.home}>
           <Logo className="h-6 sm:h-7" />
         </a>
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
             <a
               key={n.href}
               href={navHref(n.href, home, lang)}
-              className="rounded-full px-4 py-2 text-sm text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
+              className="rounded-full px-3 py-2 text-sm text-ink-soft xl:px-4 transition-colors hover:bg-ink/5 hover:text-ink"
             >
               {n.label}
             </a>
@@ -47,15 +47,16 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         </nav>
         <div className="flex items-center gap-2">
           <LangSwitch lang={lang} label={UI.langSwitch} className="max-sm:hidden" />
-          <Button href={navHref("#demo", home, lang)} className="max-sm:pl-4 max-sm:text-[13px]">
-            {CTA.primary}
+          <Button href={navHref("#demo", home, lang)} className="whitespace-nowrap max-sm:pl-4 max-sm:text-[13px]">
+            <span className="sm:hidden">{CTA.short}</span>
+            <span className="max-sm:hidden">{CTA.primary}</span>
           </Button>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-label="Menu"
             aria-expanded={open}
-            className="grid size-10 place-items-center rounded-full text-ink hover:bg-ink/5 md:hidden"
+            className="grid size-11 place-items-center rounded-full text-ink hover:bg-ink/5 lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -66,7 +67,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
       {/* Mobile menu: full-screen sheet under the header bar. */}
       <div
         className={cn(
-          "fixed inset-0 -z-10 flex flex-col bg-canvas px-6 pb-8 pt-28 transition-all duration-300 md:hidden",
+          "fixed inset-0 -z-10 flex flex-col bg-canvas px-6 pb-8 pt-28 transition-all duration-300 lg:hidden",
           open ? "visible opacity-100" : "pointer-events-none invisible opacity-0",
         )}
       >

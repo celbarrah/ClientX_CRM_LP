@@ -1,0 +1,37 @@
+{
+ "intro": "Nées de solutions développées pour relever les défis de nos clients locaux, nos innovations sont aujourd’hui fièrement utilisées dans plus de 70 pays à travers le monde, générant un impact concret sur la performance et la croissance",
+ "items": [
+  {
+   "name": "Autovibes",
+   "text": "AutoVibes est un média dédié à l’automobile qui produit du contenu à forte valeur ajoutée pour engager et fidéliser les passionnés. Nous proposons également aux concessions une solution complète pour booster leurs ventes : génération et qualification des leads, prise de rendez-vous commerciaux, suivi rigoureux des prospects, campagnes marketing automatisées, chatbots et Voice AI pour interagir 24/7, ainsi qu’un CRM tout-en-un pour centraliser, analyser et optimiser chaque action"
+  },
+  {
+   "name": "Ohmylead.com",
+   "text": "Né en 2014 pour offrir à nos clients un accès instantané à leurs leads via une interface simple et intuitive, OhMyLead a remplacé les fichiers Excel et les CRM complexes. Progressivement transformé en solution SaaS en marque blanche, il équipe aujourd’hui des agences digitales dans plus de 70 pays. Une innovation 100% pensée pour simplifier la gestion des leads et maximiser leur conversion, tout en portant fièrement l’expertise et le savoir-faire de notre équipe à l’international"
+  },
+  {
+   "name": "ClientX.ai",
+   "text": "ClientX AI scale vos ventes avec des Agents IA capables de qualifier, relancer et engager vos prospects 24/7, sans intervention humaine. Reliés à un CRM tout-en-un, ils centralisent vos leads, automatisent vos campagnes marketing, planifient vos rendez-vous et suivent chaque étape de la conversion. Avec ClientX AI, vous déployez facilement des chatbots intelligents, des campagnes Whatsapp automatisées, des funnels de vente performants et des Voice AI Agents capables de dialoguer naturellement avec vos prospects. Vous pilotez l’ensemble de votre acquisition et de vos ventes depuis un seul outil, avec des tableaux de bord clairs, des scénarios d’automatisation avancés et un suivi précis du ROI"
+  },
+  {
+   "name": "Myads.agency",
+   "text": "Pensée pour les PME et TPE ambitieuses, MyAds offre la même qualité de service que nos prestations grands comptes Webeuz, à des tarifs optimisés. En digitalisant nos process et en automatisant chaque étape clé, nous rendons accessibles des campagnes performantes, mesurables et rentables. L’objectif : accélérer votre croissance, faire évoluer votre chiffre d’affaire"
+  },
+  {
+   "name": "Hotleads.ma",
+   "text": "HotLeads.ma est un call center intégré, boosté par l’IA et l’automatisation, qui appelle vos leads dès leur arrivée. Nous croisons les données marketing et commerciales pour réorienter vos budgets en temps réel vers ce qui génère le plus de ROI. Vos commerciaux se concentrent sur la vente, nous qualifions les leads, prenons les rendez-vous et assurons le suivi, tout en mesurant votre coût d’acquisition client"
+  },
+  {
+   "name": "Stratégie & Branding",
+   "text": "Des fondations stratégiques pour libérer le potentiel de votre marque"
+  },
+  {
+   "name": "Réseaux sociaux",
+   "text": "Des contenus conçus pour engager, convertir et renforcer votre image"
+  },
+  {
+   "name": "Expérience Client & IA",
+   "text": "Des parcours clients qui convertissent mieux et maximisent votre ROI"
+  }
+ ]
+}
