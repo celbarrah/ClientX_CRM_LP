@@ -22,14 +22,12 @@ export const CONTACT = {
 };
 
 export const NAV = [
-  { label: "Plateforme", href: "#plateforme" },
-  { label: "Modules", href: "#modules" },
-  { label: "Cas d'usage", href: "#cas-usage" },
-  { label: "Tarifs", href: "#tarifs" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Services", href: "/services" },
+  { label: "Expertises", href: "/expertises" },
+  { label: "Secteurs", href: "/secteurs" },
+  { label: "Cas d'usage", href: "/cas-d-usage" },
   { label: "Agents IA", href: "/fonctionnalites" },
   { label: "Calculateur CAC", href: "/calculateur-roi" },
+  { label: "Plan 2027", href: "/plan-2027" },
   { label: "Blog", href: "/blog" },
   { label: "Partenaires", href: "/partenaires" },
 ];

@@ -22,7 +22,6 @@ export const NAV: C<"NAV"> = [
   { label: "Modules", href: "#modules" },
   { label: "Use cases", href: "#cas-usage" },
   { label: "Pricing", href: "#tarifs" },
-  { label: "Services", href: "/services" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "#faq" },
   { label: "Partners", href: "/en/partners" },

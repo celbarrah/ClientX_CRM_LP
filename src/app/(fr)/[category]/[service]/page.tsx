@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CATEGORIES, SITE_URL } from "@/lib/site-content";
-import { LinkCard, SitePage, jsonLd } from "@/components/site/Page";
-import { CloneSections } from "@/components/site/Clone";
+import { SitePage, jsonLd } from "@/components/site/Page";
+import { ServiceLayout } from "@/components/site/ServicePage";
 import { clonePage } from "@/lib/clone";
 
 export const dynamicParams = false;
@@ -31,22 +31,13 @@ export default async function ServicePage({ params }: P) {
   const f = await find(params);
   if (!f) notFound();
   const { c, s } = f;
-  const siblings = c.services.filter((x) => x.slug !== s.slug).slice(0, 3);
   return (
     <SitePage>
       {jsonLd({
         "@context": "https://schema.org", "@type": "Service", name: s.title, description: s.lead, provider: { "@type": "Organization", name: "ClientX", url: SITE_URL },
         url: `${SITE_URL}/${c.slug}/${s.slug}`,
       })}
-      <CloneSections sections={clonePage(`${c.slug}/${s.slug}`) ?? []} />
-      {siblings.length > 0 && (
-        <section className="container-x border-t border-line py-16 sm:py-24">
-          <h2 className="mb-8 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">Dans la même expertise</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {siblings.map((x) => <LinkCard key={x.slug} href={`/${c.slug}/${x.slug}`} title={x.title} text={x.lead} meta="Découvrir" />)}
-          </div>
-        </section>
-      )}
+      <ServiceLayout cat={c} service={s} index={c.services.indexOf(s)} sections={clonePage(`${c.slug}/${s.slug}`) ?? []} />
     </SitePage>
   );
 }

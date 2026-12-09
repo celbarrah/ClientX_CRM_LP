@@ -41,7 +41,7 @@ export function Footer({ cta = false, lang = "fr" }: { cta?: boolean; lang?: Lan
             <div className="md:col-span-3">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">{t.nav}</p>
               <ul className="mt-5 grid gap-3 text-[15px]">
-                {NAV.map((n) => (
+                {NAV.filter((n) => n.href !== "/expertises").map((n) => (
                   <li key={n.href}>
                     <a href={navHref(n.href, cta, lang)} className="inline-block py-1 text-white/70 transition-colors hover:text-brand">{n.label}</a>
                   </li>
@@ -66,7 +66,7 @@ export function Footer({ cta = false, lang = "fr" }: { cta?: boolean; lang?: Lan
           </div>
           {lang === "fr" && (
             <nav aria-label="Plan du site" className="container-x flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 py-6 text-[13px] text-white/55">
-              {[["Services", "/services"], ["Secteurs", "/secteurs"], ["Cas d’usage", "/cas-d-usage"], ["Blog", "/blog"], ["Innovations", "/innovations"], ["Academy", "/academy"], ["Calculateur CAC", "/calculateur-roi"], ["Contact", "/contact"], ["CGV", "/cgv"]].map(([label, href]) => (
+              {[["Secteurs", "/secteurs"], ["Cas d’usage", "/cas-d-usage"], ["Blog", "/blog"], ["Innovations", "/innovations"], ["Academy", "/academy"], ["Calculateur CAC", "/calculateur-roi"], ["Contact", "/contact"], ["CGV", "/cgv"]].map(([label, href]) => (
                 <a key={href} href={href} className="py-1 hover:text-brand">{label}</a>
               ))}
             </nav>

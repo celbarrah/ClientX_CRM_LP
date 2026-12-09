@@ -44,7 +44,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         </a>
         <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) =>
-            n.href === "/services" ? (
+            n.href === "/expertises" ? (
               <div key={n.href} onMouseEnter={() => setMega(true)} onMouseLeave={() => setMega(false)}>
                 <button
                   type="button"
@@ -75,6 +75,16 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
                         </div>
                       ))}
                     </div>
+                    <div className="mt-2 grid gap-2 md:grid-cols-2">
+                      <a href="/reserver" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] bg-ink p-5 text-white">
+                        <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand">Gratuit</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">Réserver mon créneau avec un expert</span></span>
+                        <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-ink transition-transform group-hover:translate-x-1">→</span>
+                      </a>
+                      <a href="/plan-2027" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] border border-line bg-white p-5">
+                        <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Plan 2027</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">Commander mon plan marketing</span></span>
+                        <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-brand transition-transform group-hover:translate-x-1">→</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -87,7 +97,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         </nav>
         <div className="flex items-center gap-2">
           <LangSwitch lang={lang} label={UI.langSwitch} className="max-sm:hidden" />
-          <Button href={navHref("#demo", home, lang)} className="whitespace-nowrap max-sm:pl-4 max-sm:text-[13px]">
+          <Button href={lang === "fr" ? "/reserver" : navHref("#demo", home, lang)} className="whitespace-nowrap max-sm:pl-4 max-sm:text-[13px]">
             <span className="sm:hidden">{CTA.short}</span>
             <span className="max-sm:hidden">{CTA.primary}</span>
           </Button>
@@ -112,7 +122,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         )}
       >
         <nav className="flex flex-col">
-          {NAV.map((n, i) => n.href === "/services" ? (
+          {NAV.map((n, i) => n.href === "/expertises" ? (
             <div key={n.href} className="border-b border-line">
               <button type="button" aria-expanded={mobileSvc} onClick={() => setMobileSvc((v) => !v)} className="flex w-full items-center justify-between py-5 text-[26px] font-medium tracking-tight text-ink">
                 {n.label}
@@ -151,7 +161,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         </nav>
         <div className="mt-auto flex flex-col gap-4">
           <div onClick={() => setOpen(false)}>
-            <Button href={navHref("#demo", home, lang)} className="w-full justify-center py-4 text-base">
+            <Button href={lang === "fr" ? "/reserver" : navHref("#demo", home, lang)} className="w-full justify-center py-4 text-base">
               {CTA.primary}
             </Button>
           </div>

@@ -16,7 +16,7 @@ function Title({ text, lvl = 2, dark, className }: { text: string; lvl?: number;
   const Tag = (`h${Math.min(Math.max(lvl, 1), 3)}`) as "h1" | "h2" | "h3";
   return (
     <Tag className={cn("text-balance font-semibold leading-[1.04] tracking-[-0.045em]", lvl === 1 ? "text-[2.4rem] sm:text-6xl lg:text-[4.2rem]" : "text-3xl sm:text-5xl", className)}>
-      {head}{head && accent ? " " : ""}{accent && <Accent dark={dark}>{accent}</Accent>}{tail}
+      {head}{head && accent && !/^[.!?…]+$/.test(accent) ? " " : ""}{accent && <Accent dark={dark}>{accent}</Accent>}{tail}
     </Tag>
   );
 }

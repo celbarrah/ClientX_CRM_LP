@@ -6,7 +6,7 @@ const services = read("services"), blog = read("blog"), sectors = read("sectors"
 const PER_PAGE = 12;
 const urls = [
   ["/", "weekly", 1], ["/en", "weekly", 0.8], ["/partenaires", "monthly", 0.6], ["/en/partners", "monthly", 0.5],
-  ["/services", "monthly", 0.9], ["/secteurs", "monthly", 0.8], ["/cas-d-usage", "monthly", 0.8], ["/blog", "weekly", 0.8],
+  ["/secteurs", "monthly", 0.8], ["/cas-d-usage", "monthly", 0.8], ["/blog", "weekly", 0.8],
   ["/innovations", "yearly", 0.5], ["/academy", "yearly", 0.5], ["/contact", "yearly", 0.6], ["/calculateur-roi", "yearly", 0.5], ["/audit", "yearly", 0.4], ["/fonctionnalites", "monthly", 0.7], ["/cgv", "yearly", 0.2],
   ["/mentions-legales", "yearly", 0.2], ["/politique-de-confidentialite", "yearly", 0.2],
   ...services.flatMap((c) => [[`/${c.slug}`, "monthly", 0.7], ...c.services.map((s) => [`/${c.slug}/${s.slug}`, "monthly", 0.7])]),
