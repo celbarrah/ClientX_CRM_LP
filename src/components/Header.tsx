@@ -5,18 +5,26 @@ import { copy, homeOf, type Lang } from "@/lib/i18n";
 import { Button, Logo } from "@/components/ui";
 import { LangSwitch } from "@/components/LangSwitch";
 import { cn, navHref } from "@/lib/utils";
+import { MEGA_MENU } from "@/lib/mega-menu";
 
 /** `home`: rendered on the home page, where section links scroll instead of navigating. */
 export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: Lang }) {
   const { NAV, CTA, UI } = copy(lang);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [mega, setMega] = useState(false);
+  const [mobileSvc, setMobileSvc] = useState(false);
   useEffect(() => {
     // Passive listener; React skips the render when the boolean doesn't change.
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMega(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
   // Lock page scroll while the mobile menu is open.
   useEffect(() => {
@@ -35,15 +43,47 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
           <Logo className="h-6 sm:h-7" />
         </a>
         <nav className="hidden items-center gap-1 lg:flex">
-          {NAV.map((n) => (
-            <a
-              key={n.href}
-              href={navHref(n.href, home, lang)}
-              className="rounded-full px-3 py-2 text-sm text-ink-soft xl:px-4 transition-colors hover:bg-ink/5 hover:text-ink"
-            >
-              {n.label}
-            </a>
-          ))}
+          {NAV.map((n) =>
+            n.href === "/services" ? (
+              <div key={n.href} onMouseEnter={() => setMega(true)} onMouseLeave={() => setMega(false)}>
+                <button
+                  type="button"
+                  aria-expanded={mega}
+                  aria-haspopup="true"
+                  onClick={() => setMega((v) => !v)}
+                  className={cn("flex items-center gap-1 rounded-full px-3 py-2 text-sm transition-colors hover:bg-ink/5 hover:text-ink xl:px-4", mega ? "bg-ink/5 text-ink" : "text-ink-soft")}
+                >
+                  {n.label}
+                  <svg viewBox="0 0 24 24" className={cn("size-3.5 transition-transform", mega && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+                </button>
+                <div className={cn("absolute inset-x-0 top-full px-3 pt-2 transition-all duration-200 sm:px-4", mega ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-1 opacity-0")}>
+                  <div className="mx-auto max-w-[1440px] rounded-[2rem] border border-line bg-canvas p-3 shadow-float">
+                    <div className="grid gap-2 lg:grid-cols-4">
+                      {MEGA_MENU.map((c) => (
+                        <div key={c.slug} className="rounded-[1.5rem] bg-surface/70 p-5">
+                          <a href={`/${c.slug}`} onClick={() => setMega(false)} className="group flex items-start justify-between gap-2 text-[15px] font-semibold leading-snug tracking-tight text-ink hover:text-brand-deep">
+                            {c.title}
+                            <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+                          </a>
+                          <ul className="mt-4 grid gap-0.5 border-t border-line pt-3">
+                            {c.services.map((s) => (
+                              <li key={s.slug}>
+                                <a href={`/${c.slug}/${s.slug}`} onClick={() => setMega(false)} className="block rounded-lg px-2 py-1.5 text-sm text-ink-soft transition-colors hover:bg-white hover:text-ink">{s.title}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <a key={n.href} href={navHref(n.href, home, lang)} className="rounded-full px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink xl:px-4">
+                {n.label}
+              </a>
+            ),
+          )}
         </nav>
         <div className="flex items-center gap-2">
           <LangSwitch lang={lang} label={UI.langSwitch} className="max-sm:hidden" />
@@ -72,7 +112,26 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         )}
       >
         <nav className="flex flex-col">
-          {NAV.map((n, i) => (
+          {NAV.map((n, i) => n.href === "/services" ? (
+            <div key={n.href} className="border-b border-line">
+              <button type="button" aria-expanded={mobileSvc} onClick={() => setMobileSvc((v) => !v)} className="flex w-full items-center justify-between py-5 text-[26px] font-medium tracking-tight text-ink">
+                {n.label}
+                <svg viewBox="0 0 24 24" className={cn("size-5 transition-transform", mobileSvc && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              {mobileSvc && (
+                <div className="grid gap-5 pb-5">
+                  {MEGA_MENU.map((c) => (
+                    <div key={c.slug}>
+                      <a href={`/${c.slug}`} onClick={() => setOpen(false)} className="text-base font-semibold text-ink">{c.title}</a>
+                      <ul className="mt-2 grid gap-1 border-l border-line-strong pl-4">
+                        {c.services.map((s) => <li key={s.slug}><a href={`/${c.slug}/${s.slug}`} onClick={() => setOpen(false)} className="block py-1 text-[15px] text-ink-soft">{s.title}</a></li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
             <a
               key={n.href}
               href={navHref(n.href, home, lang)}
