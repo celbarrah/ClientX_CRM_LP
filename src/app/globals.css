@@ -174,3 +174,14 @@ html {
 .prose-cx ol { list-style: decimal; }
 .prose-cx blockquote { border-left: 3px solid var(--color-brand); padding-left: 1.25rem; font-family: var(--font-serif); font-style: italic; font-size: 1.35rem; color: var(--color-ink); }
 .prose-cx a { color: var(--color-brand-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Funnels share the site header/footer: clear the fixed header and style the optional step banner. */
+.fx-under-header { padding-top: 5.5rem; }
+.fxstep { display: flex; justify-content: center; padding: 6px 0 2px; font-size: 13px; color: var(--color-muted); }
+
+/* Review rows: infinite drift in opposite directions; paused on hover, static for reduced motion. */
+@keyframes mq-fwd { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes mq-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.mq-fwd { animation: mq-fwd 70s linear infinite; }
+.mq-rev { animation: mq-rev 80s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .mq-fwd, .mq-rev { animation: none; } }

@@ -60,10 +60,11 @@ export function CtaBand({ title = "Parlons de votre", accent = "acquisition", te
 }
 
 /** Card used by the grids of services, sectors and articles. */
-export function LinkCard({ href, kicker, title, text, meta }: { href: string; kicker?: string; title: string; text?: string; meta?: string }) {
+export function LinkCard({ href, kicker, title, text, meta, img }: { href: string; kicker?: string; title: string; text?: string; meta?: string; img?: string }) {
   return (
     <Link href={href} className="group relative flex h-full flex-col rounded-[1.75rem] border border-line bg-surface/60 p-1.5 transition-[box-shadow,transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-card focus-visible:-translate-y-0.5">
-      <div className="flex h-full flex-col rounded-[1.4rem] p-6 sm:p-7">
+      {img /* eslint-disable-next-line @next/next/no-img-element */ && <img src={img} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-[1.4rem] object-cover transition-transform duration-500 group-hover:scale-[1.01]" />}
+      <div className="flex flex-1 flex-col rounded-[1.4rem] p-6 sm:p-7">
         {kicker && <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">{kicker}</span>}
         <h3 className="mt-3 text-balance text-xl font-semibold leading-tight tracking-[-0.025em] sm:text-[1.4rem]">{title}</h3>
         {text && <p className="mt-3 line-clamp-4 text-[15px] leading-relaxed text-muted">{text}</p>}

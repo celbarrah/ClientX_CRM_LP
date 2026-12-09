@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "@/components/funnel/generated/fxb.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { FunnelTags } from "@/components/funnel/FunnelTags";
 import { PaymentProvider } from "@/components/funnel/FunnelParts";
 
@@ -7,5 +9,11 @@ import { PaymentProvider } from "@/components/funnel/FunnelParts";
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <div className="fxb pg"><FunnelTags /><PaymentProvider>{children}</PaymentProvider></div>;
+  return (
+    <>
+      <Header home={false} lang="fr" />
+      <div className="fxb pg fx-under-header"><FunnelTags /><PaymentProvider>{children}</PaymentProvider></div>
+      <Footer lang="fr" />
+    </>
+  );
 }

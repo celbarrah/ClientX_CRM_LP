@@ -19,13 +19,9 @@ const Tick = () => (
 );
 
 /** Small header of the inner pages (logo only, optional note on the right). */
-export function FxHeader({ funnel, children }: { funnel: FunnelId; children?: ReactNode }) {
-  return (
-    <header className="nav"><div className="wrap">
-      <Link className="brand" href={FUNNELS[funnel].base} aria-label="ClientX"><img className="ld" src="/fx/img/logo.png" alt="ClientX" width={152} height={32} /></Link>
-      {children && <nav className="navlinks">{children}</nav>}
-    </div></header>
-  );
+/** Step banner under the site-wide header (the funnels share the one ClientX header and footer). */
+export function FxHeader({ children }: { funnel?: FunnelId; children?: ReactNode }) {
+  return children ? <div className="fxstep"><div className="wrap">{children}</div></div> : null;
 }
 
 const WaLink = ({ text, className = "btn btn-g" }: { text: string; className?: string }) =>

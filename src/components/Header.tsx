@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { copy, homeOf, type Lang } from "@/lib/i18n";
 import { Button, Logo } from "@/components/ui";
 import { LangSwitch } from "@/components/LangSwitch";
@@ -14,6 +14,9 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState(false);
   const [mobileSvc, setMobileSvc] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const openMega = () => { clearTimeout(closeTimer.current); setMega(true); };
+  const closeMega = () => { clearTimeout(closeTimer.current); closeTimer.current = setTimeout(() => setMega(false), 280); };
   useEffect(() => {
     // Passive listener; React skips the render when the boolean doesn't change.
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -45,7 +48,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) =>
             n.href === "/expertises" ? (
-              <div key={n.href} onMouseEnter={() => setMega(true)} onMouseLeave={() => setMega(false)}>
+              <div key={n.href} onMouseEnter={openMega} onMouseLeave={closeMega} onFocus={openMega}>
                 <button
                   type="button"
                   aria-expanded={mega}

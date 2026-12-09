@@ -89,71 +89,78 @@ export function ServiceLayout({ cat, service, index, sections }: { cat: Category
         </ul>
       </nav>
 
-      {/* LEVERS: bento */}
+      {/* BENEFITS: editorial rows */}
       {levers.length > 0 && (
         <section className="container-x py-16 sm:py-24">
-          <Eyebrow>Ce que vous obtenez</Eyebrow>
-          <div className="mt-8 grid gap-4 md:grid-cols-6">
+          <div className="flex items-end justify-between gap-6">
+            <h2 className="max-w-2xl text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">Ce que vous <Accent>obtenez.</Accent></h2>
+            <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-muted sm:block">{String(levers.length).padStart(2, "0")} engagements</span>
+          </div>
+          <ul className="mt-12 border-b border-line-strong">
             {levers.map((l, i) => {
               const I = LEVER_ICONS[i % LEVER_ICONS.length];
-              const big = i === 0;
               return (
-                <article key={l.h} className={cn("group relative flex flex-col justify-between overflow-hidden rounded-[2rem] p-7 sm:p-9", big ? "min-h-[300px] bg-ink text-white md:col-span-3 md:row-span-2" : "min-h-[200px] border border-line bg-surface/60 md:col-span-3", i === 3 && "bg-brand-soft md:col-span-6")}>
-                  <span className={cn("grid size-12 place-items-center rounded-2xl", big ? "bg-brand text-ink" : "bg-ink text-brand")}><I className="size-5" /></span>
-                  <div className="mt-10">
-                    <h3 className={cn("text-balance font-semibold leading-tight tracking-[-0.035em]", big ? "text-3xl sm:text-4xl" : "text-2xl")}>{l.h}</h3>
-                    {l.p && <p className={cn("mt-3 max-w-sm leading-relaxed", big ? "text-lg text-white/65" : "text-muted")}>{l.p}</p>}
-                  </div>
-                  <span aria-hidden className={cn("absolute right-6 top-6 font-serif text-5xl italic leading-none", big ? "text-white/15" : "text-brand-deep/25")}>{String(i + 1).padStart(2, "0")}</span>
-                </article>
+                <li key={l.h} className="group relative grid items-center gap-x-8 gap-y-2 border-t border-line-strong px-2 py-7 transition-colors duration-300 hover:bg-ink hover:text-white sm:grid-cols-12 sm:px-6 sm:py-9">
+                  <span className="font-serif text-4xl italic leading-none text-brand-deep transition-colors group-hover:text-brand sm:col-span-1 sm:text-5xl">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="text-balance text-2xl font-semibold leading-tight tracking-[-0.035em] sm:col-span-5 sm:text-4xl">{l.h}</h3>
+                  <p className="text-lg leading-snug text-muted transition-colors group-hover:text-white/70 sm:col-span-5">{l.p}</p>
+                  <span className="hidden justify-self-end sm:col-span-1 sm:block"><span className="grid size-11 place-items-center rounded-full border border-line-strong transition-colors group-hover:border-brand group-hover:bg-brand group-hover:text-ink"><I className="size-4" /></span></span>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </section>
       )}
 
-      {/* DETAIL */}
+      {/* DETAIL: dark editorial panel */}
       {(detailHead || accBlock) && (
-        <section className="border-y border-line bg-surface/40 py-16 sm:py-24">
-          <div className="container-x grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="lg:sticky lg:top-40">
-                {detailHead?.sub && <Eyebrow>{detailHead.sub}</Eyebrow>}
-                {detailHead && (() => { const t = parseAccent(detailHead.title); return <h2 className="mt-6 text-balance text-5xl font-semibold leading-[1] tracking-[-0.05em] sm:text-6xl">{t.head}{t.head && t.accent ? " " : ""}{t.accent && <Accent>{t.accent}</Accent>}{t.tail}</h2>; })()}
-                {detailLead && <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted">{detailLead.v}</p>}
+        <section className="px-3 sm:px-4">
+          <div className="grain relative isolate mx-auto max-w-[1600px] overflow-hidden rounded-[2.5rem] bg-ink px-6 py-16 text-white sm:px-12 sm:py-24">
+            <div className="absolute inset-0 -z-10 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_60%_at_0%_0%,black,transparent)]" />
+            <div className="pointer-events-none absolute -bottom-40 -right-24 -z-10 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgb(50_220_50/0.2),transparent)]" />
+            <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <div className="lg:sticky lg:top-36">
+                  {detailHead?.sub && <Eyebrow dark>{detailHead.sub}</Eyebrow>}
+                  {detailHead && (() => { const t = parseAccent(detailHead.title); return <h2 className="mt-6 text-balance text-6xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl">{t.head}{t.head && t.accent ? " " : ""}{t.accent && <Accent dark>{t.accent}</Accent>}{t.tail}</h2>; })()}
+                  {detailLead && <p className="mt-6 max-w-sm text-lg leading-relaxed text-white/60">{detailLead.v}</p>}
+                </div>
               </div>
+              <ol className="lg:col-span-7">
+                {(accBlock?.items ?? []).map((it, i) => (
+                  <li key={it.h} className="grid gap-4 border-t border-white/15 py-9 first:border-t-0 first:pt-0 sm:grid-cols-[5rem_1fr]">
+                    <span className="font-serif text-5xl italic leading-none text-brand">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{it.h}</h3>
+                      <p className="mt-3 text-lg leading-relaxed text-white/65" dangerouslySetInnerHTML={{ __html: it.p }} />
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <ol className="grid gap-4 lg:col-span-7">
-              {(accBlock?.items ?? []).map((it, i) => (
-                <li key={it.h} className="flex gap-6 rounded-[1.75rem] border border-line bg-canvas p-7 sm:p-9">
-                  <span className="font-serif text-5xl italic leading-none text-brand-deep">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="text-2xl font-semibold tracking-[-0.03em]">{it.h}</h3>
-                    <p className="mt-3 text-lg leading-relaxed text-ink-soft" dangerouslySetInnerHTML={{ __html: it.p }} />
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
       )}
 
-      {/* METHOD */}
+      {/* METHOD: three pillars */}
       {pillars.length > 0 && (
-        <section className="container-x py-16 sm:py-24">
-          <Eyebrow>Notre méthode</Eyebrow>
-          <h2 className="mt-6 max-w-3xl text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">Trois piliers, <Accent>un seul système.</Accent></h2>
-          <ol className="relative mt-12 grid gap-8 lg:grid-cols-3">
-            <div aria-hidden className="absolute left-0 right-0 top-[1.15rem] hidden h-px bg-line-strong lg:block" />
-            {pillars.map((p) => (
-              <li key={p.h} className="relative">
-                <span className="relative z-10 grid size-9 place-items-center rounded-full bg-ink font-mono text-[11px] text-brand">{p.num.replace(/\D/g, "")}</span>
-                <h3 className="mt-5 text-xl font-semibold leading-tight tracking-[-0.025em]">{p.h}</h3>
-                <ul className="mt-4 grid gap-1.5 text-[15px] text-ink-soft">{p.items.map((t) => <li key={t} className="flex gap-2.5"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />{t}</li>)}</ul>
-                {p.goal && <p className="mt-4 text-sm font-medium leading-snug text-ink" dangerouslySetInnerHTML={{ __html: p.goal }} />}
+        <section className="container-x py-20 sm:py-28">
+          <div className="mx-auto max-w-3xl text-center">
+            <Eyebrow>Notre méthode</Eyebrow>
+            <h2 className="mt-6 text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">Trois piliers, <Accent>un seul système.</Accent></h2>
+          </div>
+          <ol className="mt-16 grid items-end gap-5 lg:grid-cols-3">
+            {pillars.map((p, i) => (
+              <li key={p.h} className={cn("relative flex flex-col overflow-hidden rounded-t-[2rem] border border-b-0 border-line-strong bg-gradient-to-b from-white to-surface/40 px-7 pb-0 pt-0", i === 0 ? "lg:min-h-[500px]" : i === 1 ? "lg:min-h-[560px]" : "lg:min-h-[620px]")}>
+                <div className="-mx-7 h-2 bg-brand" />
+                <span className="mt-6 font-serif text-[7rem] italic leading-[0.8] text-ink/[0.07]">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="-mt-6 text-balance text-2xl font-semibold leading-tight tracking-[-0.03em]">{p.h}</h3>
+                <ul className="mt-6 grid gap-0 text-[15px] text-ink-soft">{p.items.map((t) => <li key={t} className="flex gap-3 border-t border-line py-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-deep" />{t}</li>)}</ul>
+                {p.goal && <p className="-mx-7 mt-auto bg-ink px-7 py-6 text-[15px] leading-snug text-white" dangerouslySetInnerHTML={{ __html: p.goal }} />}
               </li>
             ))}
           </ol>
+          <div aria-hidden className="h-3 rounded-b-xl bg-ink" />
         </section>
       )}
 

@@ -18,7 +18,6 @@ export function RdvLanding() {
   const side = rdv.briefHtml.slice(rdv.briefHtml.indexOf('<div class="bf-side">'), rdv.briefHtml.indexOf('<div class="bezel bf-card">'));
   return (
     <>
-      <Html html={rdv.header} />
       <main>
         <Html html={rdv.before} />
         <section className="band" id="brief" style={{ paddingTop: 0 }}><div className="wrap">
@@ -29,7 +28,6 @@ export function RdvLanding() {
         </div></section>
         <Html html={rdv.after} />
       </main>
-      <Html html={wa(rdv.footer)} />
       <a className="btn btn-g btn-lg has-ar sticky-cta" id="sticky" href="#brief" aria-hidden="true" tabIndex={-1}><span>Réserver mon créneau<small>en 1 minute</small></span><Arrow /></a>
       <LandingBehaviours />
     </>
@@ -40,9 +38,7 @@ export function RdvLanding() {
 export function PayLanding() {
   return (
     <>
-      <Html html={pay.header} />
       <main><Html html={pay.main} /></main>
-      <Html html={wa(pay.footer)} />
       <a className="btn btn-g btn-lg has-ar sticky-cta" id="sticky" href="/plan-2027/commander" data-pay aria-hidden="true" tabIndex={-1}><span>Obtenir mon plan de croissance 2027</span><Arrow /></a>
       <LandingBehaviours pay />
     </>

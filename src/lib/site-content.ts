@@ -13,7 +13,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://clientx.ai
 export type Block = { t: "p" | "h2" | "h3" | "q" | "ul" | "ol"; v: string | string[] };
 export type Service = { slug: string; title: string; lead: string; points: string[]; sections: { h: string; paras: string[] }[] };
 export type Category = { slug: string; title: string; blurb: string; services: Service[] };
-export type Post = { slug: string; date: string; title: string; excerpt: string; cat: string; blocks: Block[] };
+export type Post = { img?: string; imgAlt?: string; slug: string; date: string; title: string; excerpt: string; cat: string; blocks: Block[] };
 export type Sector = { slug: string; name: string; hero: string; paras: string[]; related: string[] };
 
 export const CATEGORIES = servicesData as Category[];

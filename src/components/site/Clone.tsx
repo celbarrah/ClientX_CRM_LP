@@ -5,6 +5,7 @@ import { LinkCard } from "@/components/site/Page";
 import { POSTS, fmtDate } from "@/lib/site-content";
 import { parseAccent, type CBlock, type CSection } from "@/lib/clone";
 import { cn } from "@/lib/utils";
+import { ReviewMarquee } from "@/components/site/ReviewMarquee";
 
 /** Renders sections cloned from clientx.uk in the ClientX design (static, no client JS). */
 
@@ -15,7 +16,7 @@ function Title({ text, lvl = 2, dark, className }: { text: string; lvl?: number;
   const { head, accent, tail } = parseAccent(text);
   const Tag = (`h${Math.min(Math.max(lvl, 1), 3)}`) as "h1" | "h2" | "h3";
   return (
-    <Tag className={cn("text-balance font-semibold leading-[1.04] tracking-[-0.045em]", lvl === 1 ? "text-[2.4rem] sm:text-6xl lg:text-[4.2rem]" : "text-3xl sm:text-5xl", className)}>
+    <Tag className={cn("text-balance font-semibold leading-[1.04] tracking-[-0.045em]", lvl === 1 ? "text-[2.4rem] sm:text-6xl lg:text-[4.2rem]" : lvl === 2 ? "text-3xl sm:text-5xl" : "text-2xl sm:text-4xl", className)}>
       {head}{head && accent && !/^[.!?…]+$/.test(accent) ? " " : ""}{accent && <Accent dark={dark}>{accent}</Accent>}{tail}
     </Tag>
   );
@@ -134,20 +135,7 @@ function Group({ run, dark }: { run: Run; dark?: boolean }) {
       const it = run.items as Extract<CBlock, { t: "quote" }>[];
       const seen = new Set<string>();
       const uniq = it.filter((x) => (seen.has(x.q) ? false : (seen.add(x.q), true)));
-      return (
-        <div className="-mx-4 flex w-[calc(100%+2rem)] snap-x gap-4 overflow-x-auto px-4 pb-3 text-left [scrollbar-width:thin] sm:mx-0 sm:w-full sm:px-0">
-          {uniq.map((x, i) => (
-            <figure key={i} className={cn("flex w-[85%] shrink-0 snap-start flex-col rounded-[1.75rem] border p-7 sm:w-[420px]", card)}>
-              {x.co && <figcaption className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">{x.co}</figcaption>}
-              <blockquote className="mt-4 line-clamp-[9] text-pretty text-[15.5px] leading-relaxed">{x.q}</blockquote>
-              <div className="mt-auto flex items-center gap-3 pt-6">
-                {x.av /* eslint-disable-next-line @next/next/no-img-element */ && <img src={x.av} alt="" loading="lazy" className="size-10 rounded-full object-cover" />}
-                <div className="text-sm"><div className="font-semibold">{x.name}</div><div className={dark ? "text-white/55" : "text-muted"}>{x.role}</div></div>
-              </div>
-            </figure>
-          ))}
-        </div>
-      );
+      return <ReviewMarquee reviews={uniq} dark={dark} />;
     }
     case "logo": {
       const it = run.items as Extract<CBlock, { t: "logo" }>[];
