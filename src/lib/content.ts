@@ -28,6 +28,8 @@ export const NAV = [
   { label: "Tarifs", href: "#tarifs" },
   { label: "FAQ", href: "#faq" },
   { label: "Services", href: "/services" },
+  { label: "Agents IA", href: "/fonctionnalites" },
+  { label: "Calculateur CAC", href: "/calculateur-roi" },
   { label: "Blog", href: "/blog" },
   { label: "Partenaires", href: "/partenaires" },
 ];

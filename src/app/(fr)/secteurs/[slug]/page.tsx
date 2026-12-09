@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SECTORS, fmtDate, postBySlug } from "@/lib/site-content";
-import { Crumbs, CtaBand, LinkCard, PageHero, SitePage } from "@/components/site/Page";
-import { Button } from "@/components/ui";
+import { LinkCard, SitePage } from "@/components/site/Page";
+import { CloneSections } from "@/components/site/Clone";
+import { clonePage } from "@/lib/clone";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => SECTORS.map((s) => ({ slug: s.slug }));
@@ -21,20 +22,7 @@ export default async function SectorPage({ params }: P) {
   const posts = s.related.map(postBySlug).filter((p) => !!p);
   return (
     <SitePage>
-      <Crumbs items={[{ label: "Accueil", href: "/" }, { label: "Secteurs", href: "/secteurs" }, { label: s.name }]} />
-      <PageHero compact align="left" eyebrow={s.name} title={s.hero} accent="" lead={s.paras[0]}>
-        <Button href="/#demo" size="lg">Réserver une démo</Button>
-      </PageHero>
-      {s.paras.length > 1 && (
-        <section className="container-x grid gap-6 pb-16 lg:grid-cols-2">
-          {s.paras.slice(1).map((p, i) => (
-            <div key={p} className="rounded-[1.75rem] border border-line bg-surface/60 p-7 sm:p-9">
-              <span className="font-serif text-5xl italic leading-none text-brand-deep">{String(i + 1).padStart(2, "0")}</span>
-              <p className="mt-5 text-lg leading-relaxed text-ink-soft">{p}</p>
-            </div>
-          ))}
-        </section>
-      )}
+      <CloneSections sections={clonePage(s.slug) ?? []} />
       {posts.length > 0 && (
         <section className="container-x border-t border-line py-16 sm:py-20">
           <h2 className="mb-8 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">Pour aller plus loin</h2>
@@ -43,7 +31,6 @@ export default async function SectorPage({ params }: P) {
           </div>
         </section>
       )}
-      <CtaBand />
     </SitePage>
   );
 }

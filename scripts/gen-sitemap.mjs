@@ -7,13 +7,15 @@ const PER_PAGE = 12;
 const urls = [
   ["/", "weekly", 1], ["/en", "weekly", 0.8], ["/partenaires", "monthly", 0.6], ["/en/partners", "monthly", 0.5],
   ["/services", "monthly", 0.9], ["/secteurs", "monthly", 0.8], ["/cas-d-usage", "monthly", 0.8], ["/blog", "weekly", 0.8],
-  ["/innovations", "yearly", 0.5], ["/academy", "yearly", 0.5], ["/contact", "yearly", 0.6], ["/cgv", "yearly", 0.2],
+  ["/innovations", "yearly", 0.5], ["/academy", "yearly", 0.5], ["/contact", "yearly", 0.6], ["/calculateur-roi", "yearly", 0.5], ["/audit", "yearly", 0.4], ["/fonctionnalites", "monthly", 0.7], ["/cgv", "yearly", 0.2],
   ["/mentions-legales", "yearly", 0.2], ["/politique-de-confidentialite", "yearly", 0.2],
   ...services.flatMap((c) => [[`/${c.slug}`, "monthly", 0.7], ...c.services.map((s) => [`/${c.slug}/${s.slug}`, "monthly", 0.7])]),
   ...sectors.map((s) => [`/secteurs/${s.slug}`, "monthly", 0.6]),
   ...Array.from({ length: Math.ceil(blog.length / PER_PAGE) - 1 }, (_, i) => [`/blog/page/${i + 2}`, "weekly", 0.3]),
   ...blog.map((p) => [`/blog/${p.slug}`, "yearly", 0.5, p.date]),
 ];
+const slugs = (file, dir) => [...fs.readFileSync(new URL(`../src/lib/agents/${file}.ts`, import.meta.url), "utf8").matchAll(/^ {4}slug: "([^"]+)"/gm)].map((m) => [`/${dir}/${m[1]}`, "monthly", 0.6]);
+urls.push(...slugs("features-data", "fonctionnalites"), ...slugs("activites-data", "activites"));
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(([p, f, pr, d]) => `  <url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}<changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join("\n") + `\n</urlset>\n`;
 fs.writeFileSync(new URL("../public/sitemap.xml", import.meta.url), xml);
