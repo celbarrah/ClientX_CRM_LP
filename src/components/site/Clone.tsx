@@ -87,12 +87,12 @@ function Group({ run, dark }: { run: Run; dark?: boolean }) {
     case "icon": {
       const it = run.items as Extract<CBlock, { t: "icon" }>[];
       return (
-        <ul className={cn("grid w-full gap-4", it.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : it.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2")}>
+        <ul className={cn("w-full border-b text-left", dark ? "border-white/15" : "border-line-strong")}>
           {it.map((x, i) => (
-            <li key={x.h} className={cn("rounded-[1.5rem] border p-6 sm:p-7", card)}>
-              <span className="font-serif text-4xl italic leading-none text-brand-deep">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-5 text-balance text-xl font-semibold leading-tight tracking-[-0.025em]">{x.h}</h3>
-              {x.p && <p className={cn("mt-2 text-[15px] leading-relaxed", dark ? "text-white/60" : "text-muted")}>{x.p}</p>}
+            <li key={x.h} className={cn("group grid items-baseline gap-x-8 gap-y-1 border-t px-2 py-6 transition-colors duration-300 sm:grid-cols-12 sm:px-6 sm:py-8", dark ? "border-white/15 hover:bg-white/[0.06]" : "border-line-strong hover:bg-ink hover:text-white")}>
+              <span className="font-serif text-4xl italic leading-none text-brand-deep group-hover:text-brand sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="text-balance text-2xl font-semibold leading-tight tracking-[-0.035em] sm:col-span-6 sm:text-3xl">{x.h}</h3>
+              <p className={cn("text-lg leading-snug sm:col-span-5", dark ? "text-white/60" : "text-muted group-hover:text-white/70")}>{x.p}</p>
             </li>
           ))}
         </ul>
@@ -101,12 +101,12 @@ function Group({ run, dark }: { run: Run; dark?: boolean }) {
     case "counter": {
       const it = run.items as Extract<CBlock, { t: "counter" }>[];
       return (
-        <dl className={cn("grid w-full gap-px overflow-hidden rounded-[1.75rem] border", dark ? "border-white/10 bg-white/10" : "border-line bg-line", it.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : it.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+        <dl className={cn("grid w-full gap-x-10 gap-y-10 text-left", it.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : it.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
           {it.map((x, i) => (
-            <div key={i} className={cn("p-7 sm:p-9", dark ? "bg-ink" : "bg-canvas")}>
-              <dd className="font-serif text-6xl italic leading-none tracking-tight text-brand-deep sm:text-7xl">{x.pre}{x.n}{x.sfx}</dd>
-              <dt className="mt-4 text-lg font-semibold tracking-tight">{x.h}</dt>
-              {x.p && <p className={cn("mt-1.5 text-[15px] leading-relaxed", dark ? "text-white/60" : "text-muted")}>{x.p}</p>}
+            <div key={i} className={cn("border-t-2 pt-6", dark ? "border-brand" : "border-ink")}>
+              <dd className="font-serif text-7xl italic leading-[0.9] tracking-tight text-brand-deep sm:text-8xl">{x.pre}{Number(x.n).toLocaleString("fr-FR")}{x.sfx}</dd>
+              <dt className="mt-5 text-xl font-semibold tracking-tight">{x.h}</dt>
+              {x.p && <p className={cn("mt-1.5 max-w-xs text-[15px] leading-relaxed", dark ? "text-white/60" : "text-muted")}>{x.p}</p>}
             </div>
           ))}
         </dl>
@@ -115,20 +115,19 @@ function Group({ run, dark }: { run: Run; dark?: boolean }) {
     case "pillar": {
       const it = run.items as Extract<CBlock, { t: "pillar" }>[];
       return (
-        <div className="grid w-full gap-4 text-left lg:grid-cols-3">
-          {it.map((x) => (
-            <article key={x.h} className={cn("flex flex-col overflow-hidden rounded-[1.75rem] border", card)}>
-              {x.img && /* eslint-disable-next-line @next/next/no-img-element */ <img src={x.img} alt={x.h} loading="lazy" className="aspect-[16/10] w-full object-cover" />}
-              <div className="flex flex-1 flex-col p-7 sm:p-8">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">{x.num}</span>
-                <h3 className="mt-3 text-balance text-2xl font-semibold leading-tight tracking-[-0.03em]">{x.h}</h3>
-                <p className={cn("mt-4 leading-relaxed", dark ? "text-white/65" : "text-muted")}><Rich html={x.p} /></p>
-                {x.items.length > 0 && <ul className="mt-5 grid gap-2">{x.items.map((t) => <li key={t} className="flex gap-2.5"><Check className="mt-1 size-4 shrink-0 text-brand-deep" />{t}</li>)}</ul>}
-                {x.goal && <p className="mt-auto pt-6 text-[15px] font-medium leading-snug"><Rich html={x.goal} /></p>}
+        <ol className="grid w-full items-end gap-5 text-left lg:grid-cols-3">
+          {it.map((x, i) => (
+            <li key={x.h} className={cn("relative flex flex-col overflow-hidden rounded-t-[2rem] border border-b-0", dark ? "border-white/15 bg-white/[0.04]" : "border-line-strong bg-gradient-to-b from-white to-surface/40", i === 0 ? "lg:min-h-[480px]" : i === 1 ? "lg:min-h-[540px]" : "lg:min-h-[600px]")}>
+              <div className="h-2 bg-brand" />
+              <div className="flex flex-1 flex-col px-7 pt-6">
+                <span className={cn("font-serif text-[6.5rem] italic leading-[0.8]", dark ? "text-white/10" : "text-ink/[0.07]")}>{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="-mt-5 text-balance text-2xl font-semibold leading-tight tracking-[-0.03em]">{x.h}</h3>
+                <ul className="mt-5 grid text-[15px]">{x.items.map((t) => <li key={t} className={cn("flex gap-3 border-t py-3", dark ? "border-white/10" : "border-line")}><span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />{t}</li>)}</ul>
               </div>
-            </article>
+              {x.goal && <p className="mt-6 bg-ink px-7 py-6 text-[15px] leading-snug text-white" dangerouslySetInnerHTML={{ __html: x.goal }} />}
+            </li>
           ))}
-        </div>
+        </ol>
       );
     }
     case "quote": {
@@ -155,12 +154,13 @@ function Group({ run, dark }: { run: Run; dark?: boolean }) {
     case "feat": {
       const it = run.items as Extract<CBlock, { t: "feat" }>[];
       return (
-        <div className="grid w-full gap-4 text-left md:grid-cols-2 lg:grid-cols-3">
-          {it.map((x) => (
-            <article key={x.h} className={cn("rounded-[1.75rem] border p-7 sm:p-8", card)}>
-              <p className={cn("text-sm leading-snug", dark ? "text-white/55" : "text-muted")}>{x.sub}</p>
+        <div className="grid w-full gap-x-10 gap-y-14 text-left md:grid-cols-2 lg:grid-cols-3">
+          {it.map((x, i) => (
+            <article key={x.h} className={cn("border-t-2 pt-6", dark ? "border-brand" : "border-ink")}>
+              <span className="font-serif text-3xl italic text-brand-deep">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 text-balance text-2xl font-semibold leading-tight tracking-[-0.03em]">{x.h}</h3>
-              <ul className="mt-5 grid gap-2">{x.items.map((t) => <li key={t} className="flex gap-2.5"><Check className="mt-1 size-4 shrink-0 text-brand-deep" />{t}</li>)}</ul>
+              <p className={cn("mt-2 text-[15px] leading-snug", dark ? "text-white/55" : "text-muted")}>{x.sub}</p>
+              <ul className="mt-5 grid">{x.items.map((t) => <li key={t} className={cn("flex gap-3 border-t py-2.5 text-[15px]", dark ? "border-white/10" : "border-line")}><Check className="mt-0.5 size-4 shrink-0 text-brand-deep" />{t}</li>)}</ul>
             </article>
           ))}
         </div>
@@ -171,18 +171,21 @@ function Group({ run, dark }: { run: Run; dark?: boolean }) {
       for (const b of run.items) {
         if (b.t === "head") cards.push({ h: b.title, ps: [], li: [] });
         else if (cards.length && b.t === "p") {
-          const parts = b.v.split(/<br\s*\/?>/i).map((x) => x.replace(/<\/?b>/g, "").replace(/[⁠\s]+/g, " ").trim()).filter(Boolean);
+          const parts = b.v.split(/<br\s*\/?>/i).map((x) => x.replace(/<\/?b>/g, "").replace(/[\u2060\s]+/g, " ").trim()).filter(Boolean);
           if (parts.length && parts.every((x) => x.startsWith("+"))) cards[cards.length - 1].li.push(...parts.map((x) => x.replace(/^\+\s*/, "")));
           else cards[cards.length - 1].ps.push(b.v);
         } else if (cards.length && b.t === "ul") cards[cards.length - 1].li.push(...b.items);
       }
       return (
-        <div className="grid w-full gap-4 text-left md:grid-cols-2">
-          {cards.map((c) => (
-            <article key={c.h} className={cn("rounded-[1.75rem] border p-7 sm:p-9", card)}>
-              <h3 className="text-balance text-2xl font-semibold leading-tight tracking-[-0.03em]">{c.h}</h3>
-              {c.ps.map((p, i) => <p key={i} className={cn("mt-3 leading-relaxed", dark ? "text-white/65" : "text-muted")}><Rich html={p} /></p>)}
-              {c.li.length > 0 && <ul className="mt-5 grid gap-2">{c.li.map((t) => <li key={t} className="flex gap-2.5"><Check className="mt-1 size-4 shrink-0 text-brand-deep" />{t}</li>)}</ul>}
+        <div className="grid w-full gap-x-10 gap-y-14 text-left md:grid-cols-2">
+          {cards.map((c, i) => (
+            <article key={c.h} className={cn("border-t-2 pt-6", dark ? "border-brand" : "border-ink")}>
+              <div className="flex items-baseline gap-4">
+                <span className="font-serif text-3xl italic text-brand">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-balance text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl">{c.h}</h3>
+              </div>
+              {c.ps.map((p, k) => <p key={k} className={cn("mt-3 leading-relaxed", dark ? "text-white/65" : "text-muted")}><Rich html={p} /></p>)}
+              {c.li.length > 0 && <ul className="mt-5 grid">{c.li.map((t) => <li key={t} className={cn("flex gap-3 border-t py-2.5", dark ? "border-white/10" : "border-line")}><Check className="mt-1 size-4 shrink-0 text-brand" />{t}</li>)}</ul>}
             </article>
           ))}
         </div>
@@ -217,23 +220,49 @@ function Hero({ s }: { s: CSection }) {
       <div className="absolute inset-0 -z-10 bg-paper [mask-image:radial-gradient(ellipse_75%_65%_at_50%_10%,black,transparent)]" />
       <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[560px] rounded-full bg-[radial-gradient(closest-side,rgb(50_220_50/0.3),transparent)]" />
       <div className={cn("container-x grid items-center gap-10", img && !dec ? "lg:grid-cols-2" : "")}>
-        <div><Flow items={rest.map((b) => (b.t === "head" ? { ...b, lvl: 1 } : b.t === "h" ? { ...b, lvl: 1 } : b))} /></div>
+        <div><Flow center={false} items={rest.map((b) => (b.t === "head" ? { ...b, lvl: 1 } : b.t === "h" ? { ...b, lvl: 1 } : b))} /></div>
         {img && !dec && /* eslint-disable-next-line @next/next/no-img-element */ <img src={img.src} alt={img.alt} className="w-full rounded-[2rem] object-cover" />}
       </div>
     </section>
   );
 }
 
-export function CloneSections({ sections, hero = true }: { sections: CSection[]; hero?: boolean }) {
+function SplitRows({ blocks, dark }: { blocks: CBlock[]; dark?: boolean }) {
+  const segs: { img?: Extract<CBlock, { t: "img" }>; rest: CBlock[] }[] = [];
+  for (const b of blocks) {
+    if (b.t === "img") segs.push({ img: b, rest: [] });
+    else if (segs.length) segs[segs.length - 1].rest.push(b);
+    else segs.push({ rest: [b] });
+  }
+  return (
+    <div className="container-x grid gap-16 sm:gap-24">
+      {segs.map((g, i) => (
+        <div key={i} className={cn("grid items-center gap-8 lg:grid-cols-12 lg:gap-16", !g.img && "lg:grid-cols-1")}>
+          {g.img && (
+            <div className={cn("lg:col-span-6", i % 2 === 1 && "lg:order-2")}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={g.img.src} alt={g.img.alt} loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-card" />
+            </div>
+          )}
+          <div className={cn(g.img ? "lg:col-span-6" : "")}><Flow items={g.rest.map((b) => (b.t === "h" ? { ...b, lvl: 2 } : b))} dark={dark} center={false} /></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function CloneSections({ sections, hero = true, flush }: { sections: CSection[]; hero?: boolean; flush?: boolean }) {
   return (
     <>
       {sections.map((s, si) => {
         if (si === 0 && hero && s.blocks.some((b) => (b.t === "head" && b.lvl === 1) || (b.t === "h" && b.lvl === 1))) return <Hero key={si} s={s} />;
-        const body = (
+        const splitLike = s.blocks.length > 2 && s.blocks[0].t === "img" && s.blocks.filter((b) => b.t === "img").length >= 1 && !s.blocks.some((b) => ["icon", "counter", "pillar", "quote", "logo", "feat", "acc"].includes(b.t));
+        const body = splitLike ? <SplitRows blocks={s.blocks} dark={s.dark} /> : (
           <div className="container-x flex flex-col items-center gap-10">
             {runs(s.blocks).map((r, i, all) => (r.kind === "flow" ? <Flow key={i} items={r.items} dark={s.dark} center /> : <Group key={i} run={r} dark={s.dark} />))}
           </div>
         );
+        if (flush) return <div key={si}>{body}</div>;
         return s.dark ? (
           <section key={si} className="px-3 py-3 sm:px-4">
             <div className="grain relative isolate mx-auto max-w-[1600px] overflow-hidden rounded-[2.5rem] bg-ink py-16 text-white sm:py-24">
