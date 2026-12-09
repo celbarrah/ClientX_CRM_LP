@@ -77,11 +77,11 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
                     </div>
                     <div className="mt-2 grid gap-2 md:grid-cols-2">
                       <a href="/reserver" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] bg-ink p-5 text-white">
-                        <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand">Gratuit</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">Réserver mon créneau avec un expert</span></span>
+                        <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand">{lang === "en" ? "Free" : "Gratuit"}</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">{lang === "en" ? "Book a slot with an expert" : "Réserver mon créneau avec un expert"}</span></span>
                         <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-ink transition-transform group-hover:translate-x-1">→</span>
                       </a>
                       <a href="/plan-2027" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] border border-line bg-white p-5">
-                        <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Plan 2027</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">Commander mon plan marketing</span></span>
+                        <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Plan 2027</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">{lang === "en" ? "Order my marketing plan" : "Commander mon plan marketing"}</span></span>
                         <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-brand transition-transform group-hover:translate-x-1">→</span>
                       </a>
                     </div>
