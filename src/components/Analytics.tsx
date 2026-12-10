@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 import { captureAttribution } from "@/lib/attribution";
 import { captureFunnelAttribution } from "@/lib/funnel";
 
@@ -18,6 +19,9 @@ const isGTM = GOOGLE_TAG_ID?.startsWith("GTM-");
  * only when their IDs are set in the environment. Also captures UTMs on every page.
  */
 export function Analytics() {
+  // The two landing funnels run their own Tag Manager container (GTM-WGJ3SDLL, see FunnelTags): the site container and
+  // the site Meta pixels stay off there, as on the former static pages, so no event is counted twice.
+  const funnel = /^\/(reserver|plan-2027)(\/|$)/.test(usePathname() ?? "");
   useEffect(() => {
     captureAttribution();
     captureFunnelAttribution(); // same campaign parameters, kept for the landing funnels (brief webhook payload)
@@ -25,13 +29,13 @@ export function Analytics() {
 
   return (
     <>
-      {GOOGLE_TAG_ID && isGTM && (
+      {!funnel && GOOGLE_TAG_ID && isGTM && (
         <Script id="gtm" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GOOGLE_TAG_ID}');`}
         </Script>
       )}
 
-      {GOOGLE_TAG_ID && !isGTM && (
+      {!funnel && GOOGLE_TAG_ID && !isGTM && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`} strategy="afterInteractive" />
           <Script id="gtag" strategy="afterInteractive">
@@ -40,7 +44,7 @@ export function Analytics() {
         </>
       )}
 
-      {META_PIXEL_ID && (
+      {!funnel && META_PIXEL_ID && (
         <Script id="meta-pixel" strategy="afterInteractive">
           {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');${META_PIXEL_IDS.map((id) => `fbq('init','${id}');`).join("")}fbq('track','PageView');`}
         </Script>

@@ -1,12 +1,11 @@
 import Script from "next/script";
 
-// The landing funnels always run the ClientX Tag Manager container (GTM-WGJ3SDLL), as the former static pages did.
-// When the site already loads a GTM container through NEXT_PUBLIC_GOOGLE_TAG_ID (components/Analytics.tsx), nothing is added here.
-const SITE_TAG = (process.env.NEXT_PUBLIC_GOOGLE_TAG_ID ?? "").trim();
+// The landing funnels always run the ClientX funnel Tag Manager container (GTM-WGJ3SDLL), on every funnel page including the thank-you pages,
+// exactly as the former static pages did: Meta, Google Ads and LinkedIn are configured inside that container.
+// components/Analytics.tsx switches the site container and the site Meta pixels off on these routes.
 const FUNNEL_GTM = "GTM-WGJ3SDLL";
 
 export function FunnelTags() {
-  if (SITE_TAG.startsWith("GTM-")) return null;
   return (
     <>
       <Script id="funnel-gtm" strategy="afterInteractive">

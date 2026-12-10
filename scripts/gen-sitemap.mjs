@@ -7,7 +7,7 @@ const PER_PAGE = 12;
 const urls = [
   ["/", "weekly", 1], ["/en", "weekly", 0.8], ["/partenaires", "monthly", 0.6], ["/en/partners", "monthly", 0.5],
   ["/secteurs", "monthly", 0.8], ["/cas-d-usage", "monthly", 0.8], ["/blog", "weekly", 0.8],
-  ["/innovations", "yearly", 0.5], ["/academy", "yearly", 0.5], ["/contact", "yearly", 0.6], ["/calculateur-roi", "yearly", 0.5], ["/audit", "yearly", 0.4], ["/fonctionnalites", "monthly", 0.7], ["/cgv", "yearly", 0.2],
+  ["/innovations", "yearly", 0.5], ["/academy", "yearly", 0.5], ["/contact", "yearly", 0.6], ["/calculateur-roi", "yearly", 0.5], ["/audit", "yearly", 0.4], ["/fonctionnalites", "monthly", 0.7], ["/cgv", "yearly", 0.2], ["/livre", "yearly", 0.4], ["/prompts-ia", "yearly", 0.4], ["/tunnel-de-vente", "yearly", 0.4], ["/rejoignez-nous", "yearly", 0.4], ["/terms-conditions", "yearly", 0.2], ["/academy/introduction-a-lia", "yearly", 0.4],
   ["/mentions-legales", "yearly", 0.2], ["/politique-de-confidentialite", "yearly", 0.2],
   ...services.flatMap((c) => [[`/${c.slug}`, "monthly", 0.7], ...c.services.map((s) => [`/${c.slug}/${s.slug}`, "monthly", 0.7])]),
   ...sectors.map((s) => [`/secteurs/${s.slug}`, "monthly", 0.6]),
