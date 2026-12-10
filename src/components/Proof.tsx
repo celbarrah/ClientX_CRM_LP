@@ -1,27 +1,13 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { copy, type Lang } from "@/lib/i18n";
-import { SECTOR_ICONS } from "@/components/Archive";
+import { ReviewMarquee, type Review } from "@/components/site/ReviewMarquee";
+import REVIEWS from "@/data/reviews.json";
 import { Accent, Eyebrow, Reveal, Sticker } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
 /** Testimonials + trust + support in one section. */
 export function Proof({ lang = "fr" }: { lang?: Lang }) {
-  const { TESTIMONIALS, TRUST, SUPPORT, USE_CASES, UI } = copy(lang);
+  const { TRUST, SUPPORT, UI } = copy(lang);
   const p = UI.proof;
-  const [i, setI] = useState(0);
-  const t = TESTIMONIALS[i];
-  const Icon = SECTOR_ICONS[t.sector];
-  const sector = USE_CASES.find((u) => u.key === t.sector)?.sector;
-  const go = (d: number) => setI((v) => (v + d + TESTIMONIALS.length) % TESTIMONIALS.length);
-
-  useEffect(() => {
-    const id = setTimeout(() => go(1), 8000);
-    return () => clearTimeout(id);
-  }, [i]);
-
   return (
     <section className="relative isolate overflow-hidden py-24 sm:py-32">
       <div className="absolute inset-0 -z-10 bg-paper [mask-image:radial-gradient(ellipse_60%_60%_at_50%_40%,black,transparent)]" />
@@ -30,44 +16,10 @@ export function Proof({ lang = "fr" }: { lang?: Lang }) {
           <Eyebrow>{p.eyebrow}</Eyebrow>
         </Reveal>
 
-        <div className="relative mx-auto mt-24 max-w-4xl text-center sm:mt-28">
-          <span className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 font-serif text-[9rem] leading-none text-brand/40 sm:-top-16 sm:text-[12rem]">
-            “
-          </span>
-          <div className="relative min-h-[15rem] sm:min-h-[13rem]">
-            <figure key={i}>
-                <blockquote className="text-balance font-serif text-[1.9rem] leading-[1.15] sm:text-5xl">{t.quote}</blockquote>
-                <figcaption className="mt-8 flex items-center justify-center gap-3">
-                  <span className="grid size-11 place-items-center rounded-full bg-ink text-brand">
-                    <Icon className="size-5" strokeWidth={1.7} />
-                  </span>
-                  <span className="text-left">
-                    <span className="block font-semibold">{t.role}</span>
-                    <span className="block text-sm text-muted">{sector}</span>
-                  </span>
-                </figcaption>
-            </figure>
-          </div>
-
-          <div className="mt-10 flex items-center justify-center gap-4">
-            <button onClick={() => go(-1)} aria-label={p.prev} className="grid size-11 place-items-center rounded-full border border-line-strong transition-colors hover:bg-ink hover:text-white">
-              <ArrowLeft className="size-4" />
-            </button>
-            <div className="flex gap-1.5">
-              {TESTIMONIALS.map((_, k) => (
-                <button
-                  key={k}
-                  onClick={() => setI(k)}
-                  aria-label={p.item(k + 1)}
-                  className={cn("h-1.5 rounded-full", k === i ? "w-8 bg-brand" : "w-3 bg-ink/15")}
-                />
-              ))}
-            </div>
-            <button onClick={() => go(1)} aria-label={p.next} className="grid size-11 place-items-center rounded-full border border-line-strong transition-colors hover:bg-ink hover:text-white">
-              <ArrowRight className="size-4" />
-            </button>
-          </div>
-        </div>
+        {/* Real client reviews (from clientx.uk), two rows drifting in opposite directions */}
+        <Reveal className="-mx-5 mt-14 sm:-mx-8">
+          <ReviewMarquee reviews={REVIEWS as Review[]} />
+        </Reveal>
 
         {/* Trust strip */}
         <Reveal className="mt-20 grid border-y border-line-strong sm:grid-cols-3">
