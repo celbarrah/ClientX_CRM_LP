@@ -37,6 +37,9 @@ export function ServiceLayout({ cat, service, index, sections }: { cat: Category
   const next = siblings[(index + 1) % siblings.length];
   // Shared closing sections (clients, proof, articles); "Nos Expertises" lives in the mega menu now.
   const tail = sections.filter((s, i) => i > 2 && !s.blocks.some((b) => (b.t === "head" && /expertises/i.test(b.title)) || b.t === "pillar"));
+  // ClientX's own cut-out portraits from clientx.uk, one per category
+  const HERO_IMGS = ["/clone/2026/02/CX-V-1-2.png", "/clone/2026/02/CX-V-2-1.png", "/clone/2026/02/CX-V-3-1.png"];
+  const heroImg = HERO_IMGS[(cat.slug.length + index) % HERO_IMGS.length];
   const pillars = sections.flatMap((s) => s.blocks).filter((b): b is Extract<CBlock, { t: "pillar" }> => b.t === "pillar");
 
   return (
@@ -60,19 +63,22 @@ export function ServiceLayout({ cat, service, index, sections }: { cat: Category
               <Button href="/plan-2027" size="lg" variant="ghost" icon={false}>Voir le plan 2027</Button>
             </div>
           </div>
-          <aside className="grain relative isolate overflow-hidden rounded-[2rem] bg-ink p-7 text-white lg:col-span-5 lg:p-9">
+          <aside className="grain relative isolate overflow-hidden rounded-[2rem] bg-ink text-white lg:col-span-5">
             <div className="absolute inset-0 -z-10 bg-grid-dark [mask-image:radial-gradient(ellipse_80%_70%_at_100%_0%,black,transparent)]" />
-            <div className="flex items-start justify-between">
-              <span className="font-serif text-7xl italic leading-none text-brand">{String(index + 1).padStart(2, "0")}</span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">sur {String(siblings.length).padStart(2, "0")} · {cat.title}</span>
+            <div className="relative flex h-72 items-end justify-center overflow-hidden sm:h-80">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 top-8 -z-10 bg-[radial-gradient(closest-side,rgb(50_220_50/0.35),transparent)]" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={heroImg} alt="" className="h-full w-auto max-w-none object-contain object-bottom" />
+              <span className="absolute left-6 top-6 font-serif text-6xl italic leading-none text-brand">{String(index + 1).padStart(2, "0")}</span>
+              <span className="absolute right-6 top-7 hidden font-mono sm:block text-[11px] uppercase tracking-[0.14em] text-white/50">sur {String(siblings.length).padStart(2, "0")} · {cat.title}</span>
             </div>
-            <dl className="mt-8 grid gap-5">
-              {counters.length ? counters.map((c, i) => (
-                <div key={i} className="border-t border-white/10 pt-4">
-                  <dd className="font-serif text-5xl italic leading-none tracking-tight text-brand">{c.pre}{Number(c.n).toLocaleString("fr-FR")}{c.sfx}</dd>
-                  <dt className="mt-2 text-[15px] text-white/70">{c.p || c.h}</dt>
+            <dl className={cn("grid gap-px border-t border-white/10 bg-white/10", counters.length > 1 ? "grid-cols-2" : "grid-cols-1")}>
+              {counters.length ? counters.slice(0, 2).map((c, i) => (
+                <div key={i} className="bg-ink p-6">
+                  <dd className="font-serif text-4xl italic leading-none tracking-tight text-brand sm:text-5xl">{c.pre}{Number(c.n).toLocaleString("fr-FR")}{c.sfx}</dd>
+                  <dt className="mt-2 text-sm leading-snug text-white/70">{c.p || c.h}</dt>
                 </div>
-              )) : <p className="text-white/70">{service.lead}</p>}
+              )) : <p className="bg-ink p-6 text-white/70">{service.lead}</p>}
             </dl>
           </aside>
         </div>
