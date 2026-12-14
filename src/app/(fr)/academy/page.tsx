@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ACADEMY } from "@/lib/site-content";
 import { CtaBand, PageHero, SitePage } from "@/components/site/Page";
+import { Embed, GHL_FORMS } from "@/components/site/Embed";
 import { Prose } from "@/components/site/Prose";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function Academy() {
           </ul>
         </div>
       </div>
+      <section className="container-x pb-20"><Embed src={GHL_FORMS.academy} title="Demande d’information Academy" height={680} className="mx-auto max-w-2xl" /></section>
       <CtaBand title="Parlons de votre" accent="formation" />
     </SitePage>
   );
