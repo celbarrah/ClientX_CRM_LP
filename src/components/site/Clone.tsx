@@ -221,7 +221,7 @@ function Hero({ s }: { s: CSection }) {
       <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[560px] rounded-full bg-[radial-gradient(closest-side,rgb(50_220_50/0.3),transparent)]" />
       <div className={cn("container-x grid items-center gap-10", img && !dec ? "lg:grid-cols-2" : "")}>
         <div><Flow center={false} items={rest.map((b) => (b.t === "head" ? { ...b, lvl: 1 } : b.t === "h" ? { ...b, lvl: 1 } : b))} /></div>
-        {img && !dec && /* eslint-disable-next-line @next/next/no-img-element */ <img src={img.src} alt={img.alt} className="w-full rounded-[2rem] object-cover" />}
+        {img && !dec && /* eslint-disable-next-line @next/next/no-img-element */ <img src={img.src} alt={img.alt} className={/\.png(\?|$)/i.test(img.src) ? "mx-auto h-auto max-h-[34rem] w-full object-contain" : "w-full rounded-[2rem] object-cover"} />}
       </div>
     </section>
   );
@@ -241,7 +241,7 @@ function SplitRows({ blocks, dark }: { blocks: CBlock[]; dark?: boolean }) {
           {g.img && (
             <div className={cn("lg:col-span-6", i % 2 === 1 && "lg:order-2")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={g.img.src} alt={g.img.alt} loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-card" />
+              <img src={g.img.src} alt={g.img.alt} loading="lazy" className={/\.png(\?|$)/i.test(g.img.src) ? "mx-auto h-auto max-h-[34rem] w-full object-contain" : "aspect-[4/3] w-full rounded-[2rem] object-cover shadow-card"} />
             </div>
           )}
           <div className={cn(g.img ? "lg:col-span-6" : "")}><Flow items={g.rest.map((b) => (b.t === "h" ? { ...b, lvl: 2 } : b))} dark={dark} center={false} /></div>
