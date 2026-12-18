@@ -147,6 +147,30 @@ export function CalendarPage({ funnel }: { funnel: FunnelId }) {
   );
 }
 
+
+/** "While you wait" card shown under both thank-you timelines: the ClientX consultant portrait and two useful reads. */
+function WhileYouWait({ funnel }: { funnel: FunnelId }) {
+  const links = funnel === "rdv"
+    ? [["/fonctionnalites/demos", "Voir nos agents IA en action"], ["/blog", "Lire nos analyses marketing"]]
+    : [["/fonctionnalites/demos", "Voir nos agents IA en action"], ["/cas-d-usage", "Découvrir des cas d’usage"]];
+  return (
+    <div className="grain relative isolate mt-10 overflow-hidden rounded-[1.75rem] bg-[#0b0b0b] text-white" style={{ textAlign: "left" }}>
+      <div className="pointer-events-none absolute -right-16 -top-20 -z-10 size-[340px] rounded-full bg-[radial-gradient(closest-side,rgba(50,220,50,0.35),transparent)]" />
+      <div className="grid items-end gap-0 sm:grid-cols-[200px_1fr]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/clone/2026/02/CX-V-3-1.png" alt="" className="mx-auto h-52 w-auto object-contain object-bottom sm:h-60" />
+        <div className="p-6 sm:p-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">Pendant ce temps</p>
+          <p className="mt-2 text-xl font-semibold leading-snug tracking-[-0.02em]">Votre consultant prépare votre séance. Explorez ce que nous construisons pour vous.</p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {links.map(([h, t]) => <a key={h} href={h} className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/90 transition-colors hover:bg-white hover:text-black">{t} →</a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------ thank-you pages ------------------------------ */
 /** After the booking. Counted once per browser; a reload does not count again. */
 export function BookingThanks({ funnel }: { funnel: FunnelId }) {
@@ -189,6 +213,7 @@ export function BookingThanks({ funnel }: { funnel: FunnelId }) {
           </>
         )}
       </ol>
+      <WhileYouWait funnel={funnel} />
       <div className="cta">
         <WaLink text="Bonjour ClientX, je viens de réserver mon rendez-vous et j’ai une question." />
         <a className="btn btn-o" href="/">Retour au site ClientX</a>
@@ -229,6 +254,7 @@ export function PaymentThanks() {
         <li><span className="n">4</span><div><b>Votre consultant analyse votre situation</b><p>Pendant 5 jours ouvrés, il étudie votre tunnel de vente et prépare votre plan.</p></div></li>
         <li><span className="n">5</span><div><b>Il vous présente votre plan</b><p>En visio, au créneau que vous aurez choisi.</p></div></li>
       </ol>
+      <WhileYouWait funnel="pay" />
       <div className="cta"><WaLink text="Bonjour ClientX, je viens de réserver ma séance et j’ai une question." /></div>
       <p className="small" style={{ marginTop: 12 }}>Le lien de votre brief est personnel : il vous est envoyé sur WhatsApp et par email. Rien d’autre à faire pour l’instant.</p>
     </div></main>
