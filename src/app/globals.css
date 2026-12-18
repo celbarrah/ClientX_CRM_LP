@@ -185,3 +185,15 @@ html {
 .mq-fwd { animation: mq-fwd 70s linear infinite; }
 .mq-rev { animation: mq-rev 80s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .mq-fwd, .mq-rev { animation: none; } }
+
+/* ---- Agents demos (ported from the Agents project) ---- */
+.agents-demo {
+  --ink: #000; --text: #1a1a1a; --muted: #666; --faint: #999;
+  --green-text: #16a34a; --green-soft: #eafaf0; --font-display: var(--font-sans);
+}
+.agents-demo .orb { position: absolute; border-radius: 999px; filter: blur(90px); pointer-events: none; background: radial-gradient(circle, rgba(50,220,50,.55), transparent 70%); }
+.agents-demo .glass-pill { background: rgba(255,255,255,.7); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(10,30,15,.06), 0 8px 24px -12px rgba(16,60,28,.2); }
+.agents-demo .glass-card { position: relative; background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.72)); border: 1px solid rgba(255,255,255,.9); border-radius: 24px; backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 0 0 1px rgba(10,30,15,.06), 0 1px 0 #fff inset, 0 24px 50px -24px rgba(16,60,28,.18), 0 4px 12px -4px rgba(16,60,28,.06); }
+.agents-demo .grad-ink { background: linear-gradient(180deg,#000 20%,#3b4540 75%,#6b7570 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.agents-demo .accent-serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--green-text); }
+.agents-demo .no-scrollbar { scrollbar-width: none; } .agents-demo .no-scrollbar::-webkit-scrollbar { display: none; }

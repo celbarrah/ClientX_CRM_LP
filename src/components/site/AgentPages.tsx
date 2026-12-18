@@ -219,6 +219,13 @@ export function AgentsIndex() {
           ))}
         </ul>
       </section>
+      <section className="container-x pb-16 sm:pb-24">
+        <Link href="/fonctionnalites/demos" className="group grain relative isolate flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:flex-row sm:items-center sm:p-12">
+          <div className="pointer-events-none absolute -right-20 -top-24 -z-10 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgb(50_220_50/0.3),transparent)]" />
+          <div><span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">Léa · Axel · Jade · Max</span><h2 className="mt-3 max-w-xl text-balance text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl">Voyez nos agents <Accent>au travail.</Accent></h2><p className="mt-3 max-w-lg text-white/65">Appel vocal, chat, avis clients et automatisations : testez chaque simulation en direct.</p></div>
+          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-brand text-ink transition-transform group-hover:translate-x-1"><ArrowRight className="size-6" /></span>
+        </Link>
+      </section>
       <section className="container-x pb-20 sm:pb-28">
         <Label n="02">Votre métier</Label>
         <h2 className="mt-6 max-w-3xl text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">Un agent pensé pour <Accent>votre activité.</Accent></h2>
