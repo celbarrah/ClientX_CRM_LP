@@ -59,7 +59,37 @@ export function BriefForm({ funnel }: { funnel: FunnelId }) {
         setPaid((first ? "Merci " + first + ", votre" : "Votre") + " paiement est bien reçu.");
       }
     }
-    const step = Math.min(store.get<number>("brief_step", funnel) || 0, screens.length - 1);
+    let step = Math.min(store.get<number>("brief_step", funnel) || 0, screens.length - 1);
+    // Resume link (reminder sent by the CRM): ?step=N&cid=...&first_name=...&sector=... -> prefill the answers and open the step after N.
+    // step = number of steps already submitted (1 to 3). Works from any browser: the CRM contact is the source of truth.
+    if (funnel === "rdv") {
+      try {
+        const q = new URLSearchParams(location.search), n = parseInt(q.get("step") || "", 10);
+        if (n >= 1) {
+          const norm = (v: string) => v.replace(/[\[\]"]/g, "").trim();
+          screens.slice(0, 3).forEach((sc) => sc.fields.forEach((f) => {
+            let v = q.get(f.id);
+            if (v === null || !norm(v)) return;
+            if (f.id === "phone") v = (/^\s/.test(v) ? "+" : "") + norm(v);
+            const opts = f.opts || [];
+            if (f.type === "radio") {
+              const t = norm(v).toLowerCase();
+              const ex = opts.find((o) => o.toLowerCase() === t) || [...opts].sort((a, b) => b.length - a.length).find((o) => t.indexOf(o.toLowerCase()) >= 0);
+              if (ex) d[f.id] = ex;
+            } else if (f.type === "check") {
+              let t = v.toLowerCase();
+              const got: string[] = [];
+              [...opts].sort((a, b) => b.length - a.length).forEach((o) => { if (t.indexOf(o.toLowerCase()) >= 0) { got.push(o); t = t.split(o.toLowerCase()).join(" "); } });
+              d[f.id] = opts.filter((o) => got.includes(o));
+            } else d[f.id] = norm(v);
+          }));
+          ref(); // keeps ?cid= (the CRM contact id) for the final webhook before the address is cleaned
+          step = Math.max(0, Math.min(n, screens.length - 1));
+          store.set("brief", d, funnel); store.set("brief_step", step, funnel);
+          history.replaceState(null, "", location.pathname + "#brief"); // no personal data left in the address bar
+        }
+      } catch {}
+    }
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setData(d); setCur(step); setReady(true);
   }, [funnel, screens.length]);
@@ -99,7 +129,23 @@ export function BriefForm({ funnel }: { funnel: FunnelId }) {
   function submit(e: FormEvent) {
     e.preventDefault();
     if (!check()) return;
-    if (!last) { setCur(cur + 1); store.set("brief_step", cur + 1, funnel); top(); return; }
+    if (!last) {
+      // Every step but the last: GTM event + save the answers so far in the CRM contact (never blocks the visitor for more than 6 s).
+      // The payment brief starts at "Entreprise", which is step 2 of the CRM mapping (the contact was captured before payment).
+      const stepNo = funnel === "rdv" ? cur + 1 : cur + 2;
+      track("brief_step_" + stepNo);
+      const contact = store.get<Contact>("contact") || {};
+      const names = String(contact.name || "").trim().split(/\s+/).filter(Boolean);
+      const soFar: Data = funnel === "rdv" ? data : { first_name: contact.first || names[0] || "", last_name: contact.last || names.slice(1).join(" "), email: contact.email || "", phone: contact.whatsapp || "", company: contact.company || "", ...data };
+      const dry = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]dry=1/.test(location.search);
+      setBusy(true);
+      const call = fetch("/api/step", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ step: stepNo, funnel, lead: soFar, utm: store.get("utm") || {}, dry }) })
+        .then((r) => r.json())
+        .then((j) => { if (j?.contact_id) { store.set("contact_id", j.contact_id, funnel); try { if (!ref()) sessionStorage.setItem("cx_cid", j.contact_id); } catch {} } })
+        .catch(() => {});
+      Promise.race([call, new Promise((r) => setTimeout(r, 6000))]).then(() => { setBusy(false); setCur(cur + 1); store.set("brief_step", cur + 1, funnel); top(); });
+      return;
+    }
     const q = scoreLead(data);
     setBusy(true);
     let lead: Data;
@@ -114,7 +160,7 @@ export function BriefForm({ funnel }: { funnel: FunnelId }) {
     }
     store.set("lead", lead, funnel);
     store.set("brief_step", 0, funnel);
-    send(F, "brief_complete", { cid: ref(), contact_id: ref(), oid: oref(), lead }).then(() => {
+    send(F, "brief_complete", { cid: ref() || store.get<string>("contact_id", funnel) || "", contact_id: ref() || store.get<string>("contact_id", funnel) || "", oid: oref(), lead }).then(() => {
       if (funnel === "rdv") {
         const p = new URLSearchParams();
         [["first_name", data.first_name], ["last_name", data.last_name], ["email", data.email], ["phone", data.phone]].forEach(([k, v]) => v && p.set(k, v));

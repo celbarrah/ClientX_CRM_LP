@@ -179,9 +179,9 @@ const attribution = () => {
 };
 
 /* ----------------------------- tracking ----------------------------- */
-// checkout = click on "Payer" → GA4 generate_lead + begin_checkout; purchase → purchase; booking → schedule; brief_complete → generate_lead.
+// checkout = click on "Payer" → GA4 generate_lead + begin_checkout; purchase → purchase; booking → schedule; brief_complete → brief_complete; brief_step_N → brief_step_N.
 // Meta Lead / InitiateCheckout / Purchase / Schedule are mapped from these dataLayer events inside GTM.
-const GA_EVENTS: Record<string, string[]> = { checkout: ["generate_lead", "begin_checkout"], purchase: ["purchase"], booking: ["schedule"], brief_complete: ["generate_lead"] };
+const GA_EVENTS: Record<string, string[]> = { checkout: ["generate_lead", "begin_checkout"], purchase: ["purchase"], booking: ["schedule"], brief_complete: ["brief_complete"], brief_step_1: ["brief_step_1"], brief_step_2: ["brief_step_2"], brief_step_3: ["brief_step_3"] };
 type W = Window & { dataLayer?: unknown[] };
 export function track(event: string, order?: Order | number) {
   const o = order && typeof order === "object" ? order : null;
