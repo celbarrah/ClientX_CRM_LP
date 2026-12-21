@@ -151,8 +151,8 @@ export function CalendarPage({ funnel }: { funnel: FunnelId }) {
 /** "While you wait" card shown under both thank-you timelines: the ClientX consultant portrait and two useful reads. */
 function WhileYouWait({ funnel }: { funnel: FunnelId }) {
   const links = funnel === "rdv"
-    ? [["/fonctionnalites/demos", "Voir nos agents IA en action"], ["/blog", "Lire nos analyses marketing"]]
-    : [["/fonctionnalites/demos", "Voir nos agents IA en action"], ["/cas-d-usage", "Découvrir des cas d’usage"]];
+    ? [["/agents-ia", "Voir nos agents IA en action"], ["/blog", "Lire nos analyses marketing"]]
+    : [["/agents-ia", "Voir nos agents IA en action"], ["/cas-d-usage", "Découvrir des cas d’usage"]];
   return (
     <div className="grain relative isolate mt-10 overflow-hidden rounded-[1.75rem] bg-[#0b0b0b] text-white" style={{ textAlign: "left" }}>
       <div className="pointer-events-none absolute -right-16 -top-20 -z-10 size-[340px] rounded-full bg-[radial-gradient(closest-side,rgba(50,220,50,0.35),transparent)]" />

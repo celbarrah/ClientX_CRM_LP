@@ -21,7 +21,7 @@ export const NAV: C<"NAV"> = [
   { label: "Expertise", href: "/expertises" },
   { label: "Sectors", href: "/secteurs" },
   { label: "Use cases", href: "/cas-d-usage" },
-  { label: "AI agents", href: "/fonctionnalites" },
+  { label: "AI agents", href: "/agents-ia" },
   { label: "CAC calculator", href: "/calculateur-roi" },
   { label: "Plan 2027", href: "/plan-2027" },
   { label: "Blog", href: "/blog" },

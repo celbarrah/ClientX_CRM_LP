@@ -163,14 +163,19 @@ html {
 }
 
 /* Long-form text (blog, legal pages) */
-.prose-cx { font-size: 1.0625rem; line-height: 1.75; color: var(--color-ink-soft); }
+.prose-cx { font-size: 1.1875rem; line-height: 1.8; color: var(--color-ink-soft); counter-reset: sec; }
+.prose-cx > p:first-child { font-size: 1.4rem; line-height: 1.55; color: var(--color-ink); letter-spacing: -0.015em; }
+.prose-cx h2 { counter-increment: sec; }
+.prose-cx h2::before { content: counter(sec, decimal-leading-zero); display: block; margin-bottom: 0.6rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--color-brand-deep); }
 .prose-cx > * + * { margin-top: 1.25rem; }
-.prose-cx h2 { margin-top: 3rem; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 600; color: var(--color-ink); text-wrap: balance; }
+.prose-cx h2 { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--color-line); scroll-margin-top: 7rem; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 600; color: var(--color-ink); text-wrap: balance; }
 .prose-cx h3 { margin-top: 2.25rem; font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; color: var(--color-ink); text-wrap: balance; }
 .prose-cx ul, .prose-cx ol { padding-left: 1.4rem; display: grid; gap: 0.5rem; }
-.prose-cx ul { list-style: none; padding-left: 0; }
+.prose-cx ul { list-style: none; padding: 0.4rem 1.4rem; border: 1px solid var(--color-line); border-radius: 1.25rem; background: rgb(255 255 255 / 0.6); gap: 0; }
+.prose-cx ul li + li { border-top: 1px solid var(--color-line); }
+.prose-cx ul li { padding-top: 0.9rem; padding-bottom: 0.9rem; }
 .prose-cx ul li { position: relative; padding-left: 1.6rem; }
-.prose-cx ul li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--color-brand); box-shadow: 0 0 0 4px rgb(50 220 50 / 0.18); }
+.prose-cx ul li::before { content: ""; position: absolute; left: 0; top: 1.5em; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--color-brand); box-shadow: 0 0 0 4px rgb(50 220 50 / 0.18); }
 .prose-cx ol { list-style: decimal; }
 .prose-cx blockquote { border-left: 3px solid var(--color-brand); padding-left: 1.25rem; font-family: var(--font-serif); font-style: italic; font-size: 1.35rem; color: var(--color-ink); }
 .prose-cx a { color: var(--color-brand-deep); text-decoration: underline; text-underline-offset: 3px; }

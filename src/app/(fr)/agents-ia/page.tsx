@@ -5,7 +5,7 @@ import { AgentDemoSection } from "@/components/agents/AgentDemoSection";
 export const metadata: Metadata = {
   title: "Nos agents IA en action | ClientX",
   description: "Simulations de Léa (voice AI), Axel (chat AI), Jade (avis clients) et Max (automatisation) : voyez-les travailler.",
-  alternates: { canonical: "/fonctionnalites/demos" },
+  alternates: { canonical: "/agents-ia" },
 };
 export default function Page() {
   return (
