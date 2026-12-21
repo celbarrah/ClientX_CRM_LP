@@ -7,12 +7,12 @@ import { splitAccent } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 
 /** Header + content + footer shared by every content page (services, blog, sectors, use cases…). */
-export function SitePage({ children }: { children: React.ReactNode }) {
+export function SitePage({ children, lang = "fr" }: { children: React.ReactNode; lang?: "fr" | "en" }) {
   return (
     <>
-      <Header home={false} lang="fr" />
+      <Header home={false} lang={lang} />
       <main>{children}</main>
-      <Footer lang="fr" />
+      <Footer lang={lang} />
     </>
   );
 }

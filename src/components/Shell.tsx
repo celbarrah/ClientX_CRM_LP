@@ -8,7 +8,7 @@ import "@/app/globals.css";
 // <html> and <body> shared by the French and English root layouts (app/(fr) and app/(en)).
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", preload: false });
 const instrument = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
@@ -32,7 +32,7 @@ export function siteMetadata(lang: Lang): Metadata {
 
 export function Shell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang={lang} className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+    <html lang={lang} data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
       <body>
         <GtmNoScript />
         {children}

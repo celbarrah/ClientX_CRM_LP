@@ -1,14 +1,15 @@
 import { copy, homeOf, type Lang } from "@/lib/i18n";
 import { Logo } from "@/components/ui";
 import { Footer } from "@/components/Footer";
+import { A } from "@/components/SmartLink";
 
 export function LegalPage({ title, lang = "fr", children }: { title: string; lang?: Lang; children: React.ReactNode }) {
   return (
     <>
       <header className="container-x flex h-20 items-center">
-        <a href={homeOf(lang)} aria-label={copy(lang).UI.home}>
+        <A href={homeOf(lang)} aria-label={copy(lang).UI.home}>
           <Logo className="h-7" />
-        </a>
+        </A>
       </header>
       <main className="container-x max-w-3xl py-16">
         <h1 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">{title}</h1>

@@ -19,7 +19,7 @@ function Switch<T extends string>({ label, value, options, onChange }: { label: 
           role="radio"
           aria-checked={value === o}
           onClick={() => onChange(o)}
-          className={cn("rounded-full px-5 py-2 text-[13px] font-medium", value === o ? "bg-ink text-white" : "text-ink-soft")}
+          className={cn("rounded-full px-5 py-3 text-[13px] font-medium sm:py-2.5", value === o ? "bg-ink text-white" : "text-ink-soft")}
         >
           {options[o].label}
         </button>

@@ -131,6 +131,25 @@ export function trackFormSubmit(data: { sector?: string; teamSize?: string; mark
   });
 }
 
+/** Partner Program application sent (the page then opens the partner thank-you page). */
+export function trackPartnerSubmit(data: { plan?: string }) {
+  const params = { form_name: "partner", partner_plan: data.plan };
+  pushDataLayer({ event: "form_submitted_partner", ...params });
+  whenTagsReady((w) => {
+    sitePixel(w)?.("trackCustom", "FormSubmittedPartner", params);
+    if (!isGTM) w.gtag?.("event", "form_submitted_partner", params);
+  });
+}
+
+/** Partner conversion, fired once on the partner thank-you page after a real submission. */
+export function trackPartnerLead(data: { plan?: string }) {
+  pushDataLayer({ event: "generate_lead", form_name: "partner", partner_plan: data.plan });
+  whenTagsReady((w) => {
+    sitePixel(w)?.("track", "Lead", { content_category: "partner" });
+    if (!isGTM) w.gtag?.("event", "generate_lead", { form_name: "partner" });
+  });
+}
+
 /** Conversion event, fired on the thank-you page after a real submission. */
 export function trackLead(data: { sector?: string; teamSize?: string; market?: string }) {
   pushDataLayer({ event: "generate_lead", lead_sector: data.sector, lead_team_size: data.teamSize, lead_market: data.market });

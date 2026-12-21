@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Play } from "lucide-react";
-import { DEMO_VIDEO } from "@/lib/content";
+import { DEMO_POSTER, DEMO_VIDEO } from "@/lib/content";
 
 export function VideoPlayer({ play: playLabel, watch }: { play: string; watch: string }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -19,7 +19,8 @@ export function VideoPlayer({ play: playLabel, watch }: { play: string; watch: s
         <video
           ref={ref}
           src={DEMO_VIDEO}
-          preload="metadata"
+          preload="none"
+          poster={DEMO_POSTER}
           playsInline
           controls={playing}
           className="h-full w-full object-cover"

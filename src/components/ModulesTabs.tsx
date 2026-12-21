@@ -68,7 +68,7 @@ export function ModulesTabs({ lang = "fr" }: { lang?: Lang }) {
                     onClick={() => setActive(i)}
                     className={cn(
                       "group relative shrink-0 text-left transition-colors",
-                      "rounded-full border px-4 py-2 text-sm lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-5",
+                      "rounded-full border px-4 py-3 text-sm lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-5",
                       on ? "border-ink bg-ink text-white lg:border-line-strong lg:bg-transparent lg:text-ink" : "border-line-strong text-ink-soft lg:border-line-strong",
                     )}
                   >

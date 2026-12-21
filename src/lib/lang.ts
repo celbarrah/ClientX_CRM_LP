@@ -14,8 +14,10 @@ export const LANG_COOKIE = "cx_lang";
 export const EN_PATHS: Record<string, string> = {
   "/": "/en",
   "/partenaires": "/en/partners",
+  "/blog": "/en/blog",
   "/mentions-legales": "/en/legal-notice",
   "/politique-de-confidentialite": "/en/privacy-policy",
+  "/partenaires/merci": "/en/partners/thank-you",
   "/merci": "/en/thank-you",
   "/merci-maroc": "/en/thank-you-morocco",
 };

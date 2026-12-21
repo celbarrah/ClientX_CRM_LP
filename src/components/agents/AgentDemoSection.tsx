@@ -122,18 +122,18 @@ function AgentImageCard({
       <div
         className="group relative mb-5 aspect-[4/3] overflow-hidden rounded-[22px] md:aspect-[3/4]"
         style={{
-          background: "linear-gradient(160deg,#e9f8ec 0%,#d7efdc 100%)",
-          boxShadow: "0 0 0 1px rgba(10,30,15,0.07), 0 24px 50px -24px rgba(16,60,28,0.35)",
+          background: "#0d100e",
+          boxShadow: "0 0 0 1px rgba(255,255,255,0.1), 0 30px 60px -30px rgba(0,0,0,0.9)",
         }}
       >
         <div
           className="absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.14em]"
           style={{
             ...MONO,
-            background: "rgba(255,255,255,0.85)",
-            color: "var(--green-text)",
+            background: "rgba(0,0,0,0.55)",
+            color: "#fff",
             backdropFilter: "blur(8px)",
-            boxShadow: "0 0 0 1px rgba(50,220,50,0.25)",
+            boxShadow: "0 0 0 1px rgba(255,255,255,0.18)",
           }}
         >
           {badge}
@@ -183,12 +183,10 @@ function SectorTabs({
             className="rounded-full px-4 py-2 text-[12.5px] font-semibold transition-all duration-200"
             style={{
               background: on
-                ? "linear-gradient(180deg, #62f262 0%, #32dc32 55%, #25c425 100%)"
+                ? "#fff"
                 : "transparent",
-              color: on ? "#031003" : "var(--muted)",
-              boxShadow: on
-                ? "0 0 0 1px rgba(22,150,30,0.4), 0 8px 20px -8px rgba(50,220,50,0.65)"
-                : "none",
+              color: on ? "#000" : "var(--muted)",
+              boxShadow: "none",
             }}
           >
             {labels[key]}
@@ -245,8 +243,9 @@ function AgentSimulation({
         <div
           className="rounded-[22px] p-5 md:p-7"
           style={{
-            background: "linear-gradient(180deg,#f8fbf9 0%,#f2f7f3 100%)",
-            boxShadow: "0 0 0 1px rgba(10,30,15,0.07), 0 1px 0 #fff inset",
+            background: "rgba(2,20,8,0.5)",
+            boxShadow: "0 0 0 1px rgba(255,255,255,0.12)",
+            backdropFilter: "blur(6px)",
           }}
         >
           <p
@@ -258,9 +257,10 @@ function AgentSimulation({
 
           {/* Company banner */}
           <div
-            className="mb-5 flex items-center justify-between rounded-2xl bg-white p-4"
+            className="mb-5 flex items-center justify-between rounded-2xl p-4"
             style={{
-              boxShadow: "0 0 0 1px rgba(10,30,15,0.07), 0 8px 20px -14px rgba(16,60,28,0.3)",
+              background: "rgba(255,255,255,0.08)",
+              boxShadow: "0 0 0 1px rgba(255,255,255,0.14)",
             }}
           >
             <div className="flex items-center gap-4">
@@ -285,7 +285,7 @@ function AgentSimulation({
                 ...MONO,
                 background: "var(--green-soft)",
                 color: "var(--green-text)",
-                boxShadow: "0 0 0 1px rgba(50,220,50,0.25)",
+                boxShadow: "0 0 0 1px rgba(50,220,50,0.3)",
               }}
             >
               CAS D'USAGE
@@ -312,8 +312,8 @@ function AgentSimulation({
             {activeCase.summary.map((item, idx) => (
               <div
                 key={idx}
-                className="rounded-xl bg-white p-3.5"
-                style={{ boxShadow: "0 0 0 1px rgba(10,30,15,0.07)" }}
+                className="rounded-xl p-3.5"
+                style={{ background: "rgba(255,255,255,0.07)", boxShadow: "0 0 0 1px rgba(255,255,255,0.12)" }}
               >
                 <div
                   className="mb-1 text-[9.5px] uppercase tracking-[0.12em]"
@@ -343,7 +343,7 @@ function AgentShell({ children }: { children: React.ReactNode }) {
 
 function DemoHeader({ name, accent, text }: { name: string; accent: string; text: string }) {
   return (
-    <div className="mb-8">
+    <div>
       <h2
         className="font-semibold"
         style={{
@@ -374,7 +374,7 @@ const NAV = [
 
 export function AgentDemoSection() {
   return (
-    <div id="demos" className="container-x relative pb-8">
+    <div id="demos" className="container-x relative pb-24">
       {/* Header */}
       <div className="relative pb-10 pt-32 text-center md:pt-40">
         <div
@@ -472,37 +472,22 @@ export function AgentDemoSection() {
         </section>
 
         <section id="max" className="scroll-mt-40">
-          <AgentShell>
-            <AgentImageCard
-              badge="WORKFLOW AI"
-              imageSrc="/agents/max.webp"
-              imageAlt="Max"
-              name="Max"
-              role="Agent Automatisation"
-            />
-            <div className="min-w-0">
-              <DemoHeader
-                name="Max"
-                accent="Workflow AI"
-                text="Visualisez comment Max orchestre vos processus métiers en arrière-plan."
-              />
-              <MaxWorkflowDemo />
+          <div className="glass-card !rounded-[32px] p-5 md:p-10">
+            <div className="mb-8 flex items-center gap-5">
+              <img src="/agents/max.webp" alt="Max" className="size-16 rounded-2xl object-cover object-top ring-1 ring-white/15 md:size-20" />
+              <div className="min-w-0">
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em]" style={{ ...MONO, color: "var(--faint)" }}>WORKFLOW AI · Agent Automatisation</p>
+                <DemoHeader name="Max" accent="Workflow AI" text="Visualisez comment Max orchestre vos processus métiers en arrière-plan." />
+              </div>
             </div>
-          </AgentShell>
+            <MaxWorkflowDemo />
+          </div>
         </section>
       </div>
 
       {/* Bottom CTA */}
       <div
-        className="relative mx-auto mt-16 max-w-4xl overflow-hidden rounded-[32px] px-6 py-12 text-center md:px-14 md:py-14"
-        style={{
-          background:
-            "radial-gradient(60% 90% at 0% 0%, rgba(50,220,50,0.22), transparent 60%), linear-gradient(135deg,#eefbf0 0%,#f8fdf9 60%,#e7f8ea 100%)",
-          boxShadow:
-            "0 0 0 1px rgba(50,220,50,0.22), 0 1px 0 #fff inset, 0 40px 80px -40px rgba(22,120,40,0.35)",
-        }}
-      >
-        <div aria-hidden className="mesh-grid pointer-events-none absolute inset-0" />
+        className="glass-card relative mx-auto mt-16 max-w-4xl overflow-hidden !rounded-[32px] px-6 py-12 text-center md:px-14 md:py-14">
         <h2
           className="relative font-semibold"
           style={{

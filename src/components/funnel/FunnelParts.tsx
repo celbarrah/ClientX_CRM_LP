@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { A } from "@/components/SmartLink";
 import {
   CONFIG, FUNNELS, OFFERS, calendarParams, captureContact, dh, ht, newOrder, oref, payUrl, ref, store, track, withBriefAnswers,
   type Contact, type FunnelId,
@@ -163,7 +164,7 @@ function WhileYouWait({ funnel }: { funnel: FunnelId }) {
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">Pendant ce temps</p>
           <p className="mt-2 text-xl font-semibold leading-snug tracking-[-0.02em]">Votre consultant prépare votre séance. Explorez ce que nous construisons pour vous.</p>
           <div className="mt-5 flex flex-wrap gap-2.5">
-            {links.map(([h, t]) => <a key={h} href={h} className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/90 transition-colors hover:bg-white hover:text-black">{t} →</a>)}
+            {links.map(([h, t]) => <A key={h} href={h} className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/90 transition-colors hover:bg-white hover:text-black">{t} →</A>)}
           </div>
         </div>
       </div>
@@ -216,7 +217,7 @@ export function BookingThanks({ funnel }: { funnel: FunnelId }) {
       <WhileYouWait funnel={funnel} />
       <div className="cta">
         <WaLink text="Bonjour ClientX, je viens de réserver mon rendez-vous et j’ai une question." />
-        <a className="btn btn-o" href="/">Retour au site ClientX</a>
+        <A className="btn btn-o" href="/">Retour au site ClientX</A>
       </div>
     </div></main>
   );

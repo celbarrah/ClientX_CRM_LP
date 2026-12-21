@@ -20,7 +20,7 @@ export function proxy(req: NextRequest) {
 // Must be literal strings (Next.js reads them at build time): the pages listed in EN_PATHS (lib/lang.ts).
 export const config = {
   matcher: [
-    "/", "/partenaires", "/mentions-legales", "/politique-de-confidentialite", "/merci", "/merci-maroc",
-    "/en", "/en/partners", "/en/legal-notice", "/en/privacy-policy", "/en/thank-you", "/en/thank-you-morocco",
+    "/", "/partenaires", "/mentions-legales", "/politique-de-confidentialite", "/blog", "/partenaires/merci", "/merci", "/merci-maroc",
+    "/en", "/en/partners", "/en/legal-notice", "/en/privacy-policy", "/en/blog", "/en/partners/thank-you", "/en/thank-you", "/en/thank-you-morocco",
   ],
 };

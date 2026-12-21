@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { A } from "@/components/SmartLink";
 
 /* Plain wrapper. It used to fade content in on scroll; now static so every section paints
    immediately (no entrance animation, no scroll observers). `delay` and `y` are accepted and ignored. */
@@ -97,7 +98,7 @@ export function Button({ href, children, variant = "dark", size = "md", classNam
   }[variant];
 
   return (
-    <a
+    <A
       href={href}
       className={cn(
         "group relative inline-flex items-center justify-center gap-3 rounded-full font-medium tracking-tight transition-[background-color,box-shadow] duration-200",
@@ -113,7 +114,7 @@ export function Button({ href, children, variant = "dark", size = "md", classNam
           <ArrowUpRight className={size === "lg" ? "size-4.5" : "size-4"} strokeWidth={2.2} />
         </span>
       )}
-    </a>
+    </A>
   );
 }
 
@@ -121,7 +122,9 @@ export function Logo({ dark, className }: { dark?: boolean; className?: string }
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={dark ? "/logo-white.png" : "/logo-dark.png"}
+      src={dark ? "/logo-white.webp" : "/logo-dark.webp"}
+      decoding="async"
+      {...(dark ? { loading: "lazy" as const, fetchPriority: "low" as const } : {})}
       alt="ClientX AI"
       width={965}
       height={204}

@@ -5,6 +5,7 @@
 // Environment: GOOGLE_CHAT_WEBHOOK_URL (secret, server side only). Without it the message is simply not sent.
 // Web-standard APIs only: shared by the Next.js route (Node/Netlify) and the Cloudflare Pages Function.
 import type { Env } from "./market";
+import { toSheet } from "./sheet";
 
 type Brief = {
   event?: string; source?: string; cid?: string; contact_id?: string; oid?: string;
@@ -89,12 +90,17 @@ export async function handleNotify(req: Request, env: Env, waitUntil?: (p: Promi
   try { b = JSON.parse(raw); } catch { return json({ ok: false }, 400); }
   if (!b || b.event !== "brief_complete") return json({ ok: false }, 400);
 
-  const chatUrl = String((env as Record<string, string | undefined>).GOOGLE_CHAT_WEBHOOK_URL || "").trim();
-  if (!chatUrl) return json({ ok: true, chat: null }); // not configured: nothing to send
+  // Same brief goes to the team chat and to the Google Sheet ("Briefs" tab, one row per contact).
+  // Both landing funnels run on the Morocco account (CRM location sMBdtpAowNv22pz2kxma): their briefs go to the ClientX MA chat space.
+  const e = env as Record<string, string | undefined>;
+  const chatUrl = String(e.GOOGLE_CHAT_WEBHOOK_URL_MA || e.GOOGLE_CHAT_WEBHOOK_URL || "").trim();
   const text = b.source === "clientx-plan-rdv" ? rdvMessage(b) : payMessage(b);
-  const work = fetch(chatUrl, { method: "POST", headers: { "Content-Type": "application/json; charset=UTF-8" }, body: JSON.stringify({ text }) })
-    .then((r) => ({ ok: r.ok, chat: r.ok }), () => ({ ok: false, chat: false }));
+  const chat = chatUrl
+    ? fetch(chatUrl, { method: "POST", headers: { "Content-Type": "application/json; charset=UTF-8" }, body: JSON.stringify({ text }) }).then((r) => r.ok, () => false)
+    : Promise.resolve(null);
+  const sheet = toSheet(env, b as Record<string, unknown>).then((r) => r.ok);
+  const work = Promise.all([chat, sheet]);
   if (typeof waitUntil === "function") waitUntil(work.catch(() => {})); // finishes even if the visitor has already left the page
-  const res = await work;
-  return json(res, res.ok ? 200 : 502);
+  const [chatOk, sheetOk] = await work;
+  return json({ ok: chatOk !== false, chat: chatOk, sheet: sheetOk }, chatOk === false ? 502 : 200);
 }

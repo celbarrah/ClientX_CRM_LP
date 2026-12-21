@@ -55,20 +55,20 @@ const CustomNode = ({ data }: any) => {
   return (
     <div
       onClick={() => data.onSelect && data.onSelect(data.nodeKey)}
-      className={`px-3 py-2.5 shadow-lg rounded-xl border-2 transition-all duration-300 bg-white cursor-pointer hover:border-[#32dc32]/60 ${
+      className={`px-3 py-2.5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.7)] rounded-xl border transition-all duration-300 bg-[#151a17] cursor-pointer hover:border-[#32dc32]/60 ${
         isBranch ? "min-w-[160px]" : "min-w-[190px]"
       } ${
         isActive
           ? "border-[#32dc32] shadow-[0_0_20px_rgba(50,220,50,0.35)] scale-105"
           : isCompleted
             ? "border-[#32dc32]/40 opacity-90"
-            : "border-[rgba(10,30,15,0.09)]"
+            : "border-white/10"
       }`}
     >
       <Handle
         type="target"
         position={Position.Top}
-        className="w-2.5 h-2.5 bg-[#9aa39e] border-none"
+        className="w-2.5 h-2.5 bg-white/30 border-none"
       />
       <div className="flex items-center gap-2.5">
         <div
@@ -76,14 +76,14 @@ const CustomNode = ({ data }: any) => {
             isActive
               ? "bg-[#32dc32] text-black"
               : isCompleted
-                ? "bg-[#32dc32]/20 text-[#16a34a]"
-                : "bg-[#eef2ef] text-[#6b7570]"
+                ? "bg-[#32dc32]/20 text-[#32dc32]"
+                : "bg-white/[0.07] text-white/55"
           }`}
         >
           <Icon size={14} />
         </div>
         <div className="min-w-0">
-          <div className="text-[10px] font-bold text-[#6b7570] uppercase tracking-wider truncate">
+          <div className="text-[10px] font-bold text-white/55 uppercase tracking-wider truncate">
             {data.label}
           </div>
           <div className="text-xs font-semibold mt-0.5 leading-tight">{data.title}</div>
@@ -92,7 +92,7 @@ const CustomNode = ({ data }: any) => {
       <Handle
         type="source"
         position={Position.Bottom}
-        className="w-2.5 h-2.5 bg-[#9aa39e] border-none"
+        className="w-2.5 h-2.5 bg-white/30 border-none"
       />
     </div>
   );
@@ -710,7 +710,7 @@ const NODE_INFO: Record<
   trigger: {
     label: "Déclencheur",
     type: "Appointment Booked",
-    iconColor: "bg-blue-500/10 text-blue-600",
+    iconColor: "bg-blue-500/10 text-blue-300",
     description:
       "Ce nœud déclenche le workflow automatiquement dès qu'un rendez-vous est réservé dans le CRM.",
     details: [
@@ -722,7 +722,7 @@ const NODE_INFO: Record<
   send_email: {
     label: "Action",
     type: "Envoyer Email",
-    iconColor: "bg-purple-500/10 text-purple-600",
+    iconColor: "bg-purple-500/10 text-purple-300",
     description: "Envoie un email de confirmation au contact dès que le RDV est enregistré.",
     details: [
       { key: "Objet", value: "Confirmation de votre rendez-vous" },
@@ -734,7 +734,7 @@ const NODE_INFO: Record<
   send_sms: {
     label: "Action",
     type: "Envoyer SMS",
-    iconColor: "bg-green-500/10 text-green-600",
+    iconColor: "bg-green-500/10 text-green-400",
     description:
       "Envoie un SMS de confirmation au numéro du contact immédiatement après la réservation.",
     details: [
@@ -747,7 +747,7 @@ const NODE_INFO: Record<
   assign_lead: {
     label: "Action",
     type: "Assigner Lead à l'utilisateur",
-    iconColor: "bg-orange-500/10 text-orange-600",
+    iconColor: "bg-orange-500/10 text-orange-300",
     description:
       "Assigne automatiquement le lead à l'utilisateur CRM responsable (commercial ou closer).",
     details: [
@@ -759,7 +759,7 @@ const NODE_INFO: Record<
   find_opp: {
     label: "Condition",
     type: "Trouver Opportunité",
-    iconColor: "bg-yellow-500/10 text-yellow-600",
+    iconColor: "bg-yellow-500/10 text-yellow-400",
     description: "Recherche si une opportunité existe déjà pour ce contact dans le pipeline CRM.",
     details: [
       { key: "Critère", value: "Contact ID dans pipeline actif" },
@@ -782,7 +782,7 @@ const NODE_INFO: Record<
   add_owner: {
     label: "Action",
     type: "Ajouter Propriétaire",
-    iconColor: "bg-pink-500/10 text-pink-600",
+    iconColor: "bg-pink-500/10 text-pink-300",
     description: "Ajoute le propriétaire (commercial assigné) à l'opportunité pour le suivi.",
     details: [
       { key: "Propriétaire", value: "{{user.name}}" },
@@ -793,7 +793,7 @@ const NODE_INFO: Record<
   wait_rdv: {
     label: "Attente",
     type: "Attendre RDV - 2 heures",
-    iconColor: "bg-gray-500/10 text-[#3b4540]",
+    iconColor: "bg-gray-500/10 text-white/75",
     description:
       "Attend jusqu'à 2 heures avant l'heure du RDV, puis déclenche les rappels automatiques.",
     details: [
@@ -805,7 +805,7 @@ const NODE_INFO: Record<
   reminder_sms: {
     label: "Action",
     type: "SMS Rappel RDV",
-    iconColor: "bg-green-500/10 text-green-600",
+    iconColor: "bg-green-500/10 text-green-400",
     description: "Envoie un SMS de rappel au contact 2 heures avant son rendez-vous.",
     details: [
       { key: "Destinataire", value: "{{contact.phone}}" },
@@ -817,7 +817,7 @@ const NODE_INFO: Record<
   reminder_email: {
     label: "Action",
     type: "Email Rappel RDV",
-    iconColor: "bg-purple-500/10 text-purple-600",
+    iconColor: "bg-purple-500/10 text-purple-300",
     description: "Envoie un email de rappel complet 2 heures avant le rendez-vous.",
     details: [
       { key: "Objet", value: "Rappel : votre RDV dans 2h" },
@@ -829,7 +829,7 @@ const NODE_INFO: Record<
   create_opp: {
     label: "Action",
     type: "Créer Opportunité",
-    iconColor: "bg-emerald-500/10 text-emerald-600",
+    iconColor: "bg-emerald-500/10 text-emerald-300",
     description: "Crée une nouvelle opportunité dans le pipeline CRM pour ce contact.",
     details: [
       { key: "Pipeline", value: "Deals en cours" },
@@ -840,7 +840,7 @@ const NODE_INFO: Record<
   add_owner2: {
     label: "Action",
     type: "Ajouter Propriétaire",
-    iconColor: "bg-pink-500/10 text-pink-600",
+    iconColor: "bg-pink-500/10 text-pink-300",
     description:
       "Ajoute le propriétaire à la nouvelle opportunité créée, puis rejoint le flux principal.",
     details: [
@@ -853,7 +853,7 @@ const NODE_INFO: Record<
   fl_trigger: {
     label: "Déclencheur",
     type: "Opportunité Modifiée",
-    iconColor: "bg-blue-500/10 text-blue-600",
+    iconColor: "bg-blue-500/10 text-blue-300",
     description: 'Se déclenche quand une opportunité est déplacée vers l\'étape "Lead Qualifié".',
     details: [
       { key: "Événement", value: "Opportunity Status Changed" },
@@ -863,7 +863,7 @@ const NODE_INFO: Record<
   fl_sms1: {
     label: "Action",
     type: "SMS Relance 1",
-    iconColor: "bg-green-500/10 text-green-600",
+    iconColor: "bg-green-500/10 text-green-400",
     description: "Premier SMS de prise de contact après qualification.",
     details: [{ key: "Timing", value: "Immédiat" }],
     messagePreview: `Bonjour {{contact.firstName}} 👋\n\nJ'ai vu que vous étiez intéressé(e). Quand seriez-vous disponible pour un appel ?\n\n{{user.name}} — ClientX`,
@@ -871,14 +871,14 @@ const NODE_INFO: Record<
   fl_wait1: {
     label: "Attente",
     type: "1 jour",
-    iconColor: "bg-gray-500/10 text-[#3b4540]",
+    iconColor: "bg-gray-500/10 text-white/75",
     description: "Attente d'un jour pour laisser le temps au prospect de répondre.",
     details: [{ key: "Durée", value: "1 jour" }],
   },
   fl_cond1: {
     label: "Condition",
     type: "Le client a répondu ?",
-    iconColor: "bg-yellow-500/10 text-yellow-600",
+    iconColor: "bg-yellow-500/10 text-yellow-400",
     description: "Vérifie si le contact a envoyé une réponse au SMS.",
     details: [
       { key: "Si oui", value: "→ SMS Réponse" },
@@ -888,7 +888,7 @@ const NODE_INFO: Record<
   fl_sms2: {
     label: "Action",
     type: "SMS Relance 2",
-    iconColor: "bg-green-500/10 text-green-600",
+    iconColor: "bg-green-500/10 text-green-400",
     description: "Deuxième relance si pas de réponse.",
     details: [{ key: "Timing", value: "J+1" }],
     messagePreview: `Bonjour {{contact.firstName}},\n\nJe me permets de vous relancer concernant notre échange. Avez-vous pu y réfléchir ?`,
@@ -896,14 +896,14 @@ const NODE_INFO: Record<
   fl_wait2: {
     label: "Attente",
     type: "2 jours",
-    iconColor: "bg-gray-500/10 text-[#3b4540]",
+    iconColor: "bg-gray-500/10 text-white/75",
     description: "Attente de deux jours.",
     details: [{ key: "Durée", value: "2 jours" }],
   },
   fl_cond2: {
     label: "Condition",
     type: "Le client a répondu ?",
-    iconColor: "bg-yellow-500/10 text-yellow-600",
+    iconColor: "bg-yellow-500/10 text-yellow-400",
     description: "Vérifie si le contact a envoyé une réponse.",
     details: [
       { key: "Si oui", value: "→ SMS Réponse" },
@@ -913,7 +913,7 @@ const NODE_INFO: Record<
   fl_email3: {
     label: "Action",
     type: "Email Relance 3",
-    iconColor: "bg-purple-500/10 text-purple-600",
+    iconColor: "bg-purple-500/10 text-purple-300",
     description: "Dernière relance par email.",
     details: [{ key: "Timing", value: "J+3" }],
     messagePreview: `Bonjour {{contact.fullName}},\n\nN'ayant pas de retour de votre part, je suppose que ce n'est pas le bon moment. N'hésitez pas à me recontacter.`,
@@ -921,14 +921,14 @@ const NODE_INFO: Record<
   fl_wait3: {
     label: "Attente",
     type: "3 jours",
-    iconColor: "bg-gray-500/10 text-[#3b4540]",
+    iconColor: "bg-gray-500/10 text-white/75",
     description: "Attente finale avant clôture.",
     details: [{ key: "Durée", value: "3 jours" }],
   },
   fl_cond3: {
     label: "Condition",
     type: "Le client a répondu ?",
-    iconColor: "bg-yellow-500/10 text-yellow-600",
+    iconColor: "bg-yellow-500/10 text-yellow-400",
     description: "Vérifie si le contact a envoyé une réponse.",
     details: [
       { key: "Si oui", value: "→ SMS Réponse" },
@@ -938,7 +938,7 @@ const NODE_INFO: Record<
   fl_sms_reply: {
     label: "Action",
     type: "SMS Réponse",
-    iconColor: "bg-purple-500/10 text-purple-600",
+    iconColor: "bg-purple-500/10 text-purple-300",
     description: "Envoie un message pour confirmer la réception de sa réponse.",
     details: [{ key: "Timing", value: "Dès la réponse" }],
     messagePreview: `Super {{contact.firstName}}, je note ça. Je vous recontacte très vite !`,
@@ -946,7 +946,7 @@ const NODE_INFO: Record<
   fl_end: {
     label: "Fin",
     type: "Terminer",
-    iconColor: "bg-gray-500/10 text-[#5b645f]",
+    iconColor: "bg-gray-500/10 text-white/60",
     description: "Le workflow se termine car le prospect n'a pas répondu.",
     details: [
       { key: "Résultat", value: "Aucune réponse" },
@@ -957,14 +957,14 @@ const NODE_INFO: Record<
   rv_trigger: {
     label: "Déclencheur",
     type: "Service Terminé",
-    iconColor: "bg-blue-500/10 text-blue-600",
+    iconColor: "bg-blue-500/10 text-blue-300",
     description: "Se déclenche quand un service/rendez-vous est marqué comme terminé.",
     details: [{ key: "Événement", value: "Appointment Status = Completed" }],
   },
   rv_wait: {
     label: "Attente",
     type: "1 heure",
-    iconColor: "bg-gray-500/10 text-[#3b4540]",
+    iconColor: "bg-gray-500/10 text-white/75",
     description: "Attend 1 heure après la fin du service avant d'envoyer la demande d'avis.",
     details: [
       { key: "Durée", value: "1 heure" },
@@ -977,7 +977,7 @@ const NODE_INFO: Record<
   rv_sms: {
     label: "Action",
     type: "SMS Demande d'avis",
-    iconColor: "bg-green-500/10 text-green-600",
+    iconColor: "bg-green-500/10 text-green-400",
     description: "Envoie un SMS avec le lien Google Reviews personnalisé.",
     details: [{ key: "Lien", value: "Google Reviews (lien direct)" }],
     messagePreview: `Bonjour {{contact.firstName}} ! Merci pour votre visite 🙏\n\nCela nous ferait vraiment plaisir que vous partagiez votre expérience en 30 secondes ici 👉 [lien Google]\n\nMerci beaucoup !`,
@@ -985,7 +985,7 @@ const NODE_INFO: Record<
   rv_cond: {
     label: "Condition",
     type: "A cliqué sur le lien ?",
-    iconColor: "bg-yellow-500/10 text-yellow-600",
+    iconColor: "bg-yellow-500/10 text-yellow-400",
     description: "Vérifie si le contact a cliqué sur le lien d'avis dans le SMS.",
     details: [
       { key: "Si oui", value: '→ Tag "Avis Laissé"' },
@@ -1005,14 +1005,14 @@ const NODE_INFO: Record<
   rv_wait2: {
     label: "Attente",
     type: "2 jours",
-    iconColor: "bg-gray-500/10 text-[#3b4540]",
+    iconColor: "bg-gray-500/10 text-white/75",
     description: "Attend 2 jours si le contact n'a pas cliqué.",
     details: [{ key: "Durée", value: "2 jours" }],
   },
   rv_email: {
     label: "Action",
     type: "Email Rappel Avis",
-    iconColor: "bg-purple-500/10 text-purple-600",
+    iconColor: "bg-purple-500/10 text-purple-300",
     description: "Email de rappel pour laisser un avis si le SMS n'a pas été cliqué.",
     details: [{ key: "Objet", value: "Votre avis compte beaucoup pour nous" }],
     messagePreview: `Bonjour {{contact.fullName}},\n\nNous espérons que vous avez été satisfait(e) de nos services.\n\nSi vous avez 30 secondes, votre avis Google nous aide énormément 🙏\n\n[lien Google Reviews]\n\nMerci,\n{{user.name}}`,
@@ -1021,7 +1021,7 @@ const NODE_INFO: Record<
   lg_trigger: {
     label: "Déclencheur",
     type: "Facebook Lead Form",
-    iconColor: "bg-blue-500/10 text-blue-600",
+    iconColor: "bg-blue-500/10 text-blue-300",
     description:
       "Se déclenche instantanément dès qu'un utilisateur soumet un formulaire de lead sur Facebook ou Instagram.",
     details: [
@@ -1043,7 +1043,7 @@ const NODE_INFO: Record<
   lg_wa: {
     label: "Action",
     type: "Envoyer WhatsApp",
-    iconColor: "bg-green-500/10 text-green-600",
+    iconColor: "bg-green-500/10 text-green-400",
     description:
       "Envoie un message WhatsApp automatisé pour engager la conversation immédiatement.",
     details: [
@@ -1055,7 +1055,7 @@ const NODE_INFO: Record<
   lg_find: {
     label: "Condition",
     type: "Trouver Opportunité",
-    iconColor: "bg-yellow-500/10 text-yellow-600",
+    iconColor: "bg-yellow-500/10 text-yellow-400",
     description: "Recherche si le contact a déjà une opportunité en cours dans le pipeline CRM.",
     details: [
       { key: "Critère", value: "Email / Téléphone" },
@@ -1065,7 +1065,7 @@ const NODE_INFO: Record<
   lg_update: {
     label: "Action",
     type: "Mettre à jour Opportunité",
-    iconColor: "bg-purple-500/10 text-purple-600",
+    iconColor: "bg-purple-500/10 text-purple-300",
     description: "Met à jour l'opportunité existante avec les nouvelles informations du lead.",
     details: [
       { key: "Action", value: "Update Status" },
@@ -1075,7 +1075,7 @@ const NODE_INFO: Record<
   lg_create: {
     label: "Action",
     type: "Créer Opportunité",
-    iconColor: "bg-emerald-500/10 text-emerald-600",
+    iconColor: "bg-emerald-500/10 text-emerald-300",
     description: "Crée une nouvelle opportunité dans le pipeline si aucune n'a été trouvée.",
     details: [
       { key: "Pipeline", value: "Ventes Meta" },
@@ -1085,7 +1085,7 @@ const NODE_INFO: Record<
   lg_owner: {
     label: "Action",
     type: "Ajouter Propriétaire",
-    iconColor: "bg-pink-500/10 text-pink-600",
+    iconColor: "bg-pink-500/10 text-pink-300",
     description:
       "Assigne un membre de l'équipe (commercial) à l'opportunité pour le suivi personnalisé.",
     details: [
@@ -1096,7 +1096,7 @@ const NODE_INFO: Record<
   lg_gsheet: {
     label: "Action",
     type: "Google Sheet",
-    iconColor: "bg-green-500/10 text-green-600",
+    iconColor: "bg-green-500/10 text-green-400",
     description:
       "Envoie les données du lead vers une feuille de calcul Google Sheets pour le reporting externe.",
     details: [
@@ -1131,8 +1131,8 @@ const WORKFLOWS_META = [
 
 const defaultEdgeOptions = {
   type: "smoothstep",
-  markerEnd: { type: MarkerType.ArrowClosed, color: "#c3ccc6" },
-  style: { strokeWidth: 2, stroke: "#c3ccc6" },
+  markerEnd: { type: MarkerType.ArrowClosed, color: "rgba(255,255,255,0.22)" },
+  style: { strokeWidth: 2, stroke: "rgba(255,255,255,0.22)" },
   animated: false,
 };
 
@@ -1190,7 +1190,7 @@ export function MaxWorkflowDemo() {
         if (cancelled) return;
         setEdges((eds) => eds.some((e) => e.id === workflow.edges[i].id) ? eds : [
           ...eds,
-          { ...workflow.edges[i], style: { strokeWidth: 2, stroke: "#c3ccc6" } },
+          { ...workflow.edges[i], style: { strokeWidth: 2, stroke: "rgba(255,255,255,0.22)" } },
         ]);
       }
       if (!cancelled) setIsBuilding(false);
@@ -1227,7 +1227,7 @@ export function MaxWorkflowDemo() {
             stroke:
               e.source === workflow.simulation[currentStep - 1] && e.target === activeId
                 ? "#22c55e"
-                : "#c3ccc6",
+                : "rgba(255,255,255,0.22)",
           },
         })),
       );
@@ -1250,7 +1250,7 @@ export function MaxWorkflowDemo() {
       eds.map((e) => ({
         ...e,
         animated: false,
-        style: { ...e.style, stroke: "#c3ccc6" },
+        style: { ...e.style, stroke: "rgba(255,255,255,0.22)" },
       })),
     );
   };
@@ -1268,7 +1268,7 @@ export function MaxWorkflowDemo() {
       eds.map((e) => ({
         ...e,
         animated: false,
-        style: { ...e.style, stroke: "#c3ccc6" },
+        style: { ...e.style, stroke: "rgba(255,255,255,0.22)" },
       })),
     );
   };
@@ -1277,17 +1277,17 @@ export function MaxWorkflowDemo() {
 
   return (
     <div
-      className="w-full max-w-5xl mx-auto border border-[rgba(10,30,15,0.09)] rounded-2xl overflow-hidden bg-white/50 flex flex-col"
-      style={{ height: 820 }}
+      className="w-full mx-auto border border-white/10 rounded-2xl overflow-hidden bg-[#0d100e] flex flex-col text-white"
+      style={{ height: 700 }}
     >
       {/* Top Bar */}
-      <div className="border-b border-[rgba(10,30,15,0.09)] bg-white/80 p-4 flex flex-col gap-3">
+      <div className="border-b border-white/10 bg-[#101412] p-4 flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-xs font-bold text-[#16a34a] uppercase tracking-wider">
+            <div className="text-[10.5px] font-semibold text-[#32dc32] uppercase tracking-[0.16em] font-mono">
               Max Workflow AI
             </div>
-            <div className="text-sm text-[#6b7570]">
+            <div className="text-[13px] text-white/55 mt-1">
               Sélectionnez un scénario puis cliquez sur un nœud pour voir ses détails
             </div>
           </div>
@@ -1295,14 +1295,14 @@ export function MaxWorkflowDemo() {
             <button
               onClick={startSimulation}
               disabled={isBuilding || isSimulating}
-              className="bg-[#32dc32] text-black text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-2 disabled:opacity-40"
+              className="bg-white text-black text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-2 transition-colors hover:bg-[#32dc32] disabled:opacity-40"
             >
               <Play size={13} /> Simuler
             </button>
             <button
               onClick={resetSimulation}
               disabled={isBuilding}
-              className="px-3 bg-[#eef2ef] text-[#0b0f0c] text-xs font-bold py-2 rounded-lg disabled:opacity-40"
+              className="px-3 bg-white/[0.07] text-white text-xs font-bold py-2 rounded-full border border-white/10 hover:bg-white/10 disabled:opacity-40"
             >
               <RotateCcw size={14} />
             </button>
@@ -1313,10 +1313,10 @@ export function MaxWorkflowDemo() {
             <button
               key={wf.id}
               onClick={() => setActiveWorkflow(wf.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                 activeWorkflow === wf.id
-                  ? "bg-[#32dc32] text-black font-bold"
-                  : "bg-[#f7faf8] hover:bg-[#eef2ef] text-[#6b7570] border border-[rgba(10,30,15,0.09)]"
+                  ? "bg-white text-black font-semibold"
+                  : "bg-transparent hover:bg-white/[0.07] text-white/60 border border-white/10"
               }`}
             >
               {wf.name}
@@ -1328,7 +1328,7 @@ export function MaxWorkflowDemo() {
       {/* Flow + Panel */}
       <div className="flex-1 flex overflow-hidden relative">
         {/* ReactFlow */}
-        <div className="flex-1 bg-[#f6f9f7] relative">
+        <div className="flex-1 bg-[#0a0d0b] relative">
           <ReactFlow
             nodes={nodes}
             edges={edges}
@@ -1342,13 +1342,13 @@ export function MaxWorkflowDemo() {
             maxZoom={1.5}
             proOptions={{ hideAttribution: true }}
           >
-            <Background color="#d5ddd8" gap={20} />
-            <Controls className="bg-white border-[rgba(10,30,15,0.09)]" />
+            <Background color="rgba(255,255,255,0.09)" gap={20} />
+            <Controls showInteractive={false} />
           </ReactFlow>
           {/* Status pill */}
-          <div className="absolute top-3 left-3 bg-white/90 backdrop-blur border border-[rgba(10,30,15,0.09)] px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-2 pointer-events-none">
+          <div className="absolute top-3 left-3 bg-[#101412]/90 backdrop-blur border border-white/10 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-2 pointer-events-none">
             <div
-              className={`w-2 h-2 rounded-full ${isBuilding ? "bg-yellow-500 animate-pulse" : isSimulating ? "bg-[#32dc32] animate-pulse" : "bg-[#9aa39e]"}`}
+              className={`w-2 h-2 rounded-full ${isBuilding ? "bg-yellow-500 animate-pulse" : isSimulating ? "bg-[#32dc32] animate-pulse" : "bg-white/30"}`}
             ></div>
             {isBuilding
               ? "Construction..."
@@ -1360,7 +1360,7 @@ export function MaxWorkflowDemo() {
 
         {/* Right Detail Panel */}
         <div
-          className={`transition-all duration-300 border-l border-[rgba(10,30,15,0.09)] bg-white overflow-y-auto flex-shrink-0 ${selectedNode ? "w-72" : "w-0"}`}
+          className={`transition-all duration-300 border-l border-white/10 bg-[#141917] overflow-y-auto flex-shrink-0 ${selectedNode ? "w-72" : "w-0"}`}
         >
           {nodeInfo && (
             <div className="p-4 flex flex-col gap-4 min-w-[288px]">
@@ -1376,28 +1376,28 @@ export function MaxWorkflowDemo() {
                 </div>
                 <button
                   onClick={() => setSelectedNode(null)}
-                  className="p-1 rounded-lg hover:bg-[#eef2ef] text-[#6b7570] flex-shrink-0"
+                  className="p-1 rounded-lg hover:bg-white/[0.07] text-white/55 flex-shrink-0"
                 >
                   <X size={14} />
                 </button>
               </div>
 
               {/* Description */}
-              <p className="text-xs text-[#6b7570] leading-relaxed border-b border-[rgba(10,30,15,0.09)] pb-4">
+              <p className="text-xs text-white/55 leading-relaxed border-b border-white/10 pb-4">
                 {nodeInfo.description}
               </p>
 
               {/* Details */}
               <div className="flex flex-col gap-2">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#6b7570]">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-white/55">
                   Configuration
                 </div>
                 {nodeInfo.details.map((d, i) => (
                   <div
                     key={i}
-                    className="bg-[#f7faf8] rounded-lg px-3 py-2.5 border border-[rgba(10,30,15,0.09)]"
+                    className="bg-white/[0.04] rounded-lg px-3 py-2.5 border border-white/10"
                   >
-                    <div className="text-[10px] text-[#6b7570] mb-0.5">{d.key}</div>
+                    <div className="text-[10px] text-white/55 mb-0.5">{d.key}</div>
                     <div className="text-xs font-semibold font-mono">{d.value}</div>
                   </div>
                 ))}
@@ -1406,11 +1406,11 @@ export function MaxWorkflowDemo() {
               {/* Message Preview */}
               {nodeInfo.messagePreview && (
                 <div className="flex flex-col gap-2">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#6b7570]">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-white/55">
                     Aperçu du message
                   </div>
-                  <div className="bg-[#f7faf8] border border-[#32dc32]/30 rounded-lg p-3">
-                    <pre className="text-xs text-[#0b0f0c] whitespace-pre-wrap leading-relaxed font-mono">
+                  <div className="bg-white/[0.04] border border-[#32dc32]/30 rounded-lg p-3">
+                    <pre className="text-xs text-white whitespace-pre-wrap leading-relaxed font-mono">
                       {nodeInfo.messagePreview}
                     </pre>
                   </div>
@@ -1419,10 +1419,10 @@ export function MaxWorkflowDemo() {
 
               {/* Info box */}
               <div className="bg-[#32dc32]/10 border border-[#32dc32]/20 rounded-lg p-3">
-                <div className="text-[10px] font-bold text-[#16a34a] uppercase tracking-wider mb-1">
+                <div className="text-[10px] font-bold text-[#32dc32] uppercase tracking-wider mb-1">
                   Max Workflow AI
                 </div>
-                <p className="text-xs text-[#6b7570] leading-relaxed">
+                <p className="text-xs text-white/55 leading-relaxed">
                   Ce nœud est géré automatiquement par Max, sans aucune intervention manuelle.
                 </p>
               </div>

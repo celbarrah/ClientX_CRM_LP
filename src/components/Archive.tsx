@@ -10,6 +10,7 @@ import type { SectorKey } from "@/lib/content";
 import { copy, type Copy, type Lang } from "@/lib/i18n";
 import { Accent, Eyebrow, Reveal, Sticker } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import { A } from "@/components/SmartLink";
 
 export const SECTOR_ICONS: Record<SectorKey, LucideIcon> = {
   assurance: Building2,
@@ -239,7 +240,7 @@ function OpenedFolder({ index, c, setIndex }: { index: number; c: Copy; setIndex
             </button>
             <span className="ml-2 text-sm text-muted">{USE_CASES[(index + 1) % USE_CASES.length].sector} →</span>
           </div>
-          <a
+          <A
             href="#demo"
             onClick={(e) => {
               e.preventDefault();
@@ -252,7 +253,7 @@ function OpenedFolder({ index, c, setIndex }: { index: number; c: Copy; setIndex
             <span className="grid size-10 place-items-center rounded-full bg-brand text-ink transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight className="size-4" />
             </span>
-          </a>
+          </A>
         </div>
       </div>
     </div>

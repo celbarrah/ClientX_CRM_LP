@@ -1,7 +1,7 @@
-import { Check, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { copy, type Lang } from "@/lib/i18n";
 import { Accent, Button, Eyebrow, Highlight, Sticker, Target } from "@/components/ui";
-import { DemoForm } from "@/components/DemoForm";
+import { FounderQuote, HeroVisual } from "@/components/HeroVisual";
 import { LogoMarquee } from "@/components/LogoMarquee";
 
 /* Painted in its final state on the first frame: no entrance fades, no scroll parallax. */
@@ -9,7 +9,7 @@ export function Hero({ lang = "fr" }: { lang?: Lang }) {
   const { HERO, CTA, UI } = copy(lang);
   const t = UI.hero;
   return (
-    <section id="top" className="relative isolate overflow-hidden pt-32 sm:pt-40">
+    <section id="top" className="relative isolate overflow-hidden pt-24 sm:pt-40">
       <div className="absolute inset-0 -z-10 bg-paper [mask-image:radial-gradient(ellipse_75%_65%_at_50%_10%,black,transparent)]" />
       <div
         className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[560px] rounded-full bg-[radial-gradient(closest-side,rgb(50_220_50/0.35),transparent)]"
@@ -22,7 +22,7 @@ export function Hero({ lang = "fr" }: { lang?: Lang }) {
             <Eyebrow>{HERO.eyebrow}</Eyebrow>
           </div>
 
-          <h1 className="relative mt-8 text-[2.9rem] font-semibold leading-[1.02] tracking-[-0.05em] sm:text-7xl lg:text-[5.2rem]">
+          <h1 className="relative mt-5 text-[2.6rem] sm:mt-8 font-semibold leading-[1.02] tracking-[-0.05em] sm:text-7xl lg:text-[5.2rem]">
             <span className="block">
               {t.line1}
             </span>
@@ -40,26 +40,19 @@ export function Hero({ lang = "fr" }: { lang?: Lang }) {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted sm:mt-8">
-            <span className="font-medium text-ink">{t.lead}</span>{" "}
-            <span className="hidden sm:inline">{HERO.subtitle}</span>
+          <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-muted sm:mt-8 sm:text-lg">
+            <span className="font-medium text-ink">{t.lead}</span>
           </p>
 
-          <ul className="mt-6 grid gap-3 sm:mt-8">
-            {HERO.perks.map((p) => (
-              <li key={p} className="flex items-center gap-3 text-[15px] text-ink-soft">
-                <span className="grid size-6 place-items-center rounded-full bg-brand text-ink">
-                  <Check className="size-3.5" strokeWidth={3} />
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
+          <FounderQuote lang={lang} />
 
-          <div className="mt-10 hidden flex-wrap items-center gap-x-6 gap-y-4 sm:flex">
-            <Button href="#plateforme" variant="ghost" size="lg">
-              {CTA.secondary}
-            </Button>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-10">
+            <Button href="#demo" size="lg">{CTA.primary}</Button>
+            <span className="hidden sm:inline-flex">
+              <Button href="#plateforme" variant="ghost" size="lg">
+                {CTA.secondary}
+              </Button>
+            </span>
             <div className="flex items-center gap-2.5 text-sm text-muted">
               <ShieldCheck className="size-5 text-brand-deep" />
               <span>
@@ -70,11 +63,11 @@ export function Hero({ lang = "fr" }: { lang?: Lang }) {
         </div>
 
         <div className="lg:col-span-5">
-          <DemoForm lang={lang} />
+          <HeroVisual lang={lang} />
         </div>
       </div>
 
-      <div className="mt-16 sm:mt-24">
+      <div className="mt-12 sm:mt-24">
         <LogoMarquee label={UI.logos} />
       </div>
     </section>

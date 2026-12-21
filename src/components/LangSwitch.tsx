@@ -32,7 +32,7 @@ export function LangSwitch({ lang, label, dark, className }: { lang: Lang; label
           lang={l}
           aria-current={l === lang ? "true" : undefined}
           className={cn(
-            "rounded-full px-2.5 py-1 uppercase",
+            "rounded-full px-3 py-2 uppercase",
             l === lang ? (dark ? "bg-white text-ink" : "bg-ink text-white") : dark ? "text-white/60 hover:text-white" : "text-ink-soft hover:text-ink",
           )}
         >

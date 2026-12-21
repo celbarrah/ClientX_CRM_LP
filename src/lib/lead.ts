@@ -2,6 +2,7 @@
 // Web-standard APIs and relative imports only; the environment and the IP country are passed in.
 import { payloadSchema, type LeadPayload } from "./schema";
 import { chatWebhook, ghlConfig, isCountry, marketOf, type Env, type Market } from "./market";
+import { toSheet } from "./sheet";
 
 const GHL_DEFAULT = "https://services.leadconnectorhq.com";
 export const CRM_DEFAULT = "https://crm.clientx.ai";
@@ -75,6 +76,8 @@ export async function handleLead(req: Request, env: Env, ipCountry: string | nul
   // Team notification in the market's Google Chat space. Never blocks or fails the lead.
   const contactId = delivered.find((d) => d.contactId)?.contactId ?? null;
   await notifyChat(env, lead, ctx, contactId, delivered[0].via);
+  // Copy in the Google Sheet, tab "Brief LP" (site demo requests). Never blocks the lead.
+  await toSheet(env, { source: "clientx-site", event: "demo_request", at: new Date().toISOString(), contact_id: contactId ?? "", market, country, page: (lead as { page?: string }).page ?? "", utm: (lead as { utm?: unknown }).utm ?? {}, lead }, "Brief LP");
 
   // `market` tells the form which thank-you page to open (/merci or /merci-maroc).
   return Response.json({ ok: true, delivered: delivered.map((d) => d.via), market });
@@ -272,7 +275,7 @@ async function notifyChat(env: Env, lead: Lead, ctx: Ctx, contactId: string | nu
 }
 
 /** Posts a message to a Google Chat space (incoming webhook). Never throws: a failed notification is only logged. */
-export async function postChat(url: string, lines: string[], tag: string) {
+export async function postChat(url: string, lines: string[], tag: string): Promise<boolean> {
   try {
     const res = await fetch(url, {
       method: "POST",
@@ -281,7 +284,9 @@ export async function postChat(url: string, lines: string[], tag: string) {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) console.error(`[${tag}] Google Chat responded ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    return res.ok;
   } catch (e) {
     console.error(`[${tag}] Google Chat notification failed:`, e);
+    return false;
   }
 }

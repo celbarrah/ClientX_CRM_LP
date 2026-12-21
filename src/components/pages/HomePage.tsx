@@ -7,7 +7,9 @@ import { Archive } from "@/components/Archive";
 import { Proof } from "@/components/Proof";
 import { ToolsVsPlatform } from "@/components/ToolsVsPlatform";
 import { Pricing } from "@/components/Pricing";
+import { HomeBlog } from "@/components/HomeBlog";
 import { Faq } from "@/components/Faq";
+import { DemoSection } from "@/components/DemoSection";
 import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";
 
@@ -24,6 +26,8 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Proof lang={lang} />
         <ToolsVsPlatform lang={lang} />
         <Pricing lang={lang} />
+        <DemoSection lang={lang} />
+        <HomeBlog lang={lang} />
         <Faq lang={lang} />
       </main>
       <Footer cta lang={lang} />

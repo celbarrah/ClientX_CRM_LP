@@ -3,6 +3,7 @@ import { copy, homeOf, type Lang } from "@/lib/i18n";
 import type { Market } from "@/lib/market";
 import { Accent, Button, Eyebrow, Logo } from "@/components/ui";
 import { LeadConfirmed } from "@/components/LeadConfirmed";
+import { A } from "@/components/SmartLink";
 
 /** Shared layout of the thank-you pages (/merci, /merci-maroc and their English versions). */
 export function ThankYou({ market, lang = "fr" }: { market: Market; lang?: Lang }) {
@@ -15,9 +16,9 @@ export function ThankYou({ market, lang = "fr" }: { market: Market; lang?: Lang 
       <div className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[560px] w-[1000px] max-w-[160vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(50_220_50/0.3),transparent)]" />
 
       <div className="container-x flex justify-center pt-10">
-        <a href={homeOf(lang)} aria-label={UI.home}>
+        <A href={homeOf(lang)} aria-label={UI.home}>
           <Logo className="h-7" />
-        </a>
+        </A>
       </div>
 
       <div className="container-x mt-20 flex flex-col items-center text-center sm:mt-28">

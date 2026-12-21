@@ -17,8 +17,12 @@ const SCRIPT_ID = "cx-global-chat-widget";
 export const CHAT_ENABLED = Boolean(WIDGET_GLOBAL || WIDGET_MA);
 
 export function ChatWidget() {
+  const pathname = usePathname();
+  // The agents page runs its own chat/voice simulators from the same LeadConnector loader: the site bubble stays off there,
+  // otherwise the loader starts once with the wrong widget and the demos never open.
+  const demoPage = (pathname ?? "").startsWith("/agents-ia");
   useEffect(() => {
-    if (!CHAT_ENABLED || document.getElementById(SCRIPT_ID)) return;
+    if (!CHAT_ENABLED || demoPage || document.getElementById(SCRIPT_ID)) return;
 
     const load = async () => {
       // Same IP-based country as the pricing: Morocco gets its own widget.
@@ -48,7 +52,7 @@ export function ChatWidget() {
       clearTimeout(timer);
       events.forEach((e) => window.removeEventListener(e, trigger));
     };
-  }, []);
+  }, [demoPage]);
 
   return null;
 }

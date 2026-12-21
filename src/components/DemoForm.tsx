@@ -120,7 +120,7 @@ export function DemoForm({ lang = "fr" }: { lang?: Lang }) {
 
             {step === 1 ? (
                 <div key="s1" className="grid gap-3.5">
-                  <div className="grid gap-3.5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     <Field label={f.firstName} error={err(errors.firstName?.message)}>
                       <input {...register("firstName")} autoComplete="given-name" placeholder="Sarah" className={inputCls(!!errors.firstName)} />
                     </Field>

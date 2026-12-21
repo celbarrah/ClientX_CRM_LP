@@ -16,13 +16,27 @@ export function InlineChatSimulator({
   const hostRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
   const activeRef = useRef(false);
+  const idRef = useRef(Math.random().toString(36).slice(2));
 
   const startTest = () => {
     if (!activeRef.current) {
       activeRef.current = true;
       setActive(true);
+      // Only one simulator can own the LeadConnector widget at a time: the others go back to their launch button.
+      window.dispatchEvent(new CustomEvent("cx-sim-start", { detail: idRef.current }));
     }
   };
+
+  useEffect(() => {
+    const onOther = (e: Event) => {
+      if ((e as CustomEvent).detail !== idRef.current && activeRef.current) {
+        activeRef.current = false;
+        setActive(false);
+      }
+    };
+    window.addEventListener("cx-sim-start", onOther);
+    return () => window.removeEventListener("cx-sim-start", onOther);
+  }, []);
 
   // Inject / cleanup the chat widget based on active state
   useEffect(() => {
@@ -111,7 +125,7 @@ export function InlineChatSimulator({
   return (
     <div
       ref={outerRef}
-      className={`cx-widget-container w-full mt-4 mb-6 bg-[#f6f9f7] rounded-2xl overflow-hidden relative border border-[rgba(10,30,15,0.08)] transition-all shadow-[0_1px_0_#fff_inset] ${
+      className={`cx-widget-container w-full mt-4 mb-6 bg-[#0a0d0b] rounded-2xl overflow-hidden relative border border-white/10 transition-all ${
         active ? "min-h-[580px]" : ""
       }`}
     >
@@ -123,7 +137,7 @@ export function InlineChatSimulator({
             onClick={startTest}
             className="btn-glow w-full py-4 px-6 rounded-2xl active:scale-[0.99] font-bold text-base md:text-lg flex items-center justify-center gap-3 transition-all"
           >
-            <Phone className="w-5 h-5 fill-black stroke-black" />
+            <Phone className="w-5 h-5" />
             <span>Appeler {agentName} en simulation</span>
           </button>
         </div>
@@ -150,7 +164,7 @@ export function InlineChatSimulator({
           max-width: 100% !important;
           max-height: 100% !important;
           border-radius: 16px !important;
-          box-shadow: 0 20px 40px -20px rgba(16, 60, 28, 0.3) !important;
+          box-shadow: none !important;
         }
       `}</style>
     </div>

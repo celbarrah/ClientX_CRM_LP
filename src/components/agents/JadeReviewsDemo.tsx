@@ -45,7 +45,7 @@ export function JadeReviewsDemo() {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-white border border-[rgba(10,30,15,0.08)] rounded-2xl p-8 shadow-[0_24px_60px_-28px_rgba(16,60,28,0.35)] relative overflow-hidden">
+    <div className="w-full max-w-2xl mx-auto bg-[#141917] border border-white/10 rounded-2xl p-8 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)] relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-1 bg-[#32dc32]/20">
         <div
           className="h-full bg-[#32dc32] transition-all duration-500"
@@ -61,13 +61,13 @@ export function JadeReviewsDemo() {
       </div>
 
       <div className="mb-8 text-center">
-        <h3 className="text-2xl font-bold text-[#0b0f0c] mb-2">Jade Reviews AI</h3>
-        <p className="text-[#5b645f] text-sm">Simulation de collecte d'avis intelligente</p>
+        <h3 className="text-2xl font-bold text-white mb-2">Jade Reviews AI</h3>
+        <p className="text-white/60 text-sm">Simulation de collecte d'avis intelligente</p>
       </div>
 
       {step === "rating" && (
         <div className="flex flex-col items-center animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <p className="text-lg text-[#0b0f0c] mb-6 font-medium text-center">
+          <p className="text-lg text-white mb-6 font-medium text-center">
             Comment s'est passée votre expérience ?
           </p>
           <div className="flex gap-2">
@@ -82,13 +82,13 @@ export function JadeReviewsDemo() {
                 <Star
                   size={48}
                   className={`transition-colors duration-200 ${
-                    star <= (hover || rating) ? "fill-[#32dc32] text-[#16a34a]" : "text-[#d4dbd6]"
+                    star <= (hover || rating) ? "fill-[#32dc32] text-[#32dc32]" : "text-white/25"
                   }`}
                 />
               </button>
             ))}
           </div>
-          <p className="mt-6 text-xs text-[#7a847e] uppercase tracking-widest">
+          <p className="mt-6 text-xs text-white/45 uppercase tracking-widest">
             Cliquez sur les étoiles pour tester
           </p>
         </div>
@@ -97,14 +97,14 @@ export function JadeReviewsDemo() {
       {step === "redirecting" && (
         <div className="flex flex-col items-center text-center animate-in fade-in zoom-in duration-500">
           <div className="w-20 h-20 rounded-full bg-[#32dc32]/10 flex items-center justify-center mb-6">
-            <ExternalLink size={32} className="text-[#16a34a] animate-pulse" />
+            <ExternalLink size={32} className="text-[#32dc32] animate-pulse" />
           </div>
-          <h4 className="text-xl font-bold text-[#0b0f0c] mb-4">Merci pour votre confiance !</h4>
-          <p className="text-[#5b645f] mb-8 max-w-md">
+          <h4 className="text-xl font-bold text-white mb-4">Merci pour votre confiance !</h4>
+          <p className="text-white/60 mb-8 max-w-md">
             Votre satisfaction est notre priorité. Vous allez être redirigé vers Google pour
             partager votre expérience avec la communauté dans...
           </p>
-          <div className="text-6xl font-black text-[#16a34a] mb-8">{countdown}</div>
+          <div className="text-6xl font-black text-[#32dc32] mb-8">{countdown}</div>
           <Button
             onClick={() => window.open(googleReviewLink, "_blank")}
             className="bg-[#32dc32] text-black hover:brightness-105 font-bold"
@@ -125,29 +125,29 @@ export function JadeReviewsDemo() {
                 <Star
                   key={star}
                   size={16}
-                  className={`${star <= rating ? "fill-[#32dc32] text-[#16a34a]" : "text-[#d4dbd6]"}`}
+                  className={`${star <= rating ? "fill-[#32dc32] text-[#32dc32]" : "text-white/25"}`}
                 />
               ))}
             </div>
-            <span className="text-xs text-[#7a847e]">Nous souhaitons nous améliorer</span>
+            <span className="text-xs text-white/45">Nous souhaitons nous améliorer</span>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="fullName" className="text-[#5b645f]">
+            <Label htmlFor="fullName" className="text-white/60">
               Nom complet
             </Label>
             <Input
               id="fullName"
               required
               placeholder="Ex: Jean Dupont"
-              className="bg-white border-[#dfe5e1] text-[#0b0f0c] focus:border-[#32dc32]"
+              className="bg-[#141917] border-white/10 text-white focus:border-[#32dc32]"
               value={formData.fullName}
               onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="phone" className="text-[#5b645f]">
+            <Label htmlFor="phone" className="text-white/60">
               Téléphone
             </Label>
             <Input
@@ -155,21 +155,21 @@ export function JadeReviewsDemo() {
               required
               type="tel"
               placeholder="Ex: 06 12 34 56 78"
-              className="bg-white border-[#dfe5e1] text-[#0b0f0c] focus:border-[#32dc32]"
+              className="bg-[#141917] border-white/10 text-white focus:border-[#32dc32]"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="feedback" className="text-[#5b645f]">
+            <Label htmlFor="feedback" className="text-white/60">
               Qu'est-ce qui n'a pas été dans votre expérience ?
             </Label>
             <Textarea
               id="feedback"
               required
               placeholder="Dites-nous tout..."
-              className="bg-white border-[#dfe5e1] text-[#0b0f0c] focus:border-[#32dc32] min-h-[120px]"
+              className="bg-[#141917] border-white/10 text-white focus:border-[#32dc32] min-h-[120px]"
               value={formData.feedback}
               onChange={(e) => setFormData({ ...formData, feedback: e.target.value })}
             />
@@ -188,10 +188,10 @@ export function JadeReviewsDemo() {
       {step === "thank-you" && (
         <div className="flex flex-col items-center text-center py-8 animate-in fade-in zoom-in duration-500">
           <div className="w-20 h-20 rounded-full bg-[#32dc32]/10 flex items-center justify-center mb-6">
-            <CheckCircle2 size={40} className="text-[#16a34a]" />
+            <CheckCircle2 size={40} className="text-[#32dc32]" />
           </div>
-          <h4 className="text-2xl font-bold text-[#0b0f0c] mb-4">Merci pour votre retour !</h4>
-          <p className="text-[#5b645f] max-w-md leading-relaxed">
+          <h4 className="text-2xl font-bold text-white mb-4">Merci pour votre retour !</h4>
+          <p className="text-white/60 max-w-md leading-relaxed">
             {rating >= 4
               ? "Votre avis nous aide énormément à faire connaître nos services. Merci encore pour votre temps !"
               : "Merci beaucoup pour votre feedback, cela nous aidera à améliorer nos services. Nous allons étudier cela en interne et reviendrons vers vous."}
@@ -204,7 +204,7 @@ export function JadeReviewsDemo() {
               setCountdown(3);
               setFormData({ fullName: "", phone: "", feedback: "" });
             }}
-            className="mt-8 border-[#dfe5e1] text-[#5b645f] hover:text-[#0b0f0c] hover:bg-[#f1f4f2]"
+            className="mt-8 border-white/10 text-white/60 hover:text-white hover:bg-white/[0.06]"
           >
             Recommencer la démo
           </Button>

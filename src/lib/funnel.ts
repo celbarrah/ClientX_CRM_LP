@@ -26,8 +26,6 @@ export type FunnelConfig = (typeof FUNNELS)[FunnelId];
 export const CONFIG = {
   webhook: (process.env.NEXT_PUBLIC_CRM_WEBHOOK_URL || CRM_WEBHOOK_DEFAULT).trim(),
   notify: "/api/notify",
-  // Optional Google Sheet copy of every finished brief (Apps Script web app URL, see /sheet/apps-script.gs).
-  sheet: (process.env.NEXT_PUBLIC_BRIEF_SHEET_URL || "").trim(),
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP || "").replace(/\D/g, ""),
   paymentLink: "https://link.clientx.ai/payment-link/6b0990b221a48a3872d29ce7", // 990 DH TTC
   paymentParams: { first_name: "firstName", last_name: "lastName", email: "email", phone: "phone" } as Record<string, string>,
@@ -221,9 +219,6 @@ export function send(f: FunnelConfig, event: string, data: Record<string, unknow
   const jobs: Promise<unknown>[] = [];
   if (CONFIG.webhook) jobs.push(post(CONFIG.webhook));
   if (event === "brief_complete" && CONFIG.notify) jobs.push(post(CONFIG.notify));
-  if (event === "brief_complete" && CONFIG.sheet && f.id === "pay") {
-    try { fetch(CONFIG.sheet, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {}); } catch {}
-  }
   if (!jobs.length) return Promise.resolve({ skipped: true });
   return Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(() => r({ timeout: true }), 1800))]);
 }

@@ -6,6 +6,7 @@ import { Button, Logo } from "@/components/ui";
 import { LangSwitch } from "@/components/LangSwitch";
 import { cn, navHref } from "@/lib/utils";
 import { MEGA_MENU } from "@/lib/mega-menu";
+import { A } from "@/components/SmartLink";
 
 /** `home`: rendered on the home page, where section links scroll instead of navigating. */
 export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: Lang }) {
@@ -42,9 +43,9 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
           scrolled || open ? "border-line bg-canvas/95 shadow-card" : "border-transparent",
         )}
       >
-        <a href={home ? "#top" : homeOf(lang)} aria-label={UI.home}>
+        <A href={home ? "#top" : homeOf(lang)} aria-label={UI.home}>
           <Logo className="h-6 sm:h-7" />
-        </a>
+        </A>
         <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) =>
             n.href === "/expertises" ? (
@@ -64,14 +65,14 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
                     <div className="grid gap-2 lg:grid-cols-4">
                       {MEGA_MENU.map((c) => (
                         <div key={c.slug} className="rounded-[1.5rem] bg-surface/70 p-5">
-                          <a href={`/${c.slug}`} onClick={() => setMega(false)} className="group flex items-start justify-between gap-2 text-[15px] font-semibold leading-snug tracking-tight text-ink hover:text-brand-deep">
+                          <A href={`/${c.slug}`} onClick={() => setMega(false)} className="group flex items-start justify-between gap-2 text-[15px] font-semibold leading-snug tracking-tight text-ink hover:text-brand-deep">
                             {c.title}
                             <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-                          </a>
+                          </A>
                           <ul className="mt-4 grid gap-0.5 border-t border-line pt-3">
                             {c.services.map((s) => (
                               <li key={s.slug}>
-                                <a href={`/${c.slug}/${s.slug}`} onClick={() => setMega(false)} className="block rounded-lg px-2 py-1.5 text-sm text-ink-soft transition-colors hover:bg-white hover:text-ink">{s.title}</a>
+                                <A href={`/${c.slug}/${s.slug}`} onClick={() => setMega(false)} className="block rounded-lg px-2 py-1.5 text-sm text-ink-soft transition-colors hover:bg-white hover:text-ink">{s.title}</A>
                               </li>
                             ))}
                           </ul>
@@ -79,22 +80,22 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
                       ))}
                     </div>
                     <div className="mt-2 grid gap-2 md:grid-cols-2">
-                      <a href="/reserver" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] bg-ink p-5 text-white">
+                      <A href="/reserver" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] bg-ink p-5 text-white">
                         <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand">{lang === "en" ? "Free" : "Gratuit"}</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">{lang === "en" ? "Book a slot with an expert" : "Réserver mon créneau avec un expert"}</span></span>
                         <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-ink transition-transform group-hover:translate-x-1">→</span>
-                      </a>
-                      <a href="/plan-2027" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] border border-line bg-white p-5">
+                      </A>
+                      <A href="/plan-2027" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] border border-line bg-white p-5">
                         <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Plan 2027</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">{lang === "en" ? "Order my marketing plan" : "Commander mon plan marketing"}</span></span>
                         <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-brand transition-transform group-hover:translate-x-1">→</span>
-                      </a>
+                      </A>
                     </div>
                   </div>
                 </div>
               </div>
             ) : (
-              <a key={n.href} href={navHref(n.href, home, lang)} className="rounded-full px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink xl:px-4">
+              <A key={n.href} href={navHref(n.href, home, lang)} className="rounded-full px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink xl:px-4">
                 {n.label}
-              </a>
+              </A>
             ),
           )}
         </nav>
@@ -135,9 +136,9 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
                 <div className="grid gap-5 pb-5">
                   {MEGA_MENU.map((c) => (
                     <div key={c.slug}>
-                      <a href={`/${c.slug}`} onClick={() => setOpen(false)} className="text-base font-semibold text-ink">{c.title}</a>
+                      <A href={`/${c.slug}`} onClick={() => setOpen(false)} className="text-base font-semibold text-ink">{c.title}</A>
                       <ul className="mt-2 grid gap-1 border-l border-line-strong pl-4">
-                        {c.services.map((s) => <li key={s.slug}><a href={`/${c.slug}/${s.slug}`} onClick={() => setOpen(false)} className="block py-1 text-[15px] text-ink-soft">{s.title}</a></li>)}
+                        {c.services.map((s) => <li key={s.slug}><A href={`/${c.slug}/${s.slug}`} onClick={() => setOpen(false)} className="block py-1 text-[15px] text-ink-soft">{s.title}</A></li>)}
                       </ul>
                     </div>
                   ))}
@@ -145,7 +146,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
               )}
             </div>
           ) : (
-            <a
+            <A
               key={n.href}
               href={navHref(n.href, home, lang)}
               onClick={() => setOpen(false)}
@@ -159,7 +160,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
               <svg viewBox="0 0 24 24" className="size-5 text-ink-soft transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-            </a>
+            </A>
           ))}
         </nav>
         <div className="mt-auto flex flex-col gap-4">

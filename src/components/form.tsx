@@ -20,7 +20,7 @@ export function phoneHint(code: string, t: FormText) {
 
 export const inputCls = (invalid: boolean) =>
   cn(
-    "h-12 w-full rounded-xl border bg-canvas px-4 text-[15px] text-ink outline-none placeholder:text-ink/30",
+    "h-12 w-full min-w-0 rounded-xl border bg-canvas px-4 text-base text-ink outline-none sm:text-[15px] placeholder:text-ink/30",
     "focus:border-ink focus:shadow-[0_0_0_4px_rgb(50_220_50/0.22)]",
     invalid ? "border-red-400" : "border-line-strong hover:border-ink/30",
   );
@@ -43,7 +43,7 @@ export function Field({
 }) {
   const Tag = group ? "div" : "label";
   return (
-    <Tag className="grid gap-1.5">
+    <Tag className="grid min-w-0 gap-1.5">
       <span className="text-[13px] font-medium text-ink-soft">{label}</span>
       {children}
       {error && (

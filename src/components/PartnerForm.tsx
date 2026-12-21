@@ -11,10 +11,14 @@ import { getAttribution } from "@/lib/attribution";
 import { detectCountry } from "@/lib/geo";
 import { cn } from "@/lib/utils";
 import { Field, PhoneInput, inputCls, phoneHint, submitCls, usePhone } from "@/components/form";
+import { A } from "@/components/SmartLink";
+import { useRouter } from "next/navigation";
+import { trackPartnerSubmit } from "@/components/Analytics";
 
 /** "Devenir partenaire": the application becomes a CRM contact tagged "ClientX Partner Program" (see lib/partner.ts). */
 export function PartnerForm({ lang = "fr" }: { lang?: Lang }) {
   const { PARTNERS, UI, ERRORS, PHONE_NAMES, PARTNER_PLAN_LABELS } = copy(lang);
+  const router = useRouter();
   const f = UI.form;
   const pf = UI.partnerForm;
   const err = (m?: string) => (m ? (ERRORS[m] ?? m) : undefined);
@@ -38,7 +42,14 @@ export function PartnerForm({ lang = "fr" }: { lang?: Lang }) {
       body: JSON.stringify({ ...v, utm: getAttribution(), page: window.location.href, country }),
       keepalive: true,
     }).catch(() => null);
-    setStatus(res?.ok ? "success" : "error");
+    if (!res?.ok) return setStatus("error");
+    trackPartnerSubmit({ plan: v.plan });
+    setStatus("success");
+    try {
+      // Lets the thank-you page fire the conversion only after a real submission.
+      sessionStorage.setItem("cx_partner", JSON.stringify({ firstName: v.firstName, plan: v.plan }));
+    } catch {}
+    router.push(pathIn("/partenaires/merci", lang));
   };
 
   return (
@@ -125,9 +136,9 @@ export function PartnerForm({ lang = "fr" }: { lang?: Lang }) {
           <Lock className="mt-0.5 size-3.5 shrink-0" />
           <span>
             {f.privacyPartner}{" "}
-            <a href={pathIn("/politique-de-confidentialite", lang)} className="underline decoration-line-strong underline-offset-2 hover:text-ink">
+            <A href={pathIn("/politique-de-confidentialite", lang)} className="underline decoration-line-strong underline-offset-2 hover:text-ink">
               {f.privacyLink}
-            </a>
+            </A>
             .
           </span>
         </p>

@@ -68,9 +68,8 @@ export function ServiceLayout({ cat, service, index, sections }: { cat: Category
             <div className="relative flex h-72 items-end justify-center overflow-hidden sm:h-80">
               <div className="pointer-events-none absolute inset-x-0 bottom-0 top-8 -z-10 bg-[radial-gradient(closest-side,rgb(50_220_50/0.35),transparent)]" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={heroImg} alt="" className="h-full w-auto max-w-none object-contain object-bottom" />
+              <img src={heroImg} alt="" className="h-[82%] w-auto max-w-none object-contain object-bottom" />
               <span className="absolute left-6 top-6 font-serif text-6xl italic leading-none text-brand">{String(index + 1).padStart(2, "0")}</span>
-              <span className="absolute right-6 top-7 hidden font-mono sm:block text-[11px] uppercase tracking-[0.14em] text-white/50">sur {String(siblings.length).padStart(2, "0")} · {cat.title}</span>
             </div>
             <dl className={cn("grid gap-px border-t border-white/10 bg-white/10", counters.length > 1 ? "grid-cols-2" : "grid-cols-1")}>
               {counters.length ? counters.slice(0, 2).map((c, i) => (
