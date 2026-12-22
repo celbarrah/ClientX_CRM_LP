@@ -41,3 +41,68 @@
   .uk-body h2.title { font-size: 1.45rem !important; line-height: 1.25 !important; }
   .uk-body h3.title, .uk-body h4.title { font-size: 1.18rem !important; line-height: 1.3 !important; }
 }
+
+/* Hero: only as tall as its content (the theme forces a full screen, which left large empty bands),
+   with a larger shape over a slowly breathing green glow. */
+.uk-body #hero_section.vc_row-o-full-height { min-height: 0 !important; height: auto !important; }
+.uk-body #hero_section .vc_column_container > .vc_column-inner { min-height: 0 !important; }
+.uk-body #hero_section #slide_h_space { height: 0 !important; }
+@media (min-width: 768px) {
+  .uk-body #hero_section { padding: 130px 0 70px !important; align-items: center; }
+  .uk-body #hero_section .custom_img_css > .vc_column-inner { margin: 0 !important; padding-top: 0 !important; justify-content: center; }
+  .uk-body #desktop-pic { position: relative; isolation: isolate; margin: 0 !important; }
+  .uk-body #desktop-pic img { width: 100%; max-width: none; transform: scale(1.22); animation: uk-float 9s ease-in-out infinite alternate; }
+  .uk-body #desktop-pic::before,
+  .uk-body #desktop-pic::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+  .uk-body #desktop-pic::before { inset: -18% -8%; background: radial-gradient(closest-side, rgb(50 220 50 / .26), rgb(50 220 50 / .08) 60%, transparent); animation: uk-glow 7s ease-in-out infinite alternate; }
+  .uk-body #desktop-pic::after { width: 45%; aspect-ratio: 1; right: -6%; bottom: -14%; background: radial-gradient(closest-side, rgb(50 220 50 / .28), transparent); animation: uk-drift 11s ease-in-out infinite alternate; }
+}
+@keyframes uk-float { from { translate: 0 -10px; } to { translate: 0 14px; } }
+@keyframes uk-glow { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes uk-drift { from { translate: 0 0; } to { translate: -90px -60px; } }
+@media (prefers-reduced-motion: reduce) { .uk-body #desktop-pic img, .uk-body #desktop-pic::before, .uk-body #desktop-pic::after { animation: none; } }
+
+/* Phones: no empty band above or below the hero. */
+@media (max-width: 767px) {
+  .uk-body #hero_section { padding: 84px 0 8px !important; }
+  .uk-body #mobile-slide_img { margin-bottom: 18px !important; }
+  .uk-body #mobile-slide_img img { max-height: 170px; width: auto; margin-inline: auto; }
+}
+
+/* Pillar panels: pictures sit on the bottom edge of the section, whatever the text length. */
+@media (min-width: 769px) {
+  .uk-body .horizontal-accordion-item { display: flex; flex-direction: column; }
+  .uk-body .horizontal-accordion-item > .accordion-body { flex: 1; display: flex; flex-direction: column; }
+  .uk-body .horizontal-accordion-item > .accordion-body > .wpb_single_image { margin: auto 0 0 !important; }
+  .uk-body .horizontal-accordion-item > .accordion-body > .wpb_single_image img { display: block; width: 100%; height: 400px; object-fit: cover; }
+  .uk-body .horizontal-accordion-item > .accordion-body > .wpb_single_image figure { margin: 0; }
+}
+
+/* The two figures (compliance, collaboration) end exactly on the bottom edge of the photo, whatever their height. */
+@media (min-width: 768px) {
+  .uk-body #zindex_video_part { display: flex; height: 0; align-items: flex-end; }
+  .uk-body :is(#video-part-green-cart, #video-part-black-cart) > .vc_column-inner { margin-top: 0 !important; }
+}
+/* Their icon stands above the number instead of over it. */
+.uk-body :is(#video-part-green-cart, #video-part-black-cart) .counter-number { flex-direction: column; align-items: flex-start; gap: 6px; }
+
+/* Short lab captions stay on one line. */
+@media (min-width: 768px) { .uk-body .ohio-widget.logo + .ohio-text-sc p { white-space: nowrap; } }
+
+/* Phones: drop the theme's large top margin above the hero and tighten the tallest spacers. */
+@media (max-width: 767px) {
+  .uk-body #hero_section > .vc_column_container { margin-top: 0 !important; }
+  .uk-body #global_service .vc_empty_space { height: 36px !important; }
+}
+
+/* Phones: the two figures side by side under the photo, same top and same height. */
+@media (max-width: 767px) {
+  .uk-body #zindex_video_part { display: flex; flex-wrap: nowrap; align-items: flex-start; }
+  .uk-body #zindex_video_part > .vc_col-sm-6 { display: none; }
+  .uk-body #zindex_video_part > .vc_col-xs-6 { width: 50%; float: none; margin: 0; padding-top: 0; }
+  .uk-body :is(#video-part-green-cart, #video-part-black-cart) { width: 100% !important; float: none; margin-top: 0 !important; padding: 0 !important; }
+  .uk-body #zindex_video_part :is(.wpb_column > .vc_column-inner > .wpb_wrapper > .vc_inner) { margin: 0 !important; }
+  .uk-body #zindex_video_part > .vc_col-xs-6 > .vc_column-inner, .uk-body #zindex_video_part > .vc_col-xs-6 > .vc_column-inner > .wpb_wrapper { margin: 0 !important; padding: 0 !important; }
+  .uk-body :is(#video-part-green-cart, #video-part-black-cart) > .vc_column-inner { position: static !important; margin: 0 !important; width: 100% !important; height: 200px; }
+}
+.uk-body :is(#video-part-green-cart, #video-part-black-cart) .icon-group { margin: 0 0 8px !important; min-height: 36px; align-items: flex-start; }
