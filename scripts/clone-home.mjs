@@ -240,3 +240,6 @@ const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
 const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
 fs.writeFileSync("src/data/uk-home.json", JSON.stringify({ title, description, bodyClass, fonts: [...fonts], html: content, scripts }));
 console.log("assets:", assets.size, "| sections:", content.length, "| css:", css.length, "| scripts:", scripts.length);
+
+// English version of the same sections.
+await import("./translate-home.mjs");

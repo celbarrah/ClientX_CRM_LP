@@ -8,4 +8,4 @@ export function cn(...inputs: ClassValue[]) {
 
 /** Section anchors ("#tarifs") point back to the home page of the same language when used on another page. */
 export const navHref = (href: string, home: boolean, lang: Lang = "fr") =>
-  !home && href.startsWith("#") ? `${lang === "en" ? "/en" : "/crm"}${href}` : href;
+  !home && href.startsWith("#") ? `${lang === "en" ? "/en/crm" : "/crm"}${href}` : href;

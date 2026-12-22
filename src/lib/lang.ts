@@ -13,6 +13,7 @@ export const LANG_COOKIE = "cx_lang";
 /** French page → its English translation. */
 export const EN_PATHS: Record<string, string> = {
   "/": "/en",
+  "/crm": "/en/crm",
   "/partenaires": "/en/partners",
   "/blog": "/en/blog",
   "/mentions-legales": "/en/legal-notice",

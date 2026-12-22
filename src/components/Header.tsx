@@ -10,7 +10,7 @@ import { A } from "@/components/SmartLink";
 
 /** `home`: rendered on the home page, where section links scroll instead of navigating. */
 export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: Lang }) {
-  const { NAV, CTA, UI } = copy(lang);
+  const { NAV, UI } = copy(lang);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState(false);
@@ -101,9 +101,9 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         </nav>
         <div className="flex items-center gap-2">
           <LangSwitch lang={lang} label={UI.langSwitch} className="max-sm:hidden" />
-          <Button href={lang === "fr" ? "/plan-2027" : navHref("#demo", home, lang)} className="whitespace-nowrap max-sm:pl-4 max-sm:text-[13px]">
-            <span className="sm:hidden">{lang === "fr" ? "Plan 2027" : CTA.short}</span>
-            <span className="max-sm:hidden">{lang === "fr" ? "Mon Plan 2027" : CTA.primary}</span>
+          <Button href="/plan-2027" className="whitespace-nowrap max-sm:pl-4 max-sm:text-[13px]">
+            <span className="sm:hidden">Plan 2027</span>
+            <span className="max-sm:hidden">{lang === "fr" ? "Mon Plan 2027" : "My 2027 Plan"}</span>
           </Button>
           <button
             type="button"
@@ -165,8 +165,8 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         </nav>
         <div className="mt-auto flex flex-col gap-4">
           <div onClick={() => setOpen(false)}>
-            <Button href={lang === "fr" ? "/plan-2027" : navHref("#demo", home, lang)} className="w-full justify-center py-4 text-base">
-              {lang === "fr" ? "Mon Plan 2027" : CTA.primary}
+            <Button href="/plan-2027" className="w-full justify-center py-4 text-base">
+              {lang === "fr" ? "Mon Plan 2027" : "My 2027 Plan"}
             </Button>
           </div>
           <div className="flex justify-center">

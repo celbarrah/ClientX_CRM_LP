@@ -10,7 +10,7 @@ const textOf = (p) => p.title + " " + p.excerpt + " " + p.blocks.slice(0, 6).map
 const isEn = (p) => (textOf(p).match(EN) || []).length > (textOf(p).match(FR) || []).length;
 const blogFr = blog.filter((p) => !isEn(p)), blogEn = blog.filter(isEn);
 const urls = [
-  ["/", "weekly", 1], ["/crm", "weekly", 0.9], ["/en", "weekly", 0.8], ["/partenaires", "monthly", 0.6], ["/en/partners", "monthly", 0.5],
+  ["/", "weekly", 1], ["/crm", "weekly", 0.9], ["/en", "weekly", 0.8], ["/en/crm", "weekly", 0.7], ["/partenaires", "monthly", 0.6], ["/en/partners", "monthly", 0.5],
   ["/secteurs", "monthly", 0.8], ["/cas-d-usage", "monthly", 0.8], ["/blog", "weekly", 0.8], ["/en/blog", "weekly", 0.6],
   ["/innovations", "yearly", 0.5], ["/academy", "yearly", 0.5], ["/contact", "yearly", 0.6], ["/calculateur-roi", "yearly", 0.5], ["/audit", "yearly", 0.4], ["/fonctionnalites", "monthly", 0.7], ["/agents-ia", "monthly", 0.6], ["/cgv", "yearly", 0.2], ["/agence", "monthly", 0.6], ["/livre", "yearly", 0.4], ["/prompts-ia", "yearly", 0.4], ["/tunnel-de-vente", "yearly", 0.4], ["/rejoignez-nous", "yearly", 0.4], ["/terms-conditions", "yearly", 0.2], ["/academy/introduction-a-lia", "yearly", 0.4],
   ["/mentions-legales", "yearly", 0.2], ["/politique-de-confidentialite", "yearly", 0.2],
