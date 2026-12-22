@@ -78,3 +78,15 @@
 @keyframes hero-float { from { translate: 0 -8px; } to { translate: 0 10px; } }
 @keyframes hero-glow { from { opacity: .55; scale: .94; } to { opacity: 1; scale: 1.04; } }
 @media (prefers-reduced-motion: reduce) { .hero-float, .hero-glow { animation: none; } }
+
+/* First paint: the theme script gives full-width sections their side margins only after it loads
+   (content ran edge to edge for a split second). Same margins in CSS until it takes over
+   (it then sets data-vc-full-width-init="true" and its own inline values). */
+.uk-body.uk-body.uk-body.uk-body.uk-body [data-vc-full-width][data-vc-full-width-init="false"] {
+  left: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin-inline: calc(50% - 50vw) !important;
+  padding-inline: calc(50vw - 50% - 20px) !important;
+  box-sizing: border-box;
+}
