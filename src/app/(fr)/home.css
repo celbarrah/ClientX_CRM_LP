@@ -1,5 +1,5 @@
 /* Local adjustments to the copied clientx.uk sections (the generated files are never edited by hand).
-   Desktop type and layout stay exactly as on clientx.uk. */
+   Desktop layout stays as on clientx.uk; the hero headline is smaller. */
 
 .uk-body { overflow-x: clip; position: relative; isolation: isolate; } /* isolate: theme layers stay under the header */
 /* No page fade-in: the sections must be visible without waiting for the theme scripts. */
@@ -31,10 +31,12 @@
   .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item:not(.active)::after { opacity: 1; }
 }
 
+/* Hero headline: smaller than the theme default on every screen. */
+.uk-body .clb__heading h1.title { font-size: clamp(1.45rem, 2.3vw, 2.15rem) !important; line-height: 1.22 !important; }
+
 /* Phones only: a calmer hero headline and section headings. */
 @media (max-width: 767px) {
   .uk-body .uk-ctas { margin-top: 14px; }
-  .uk-body .clb__heading h1.title { font-size: 1.45rem !important; line-height: 1.25 !important; }
   .uk-body [data-uk-cap].title { font-size: 1.6rem !important; line-height: 1.2 !important; }
   .uk-body h2.title { font-size: 1.45rem !important; line-height: 1.25 !important; }
   .uk-body h3.title, .uk-body h4.title { font-size: 1.18rem !important; line-height: 1.3 !important; }
