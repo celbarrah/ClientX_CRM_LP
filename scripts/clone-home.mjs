@@ -180,6 +180,25 @@ content = content.replace(/<a\b[^>]*href="\/(?:plan-2027|reserver)"[^>]*class="[
 });
 content = content.replace(/href="\/reserver"/g, 'href="/plan-2027"');
 
+// The closing call to action is this site's own component (src/components/HomeCta.tsx).
+{
+  const at = content.indexOf("Co-créons");
+  const i = content.lastIndexOf("<div ", content.lastIndexOf("vc_row-fluid clb__dark_section", at));
+  if (i < 0 || !content.includes("Co-créons")) throw new Error("closing call to action not found");
+  content = content.replace(element(content, i, "div"), "");
+}
+
+// Pillar stack: each panel carries its name, shown in the visible half while it is closed (home.css).
+content = content.replace(/<div class="horizontal-accordion-item[^"]*"/g, (tag, i) => {
+  const next = content.slice(i, content.indexOf("</h3>", i) + 5);
+  const title = (next.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1]?.replace(/<[^>]+>/g, "").trim() ?? "";
+  const label = (next.match(/Pilier\s*\d/i) || [""])[0];
+  return `${tag} data-uk-label="${label}" data-uk-title="${title.replace(/"/g, "&quot;")}"`;
+});
+
+// Headings that are oversized on phones.
+content = content.replace(/<(h2|h3) class="title"(?=[^>]*>\s*(?:Nos Expertises|L’excellence|L&#8217;excellence|Conseils d))/g, '<$1 data-uk-cap class="title"');
+
 // Theme styles, in document order, every selector confined to the .uk-body wrapper.
 const fonts = new Set();
 let css = "";

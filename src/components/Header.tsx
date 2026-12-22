@@ -46,7 +46,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         <A href={home ? "#top" : homeOf(lang)} aria-label={UI.home}>
           <Logo className="h-6 sm:h-7" />
         </A>
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 whitespace-nowrap xl:flex">
           {NAV.map((n) =>
             n.href === "/expertises" ? (
               <div key={n.href} onMouseEnter={openMega} onMouseLeave={closeMega} onFocus={openMega}>
@@ -110,7 +110,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
             onClick={() => setOpen((o) => !o)}
             aria-label="Menu"
             aria-expanded={open}
-            className="grid size-11 place-items-center rounded-full text-ink hover:bg-ink/5 lg:hidden"
+            className="grid size-11 place-items-center rounded-full text-ink hover:bg-ink/5 xl:hidden"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -121,7 +121,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
       {/* Mobile menu: full-screen sheet under the header bar. */}
       <div
         className={cn(
-          "fixed inset-0 -z-10 flex flex-col bg-canvas px-6 pb-8 pt-28 transition-all duration-300 lg:hidden",
+          "fixed inset-0 -z-10 flex flex-col bg-canvas px-6 pb-8 pt-28 transition-all duration-300 xl:hidden",
           open ? "visible opacity-100" : "pointer-events-none invisible opacity-0",
         )}
       >

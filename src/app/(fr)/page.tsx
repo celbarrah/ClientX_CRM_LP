@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import home from "@/data/uk-home.json";
 import { Header } from "@/components/Header";
+import { HomeCta } from "@/components/HomeCta";
 import { Footer } from "@/components/Footer";
 import { UkScripts } from "@/components/UkScripts";
 import "./home.css";
@@ -19,6 +20,7 @@ export default function Home() {
       <link rel="stylesheet" href="/uk/home.css" precedence="default" />
       <Header home={false} lang="fr" />
       <div className={`uk-body ${home.bodyClass}`} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: home.html }} />
+      <HomeCta />
       <Footer lang="fr" />
       <UkScripts scripts={home.scripts} />
     </>
