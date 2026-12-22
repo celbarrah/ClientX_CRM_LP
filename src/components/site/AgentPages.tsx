@@ -22,7 +22,7 @@ function Hero({ f, kicker }: { f: HeroData; kicker: string }) {
           </h1>
           <p className="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted">{f.heroText}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Button href="/#demo" size="lg">Essai gratuit 14 jours</Button>
+            <Button href="/crm#demo" size="lg">Essai gratuit 14 jours</Button>
             <Button href="/reserver" size="lg" variant="ghost" icon={false}>Réserver mon créneau</Button>
           </div>
           <p className="mt-6 flex items-center gap-2 text-[13px] text-muted"><ShieldCheck className="size-4 text-brand-deep" />Zéro commission · Certifié ISO 9001</p>

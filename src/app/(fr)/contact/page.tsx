@@ -14,7 +14,7 @@ export default function Contact() {
   return (
     <SitePage>
       <PageHero eyebrow="Contact" title="Parlons de votre" accent="croissance" lead="Une question, un projet, une démo : l’équipe ClientX vous répond sous 24 h." compact>
-        <Button href="/#demo" size="lg">Réserver une démo</Button>
+        <Button href="/crm#demo" size="lg">Réserver une démo</Button>
         <Button href="/reserver" size="lg" variant="ghost" icon={false}>Réserver mon créneau</Button>
       </PageHero>
       <div className="container-x grid gap-4 pb-24 md:grid-cols-2">

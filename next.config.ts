@@ -8,6 +8,8 @@ const staticExport = Boolean(process.env.CF_PAGES || process.env.STATIC_EXPORT);
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The home page is a static file (public/index.html): the export serves it at "/", the dev/Node server needs this rewrite.
+  ...(!staticExport && { rewrites: async () => [{ source: "/", destination: "/index.html" }] }),
   ...(staticExport && { output: "export", pageExtensions: ["tsx"] }),
 };
 
