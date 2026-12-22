@@ -6,6 +6,12 @@ import { LangSwitch } from "@/components/LangSwitch";
 import { navHref } from "@/lib/utils";
 import { A } from "@/components/SmartLink";
 
+const BADGES = [
+  ["/badges/iso-9001.png", "ISO 9001 Bureau Veritas Certification"],
+  ["/badges/google-partner.png", "Google Partner"],
+  ["/badges/meta-partner.png", "Meta Business Partner"],
+];
+
 /** Dark closing block: final CTA and footer live in the same surface. */
 export function Footer({ cta = false, lang = "fr" }: { cta?: boolean; lang?: Lang }) {
   const { CONTACT, NAV, CTA, UI } = copy(lang);
@@ -38,6 +44,15 @@ export function Footer({ cta = false, lang = "fr" }: { cta?: boolean; lang?: Lan
             <div className="md:col-span-5">
               <Logo dark className="h-8" />
               <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/55">{t.tagline}</p>
+              {/* Same three badges as the clientx.uk footer. */}
+              <ul className="mt-6 flex flex-wrap items-center gap-2 sm:gap-2.5">
+                {BADGES.map(([src, alt]) => (
+                  <li key={src}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt={alt} width={260} height={108} loading="lazy" decoding="async" className="h-10 w-auto rounded-lg bg-white sm:h-12" />
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="md:col-span-3">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">{t.nav}</p>

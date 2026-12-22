@@ -44,7 +44,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         )}
       >
         <A href={home ? "#top" : homeOf(lang)} aria-label={UI.home}>
-          <Logo className="h-6 sm:h-7" />
+          <Logo className="h-7 sm:h-9 xl:h-7 min-[1360px]:h-9" />
         </A>
         <nav className="hidden items-center gap-1 whitespace-nowrap xl:flex">
           {NAV.map((n) =>

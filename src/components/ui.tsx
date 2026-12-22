@@ -122,12 +122,13 @@ export function Logo({ dark, className }: { dark?: boolean; className?: string }
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={dark ? "/logo-white.webp" : "/logo-dark.webp"}
+      // Light surfaces carry the ISO 9001 lockup used on clientx.uk; dark ones show the badges in the footer instead.
+      src={dark ? "/logo-white.webp" : "/logo-iso.webp"}
       decoding="async"
       {...(dark ? { loading: "lazy" as const, fetchPriority: "low" as const } : {})}
-      alt="ClientX AI"
-      width={965}
-      height={204}
+      alt={dark ? "ClientX AI" : "ClientX, ISO 9001:2015 certified"}
+      width={dark ? 965 : 615}
+      height={dark ? 204 : 121}
       className={cn("h-7 w-auto", className)}
     />
   );
