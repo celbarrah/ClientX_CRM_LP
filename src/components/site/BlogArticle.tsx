@@ -1,3 +1,4 @@
+import { PlanCtas } from "@/components/PlanCtas";
 import Link from "next/link";
 import { POSTS as POSTS_FR, POSTS_EN, SITE_URL, fmtDate, readMinutes } from "@/lib/site-content";
 import { Crumbs, CtaBand, LinkCard, SitePage, jsonLd } from "@/components/site/Page";
@@ -79,8 +80,7 @@ export function BlogArticle({ p, lang = "fr" }: { p: Post; lang?: "fr" | "en" })
                   <p className="mt-3 text-balance text-2xl font-semibold leading-tight tracking-[-0.03em]">{L.actTitle}</p>
                   <p className="mt-3 text-[14px] leading-relaxed text-white/65">{L.actText}</p>
                   <div className="mt-6 grid gap-2.5">
-                    <Button href="/reserver" size="lg" className="w-full">{L.book}</Button>
-                    <Button href="/plan-2027" size="lg" variant="light" icon={false} className="w-full">{L.plan}</Button>
+                    <PlanCtas dark full lang={lang} />
                   </div>
                 </div>
               </div>

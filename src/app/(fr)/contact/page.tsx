@@ -1,3 +1,4 @@
+import { PlanCtas } from "@/components/PlanCtas";
 import type { Metadata } from "next";
 import { Mail, Phone } from "lucide-react";
 import { CONTACT } from "@/lib/content";
@@ -14,8 +15,7 @@ export default function Contact() {
   return (
     <SitePage>
       <PageHero eyebrow="Contact" title="Parlons de votre" accent="croissance" lead="Une question, un projet, une démo : l’équipe ClientX vous répond sous 24 h." compact>
-        <Button href="/crm#demo" size="lg">Réserver une démo</Button>
-        <Button href="/reserver" size="lg" variant="ghost" icon={false}>Réserver mon créneau</Button>
+        <PlanCtas />
       </PageHero>
       <div className="container-x grid gap-4 pb-24 md:grid-cols-2">
         <a href={`mailto:${CONTACT.email}`} className="group rounded-[1.75rem] border border-line bg-surface/60 p-8 transition-colors hover:bg-white"><Mail className="size-6 text-brand-deep" /><p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">E-mail</p><p className="mt-2 text-2xl font-semibold tracking-tight">{CONTACT.email}</p></a>

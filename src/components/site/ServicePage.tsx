@@ -1,3 +1,4 @@
+import { PlanCtas } from "@/components/PlanCtas";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BarChart3, Bot, CalendarCheck, Clapperboard, Compass, Database, FileText, Filter, Gauge, Layers, LineChart, Megaphone, MessageCircle, PhoneCall, Route, ScrollText, Search, Star, Target, UserCheck, Workflow, Zap, type LucideIcon } from "lucide-react";
 import { Accent, Button, Eyebrow } from "@/components/ui";
@@ -24,7 +25,6 @@ const all = (secs: CSection[]) => secs.flatMap((s) => s.blocks);
 export function ServiceLayout({ cat, service, index, sections }: { cat: Category; service: Service; index: number; sections: CSection[] }) {
   const blocks = all(sections);
   const hero = blocks.find((b): b is Head => b.t === "head" && b.lvl === 1);
-  const heroBtn = blocks.find((b): b is Extract<CBlock, { t: "btn" }> => b.t === "btn");
   const lead = blocks.find((b): b is Extract<CBlock, { t: "p" }> => b.t === "p");
   const levers = blocks.filter((b): b is Icon => b.t === "icon");
   const counters = blocks.filter((b): b is Counter => b.t === "counter");
@@ -59,8 +59,7 @@ export function ServiceLayout({ cat, service, index, sections }: { cat: Category
             </h1>
             {(lead?.v || service.lead) && <p className="mt-6 max-w-xl text-pretty text-xl leading-relaxed text-muted">{(lead?.v ?? service.lead).replace(/<[^>]+>/g, "")}</p>}
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button href="/reserver" size="lg">{heroBtn?.v ?? "Réserver mon créneau"}</Button>
-              <Button href="/plan-2027" size="lg" variant="ghost" icon={false}>Voir le plan 2027</Button>
+              <PlanCtas />
             </div>
           </div>
           <aside className="grain relative isolate overflow-hidden rounded-[2rem] bg-ink text-white lg:col-span-5">
@@ -182,7 +181,7 @@ export function ServiceLayout({ cat, service, index, sections }: { cat: Category
             <Eyebrow dark>Gratuit · 30 min</Eyebrow>
             <h2 className="mt-5 text-balance text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl">Parlons de votre <Accent dark>acquisition.</Accent></h2>
             <p className="mt-3 max-w-md text-white/60">Un expert ClientX analyse votre situation et vous propose un plan d’action chiffré.</p>
-            <div className="mt-7"><Button href="/reserver" variant="brand" size="lg">Réserver mon créneau</Button></div>
+            <div className="mt-7"><div className="flex flex-wrap gap-3"><PlanCtas dark /></div></div>
           </div>
           <div className="relative overflow-hidden rounded-[2rem] border border-line bg-brand-soft p-8 sm:p-10">
             <Eyebrow>Plan 2027</Eyebrow>

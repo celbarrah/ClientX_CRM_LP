@@ -1,3 +1,4 @@
+import { PlanCtas } from "@/components/PlanCtas";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Accent, Button, Eyebrow, Sticker } from "@/components/ui";
@@ -50,8 +51,7 @@ export function CtaBand({ title = "Parlons de votre", accent = "acquisition", te
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg text-white/60">{text}</p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <Button href="/crm#demo" variant="brand" size="lg">Réserver une démo</Button>
-          <Button href="/reserver" variant="light" size="lg" className="!bg-white/10 !text-white hover:!bg-white/15">Réserver mon créneau</Button>
+          <PlanCtas dark />
           <span className="max-sm:hidden"><Sticker rotate={6} className="bg-canvas">Réponse sous 24 h</Sticker></span>
         </div>
       </div>

@@ -26,7 +26,7 @@ export const NAV = [
   { label: "Secteurs", href: "/secteurs" },
   { label: "Cas d'usage", href: "/cas-d-usage" },
   { label: "Agents IA", href: "/agents-ia" },
-  { label: "Calculateur CAC", href: "/calculateur-roi" },
+  { label: "Plan site", href: "https://site.clientx.ai" },
   { label: "Plan 2027", href: "/plan-2027" },
   { label: "Blog", href: "/blog" },
   { label: "Partenaires", href: "/partenaires" },

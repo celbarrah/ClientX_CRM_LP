@@ -1,8 +1,10 @@
-// Snapshot of the clientx.uk home page -> public/index.html + public/uk/ (styles, scripts, images, fonts).
-// The page keeps its own markup, CSS and theme scripts, so it looks and behaves like the original.
+// Snapshot of the clientx.uk home page, rendered at "/" between this site's own header and footer.
+// Output: src/data/uk-home.json (body sections + theme scripts), public/uk/home.css (theme styles, scoped to .uk-body)
+// and public/uk/ (images, fonts, scripts). Local tweaks live in src/app/(fr)/home.css, never in the generated files.
 // Run by hand when the original changes: node scripts/clone-home.mjs  (then commit the result).
 import fs from "node:fs";
 import path from "node:path";
+import postcss from "postcss";
 
 const SRC = "https://clientx.uk";
 const OUT = "public/uk";
@@ -52,19 +54,11 @@ html = html.replace(/<(img|iframe)\b[^>]*>/g, (tag) => {
 });
 html = html.replace(/\sdata-bg=(["'])([^"']+)\1/g, (_, q, u) => ` style="background-image:url(${u})"`);
 
-/* ---------- this site's own tracking (same IDs as the other pages) ---------- */
-const gtm = env.NEXT_PUBLIC_GOOGLE_TAG_ID;
-const pixels = (env.NEXT_PUBLIC_META_PIXEL_ID || "").split(",").map((s) => s.trim()).filter(Boolean);
-let head = "";
-if (gtm?.startsWith("GTM-")) head += `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');</script>`;
-if (pixels.length) head += `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');${pixels.map((p) => `fbq('init','${p}');`).join("")}fbq('track','PageView');</script>`;
-html = html.replace("</head>", head + "\n</head>");
-
 /* ---------- links: stay on this site ---------- */
 const ROUTES = [
   [/^https:\/\/agents\.clientx\.ai\/use-cases\/?$/, "/cas-d-usage"],
   [/^https:\/\/agents\.clientx\.ai\/agents-ia\/?$/, "/agents-ia"],
-  [/^https:\/\/agents\.clientx\.ai\/marketing-plan\/?$/, "/reserver"],
+  [/^https:\/\/agents\.clientx\.ai\/marketing-plan\/?$/, "/plan-2027"],
 ];
 const PAGES = {
   "/calculer-votre-retour-sur-investissement": "/calculateur-roi",
@@ -141,5 +135,89 @@ for (let n = 0; n !== assets.size; ) {
   n = assets.size;
   for (const u of [...assets]) await save(u);
 }
-fs.writeFileSync("public/index.html", html);
-console.log("assets:", assets.size, "| html:", html.length);
+
+/* ---------- split: styles, sections, scripts ---------- */
+/** The element starting at `from`, up to its matching closing tag. */
+function element(src, from, tag) {
+  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "g");
+  re.lastIndex = from;
+  for (let depth = 0, m; (m = re.exec(src)); ) {
+    depth += m[1] ? -1 : 1;
+    if (!depth) return src.slice(from, re.lastIndex);
+  }
+  throw new Error("unclosed <" + tag + ">");
+}
+const at = (needle) => {
+  const i = html.indexOf(needle);
+  if (i < 0) throw new Error("not found on the original page: " + needle);
+  return i;
+};
+const bodyClass = (html.match(/<body[^>]*class="([^"]*)"/) || [])[1] || "";
+
+// Scripts, in document order. Chat, tracking and the country switch belong to the site layout.
+const scripts = [];
+for (const [, attrs, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+  // Data blocks (JSON, templates, speculation rules) are not programs, and the emoji polyfill is not needed.
+  if (/ld\+json|text\/html|application\/json|speculationrules|wp-emoji/.test(attrs) || /wp-emoji|_wpemojiSettings/.test(code)) continue;
+  const src = (attrs.match(/\ssrc=["']([^"']+)["']/) || [])[1];
+  if (/leadconnector/.test(src || "") || /seo-tools/.test(code)) continue;
+  scripts.push(src ? { src } : { code });
+}
+
+// Sections: the social side bar and the page content (not the old header, menu pop-up or footer).
+let content = element(html, at('<div id="content"'), "div");
+const bar = html.match(/<ul class="elements-bar left[\s\S]*?<\/ul>\s*(?=<)/);
+if (bar) content = element(html, bar.index, "ul") + content;
+content = content.replace(/<script\b[\s\S]*?<\/script>/g, "");
+// The theme measures "#page" to stretch full-width rows.
+content = '<div id="page" class="site">' + content + "</div>";
+
+// The two offers replace the single "free marketing plan" button.
+content = content.replace(/<a\b[^>]*href="\/(?:plan-2027|reserver)"[^>]*class="[^"]*\bbutton\b[\s\S]*?<\/a>/g, (a) => {
+  const label = (to) => a.replace(/Votre plan marketing offert/i, to);
+  return '<span class="uk-ctas">' + label("Mon Plan 2027").replace(/href="[^"]*"/, 'href="/plan-2027"') +
+    label("Mon plan site").replace(/href="[^"]*"/, 'href="https://site.clientx.ai"').replace(/\sid="[^"]*"/, "").replace('class="', 'class="uk-cta-alt ') + "</span>";
+});
+content = content.replace(/href="\/reserver"/g, 'href="/plan-2027"');
+
+// Theme styles, in document order, every selector confined to the .uk-body wrapper.
+const fonts = new Set();
+let css = "";
+for (const [tag, style] of html.replace(/<noscript>[\s\S]*?<\/noscript>/g, "").matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>|<style\b[^>]*>([\s\S]*?)<\/style>/g)) {
+  if (style !== undefined) { css += style + "\n"; continue; }
+  const href = (tag.match(/href=["']([^"']+)["']/) || [])[1];
+  if (href?.startsWith("/uk/")) {
+    const file = path.join("public", href);
+    if (fs.existsSync(file)) css += fs.readFileSync(file, "utf8").replace(/@charset[^;]+;/g, "") + "\n";
+  } else if (href) fonts.add(href.startsWith("//") ? "https:" + href : href);
+}
+const onBody = new Set(bodyClass.split(/\s+/));
+const scope = (sel) => {
+  let v = sel.trim().replace(/^(?:html|:root)(?:[.[][^\s>+~]*)?(?=\s+\S)/, "").trim();
+  if (/^(html|:root)\b/.test(v)) return v.replace(/^(html|:root)/, ".uk-body");
+  if (/^body(?![\w-])/.test(v)) return v.replace(/^body/, ".uk-body");
+  const first = v.match(/^(?:\.[\w-]+(?:\\.[\w-]+)*)+/);
+  if (first && first[0].replace(/\\/g, "").match(/[^.]+(?:\.\d[^.]*)*/g).every((c) => onBody.has(c))) return ".uk-body" + v;
+  return ".uk-body " + v;
+};
+const tree = postcss.parse(css);
+tree.walkAtRules("import", (r) => { const u = r.params.match(/https?:[^"')]+/); if (u) fonts.add(u[0]); r.remove(); });
+tree.walkRules((r) => {
+  if (r.parent?.type === "atrule" && /keyframes$/i.test(r.parent.name)) return;
+  r.selectors = r.selectors.map(scope);
+});
+// Drop rules for classes that neither the sections nor the theme scripts ever use.
+const used = content + bodyClass + scripts.map((x) => x.code ?? (x.src.startsWith("/uk/") && fs.existsSync("public" + x.src) ? fs.readFileSync("public" + x.src, "utf8") : "")).join("\n");
+tree.walkRules((r) => {
+  if (r.parent?.type === "atrule" && /keyframes$/i.test(r.parent.name)) return;
+  const keep = r.selectors.filter((sel) => (sel.replace(/:not\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "").match(/\.-?[_a-zA-Z][\w-]*/g) || []).every((c) => c === ".uk-body" || used.includes(c.slice(1))));
+  if (keep.length) r.selectors = keep; else r.remove();
+});
+tree.walkAtRules((r) => { if (/^(media|supports)$/.test(r.name) && !r.nodes?.length) r.remove(); });
+css = tree.toString();
+fs.writeFileSync("public/uk/home.css", css);
+
+const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+fs.writeFileSync("src/data/uk-home.json", JSON.stringify({ title, description, bodyClass, fonts: [...fonts], html: content, scripts }));
+console.log("assets:", assets.size, "| sections:", content.length, "| css:", css.length, "| scripts:", scripts.length);

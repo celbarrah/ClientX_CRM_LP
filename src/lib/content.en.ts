@@ -22,7 +22,7 @@ export const NAV: C<"NAV"> = [
   { label: "Sectors", href: "/secteurs" },
   { label: "Use cases", href: "/cas-d-usage" },
   { label: "AI agents", href: "/agents-ia" },
-  { label: "CAC calculator", href: "/calculateur-roi" },
+  { label: "Website plan", href: "https://site.clientx.ai" },
   { label: "Plan 2027", href: "/plan-2027" },
   { label: "Blog", href: "/en/blog" },
   { label: "Partners", href: "/en/partners" },

@@ -1,3 +1,4 @@
+import { PlanCtas } from "@/components/PlanCtas";
 import type { Metadata } from "next";
 import { SitePage } from "@/components/site/Page";
 import { CloneSections } from "@/components/site/Clone";
@@ -30,7 +31,7 @@ export default function Page() {
               <figcaption className="mt-2 text-sm text-muted">Joris Blot, co-fondateur de ClientX</figcaption>
             </figure>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button href="/reserver" size="lg">Réserver mon créneau</Button>
+              <PlanCtas />
               <Button href="/cas-d-usage" size="lg" variant="ghost" icon={false}>Voir nos cas d’usage</Button>
             </div>
           </div>
