@@ -19,20 +19,23 @@
 /* Pillar stack (theme effect: click a panel to open it). A closed panel shows its right half only,
    which cut the text mid-word: replace the cut text with the panel's name in that half. */
 @media (min-width: 769px) {
-  .uk-body .horizontal-accordion-item { position: relative; }
-  .uk-body .horizontal-accordion-item .accordion-body :is(h3, h6, p, ul, .vc_separator) { transition: opacity .35s; }
-  .uk-body .horizontal-accordion-item:not(.active) { cursor: pointer; }
-  .uk-body .horizontal-accordion-item:not(.active) .accordion-body :is(h3, h6, p, ul, .vc_separator) { opacity: 0; }
-  .uk-body .horizontal-accordion-item::before,
-  .uk-body .horizontal-accordion-item::after { position: absolute; left: 50%; width: 50%; box-sizing: border-box; padding: 0 28px; z-index: 2; opacity: 0; pointer-events: none; transition: opacity .35s; color: #111013; }
-  .uk-body .horizontal-accordion-item::before { content: attr(data-uk-label); top: 72px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #7d7b7b; }
-  .uk-body .horizontal-accordion-item::after { content: attr(data-uk-title) "\A\A+"; white-space: pre-line; top: 100px; font-size: clamp(1.25rem, 1.7vw, 1.7rem); font-weight: 600; line-height: 1.25; }
-  .uk-body .horizontal-accordion-item:not(.active)::before,
-  .uk-body .horizontal-accordion-item:not(.active)::after { opacity: 1; }
+  .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item { position: relative; }
+  .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item .accordion-body :is(h3, h6, p, ul, .vc_separator) { transition: opacity .35s; }
+  .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item:not(.active) { cursor: pointer; }
+  .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item:not(.active) .accordion-body :is(h3, h6, p, ul, .vc_separator) { opacity: 0; }
+  .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item::before,
+  .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item::after { position: absolute; left: 50%; width: 50%; box-sizing: border-box; padding: 0 clamp(16px, 2vw, 28px); z-index: 2; opacity: 0; pointer-events: none; transition: opacity .35s; color: #111013; }
+  .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item::before { content: attr(data-uk-label); top: 72px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #7d7b7b; }
+  .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item::after { content: attr(data-uk-title) "\A\A+"; white-space: pre-line; top: 100px; font-size: clamp(1.02rem, 1.7vw, 1.7rem); font-weight: 600; line-height: 1.25; }
+  .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item:not(.active)::before,
+  .uk-body .horizontal-accordion:has(> .active) .horizontal-accordion-item:not(.active)::after { opacity: 1; }
 }
 
 /* Phones only: a calmer hero headline and section headings. */
 @media (max-width: 767px) {
+  .uk-body .uk-ctas { margin-top: 14px; }
   .uk-body .clb__heading h1.title { font-size: 1.45rem !important; line-height: 1.25 !important; }
   .uk-body [data-uk-cap].title { font-size: 1.6rem !important; line-height: 1.2 !important; }
+  .uk-body h2.title { font-size: 1.45rem !important; line-height: 1.25 !important; }
+  .uk-body h3.title, .uk-body h4.title { font-size: 1.18rem !important; line-height: 1.3 !important; }
 }
