@@ -1,6 +1,7 @@
 import fr from "@/data/uk-home.json";
 import en from "@/data/uk-home.en.json";
 import { Header } from "@/components/Header";
+import { HomeHero } from "@/components/HomeHero";
 import { HomeCta } from "@/components/HomeCta";
 import { Footer } from "@/components/Footer";
 import { UkScripts } from "@/components/UkScripts";
@@ -17,6 +18,7 @@ export function UkHome({ lang }: { lang: Lang }) {
       {home.fonts.map((href) => <link key={href} rel="stylesheet" href={href} precedence="default" />)}
       <link rel="stylesheet" href="/uk/home.css" precedence="default" />
       <Header home={false} lang={lang} />
+      <HomeHero lang={lang} />
       <div className={`uk-body ${home.bodyClass}`} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: home.html }} />
       <HomeCta lang={lang} />
       <Footer lang={lang} />

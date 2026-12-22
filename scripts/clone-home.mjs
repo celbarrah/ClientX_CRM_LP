@@ -180,6 +180,14 @@ content = content.replace(/<a\b[^>]*href="\/(?:plan-2027|reserver)"[^>]*class="[
 });
 content = content.replace(/href="\/reserver"/g, 'href="/plan-2027"');
 
+// The hero is this site's own component (src/components/HomeHero.tsx).
+{
+  const at = content.indexOf('id="hero_section"');
+  const i = content.lastIndexOf("<section", at);
+  if (at < 0 || i < 0) throw new Error("hero section not found");
+  content = content.replace(element(content, i, "section"), "");
+}
+
 // The closing call to action is this site's own component (src/components/HomeCta.tsx).
 {
   const at = content.indexOf("Co-créons");

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { pathIn, type Lang } from "@/lib/lang";
+import { langCookie, pathIn, type Lang } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 
 const LANGS: Lang[] = ["fr", "en"];
