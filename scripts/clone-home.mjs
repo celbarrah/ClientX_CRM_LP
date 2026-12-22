@@ -106,7 +106,10 @@ const grab = (text) => text.replace(/(?:https:)?(\\?\/\\?\/)clientx\.uk((?:\\?\/
 html = grab(html);
 // Home canonical / social URLs point to this site.
 const site = (env.NEXT_PUBLIC_SITE_URL || "https://clientx.ai").replace(/\/$/, "");
-html = html.replace(/(<link rel="canonical" href=|<meta property="og:url" content=)"https:\/\/clientx\.uk\/"/g, `$1"${site}/"`);
+html = html.replace(/(<link rel=["\x27]canonical["\x27] href=|<meta property=["\x27]og:url["\x27] content=)(["\x27])[^"\x27]*\2/g, `$1"${site}/"`);
+
+// The original still carries its old staging domain in the structured data.
+html = html.replace(/slateblue-finch-688409\.hostingersite\.com/g, new URL(site).host);
 
 async function save(url) {
   const file = path.join("public", local(url));
