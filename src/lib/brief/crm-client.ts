@@ -13,7 +13,7 @@ export interface CrmApiError extends Error {
 
 export function getCrmPrivateKey(): string {
   // The brief's CRM location is the Morocco sub-account.
-  const key = ENV["CRM_PRIVATE_KEY"] || ENV["GHL_PRIVATE_INTEGRATION_KEY_MA"];
+  const key = ENV["CRM_PRIVATE_KEY"] || ENV["GHL_PRIVATE_INTEGRATION_KEY_MA"] || ENV["GHL_TOKEN"];
   if (!key) throw new Error("GHL_PRIVATE_INTEGRATION_KEY_MA manquant");
   return key;
 }
