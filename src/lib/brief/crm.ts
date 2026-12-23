@@ -36,6 +36,7 @@ const STEP_ONE_FIELDS: FieldName[] = [
   "utm_medium",
   "utm_term",
   "utm_source",
+  "click_id",
 ];
 
 const BRIEF_FIELDS: FieldName[] = [
@@ -58,6 +59,7 @@ const BRIEF_FIELDS: FieldName[] = [
   "utm_medium",
   "utm_term",
   "utm_source",
+  "click_id",
 ];
 
 type CustomField = { id: string; value: unknown; fieldValue: unknown };
@@ -68,6 +70,7 @@ function textCustomFields(
   names: FieldName[],
 ): CustomField[] {
   const out: CustomField[] = [];
+  payload = { ...payload, click_id: payload["gclid"] || payload["fbclid"] || "" };
   for (const name of names) {
     const id = ids[name];
     const value = payload[name];

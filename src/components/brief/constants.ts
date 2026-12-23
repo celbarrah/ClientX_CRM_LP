@@ -19,6 +19,8 @@ export interface BriefInitial {
   utm_medium?: string | undefined;
   utm_term?: string | undefined;
   utm_source?: string | undefined;
+  gclid?: string | undefined;
+  fbclid?: string | undefined;
 }
 
 export interface BriefData {
@@ -252,6 +254,8 @@ export function buildPayload(data: BriefData, initial: BriefInitial) {
     utm_medium: initial.utm_medium?.trim() ?? "",
     utm_term: initial.utm_term?.trim() ?? "",
     utm_source: initial.utm_source?.trim() ?? "",
+    gclid: initial.gclid?.trim() ?? "",
+    fbclid: initial.fbclid?.trim() ?? "",
   };
 }
 
@@ -283,5 +287,7 @@ export function buildStepOnePayload(data: BriefData, initial: BriefInitial) {
     utm_medium: initial.utm_medium?.trim() ?? "",
     utm_term: initial.utm_term?.trim() ?? "",
     utm_source: initial.utm_source?.trim() ?? "",
+    gclid: initial.gclid?.trim() ?? "",
+    fbclid: initial.fbclid?.trim() ?? "",
   };
 }

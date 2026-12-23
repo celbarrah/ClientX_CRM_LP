@@ -27,6 +27,7 @@ export const FIELD_KEYS = {
   utm_medium: "contactutm_medium",
   utm_term: "utm_term",
   utm_source: "utm_source",
+  click_id: "fb_gclid",
 } as const;
 
 export type FieldName = keyof typeof FIELD_KEYS;

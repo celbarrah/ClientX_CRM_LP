@@ -99,6 +99,8 @@ export async function pushBriefToSheet(input: SheetLeadInput): Promise<SheetWrit
     utm_term: p["utm_term"] ?? "",
     utm_adset: p["utm_adset"] ?? "",
     utm_id: p["utm_id"] ?? "",
+    gclid: p["gclid"] ?? "",
+    fbclid: p["fbclid"] ?? "",
     page: p["page"] ?? "",
     referrer: p["referrer"] ?? "",
   };

@@ -26,4 +26,5 @@ export const CF = {
   utm_medium: "contactutm_medium",
   utm_term: "utm_term",
   utm_source: "utm_source",
+  click_id: "", // resolved by its key (fb_gclid)
 } as const;
