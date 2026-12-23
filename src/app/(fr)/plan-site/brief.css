@@ -1,0 +1,130 @@
+/* Website brief (/plan-site). In the components layer so Tailwind utilities (hidden, sm:…) still win. */
+@layer components {
+  /* ClientX Architectural Canvas & Micro-grid */
+  .clientx-canvas {
+    background-color: #fafaf8;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 50% -10%, rgba(50, 220, 50, 0.08), transparent 70%),
+      radial-gradient(rgba(14, 16, 19, 0.065) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      24px 24px;
+  }
+
+  /* ClientX Double Bezel Card */
+  .clientx-outer-card {
+    border-radius: 1.75rem;
+    background-color: #ffffff;
+    border: 1px solid rgba(14, 16, 19, 0.09);
+    padding: 0.375rem;
+    box-shadow:
+      0 25px 60px -15px rgba(14, 16, 19, 0.07),
+      0 1px 2px rgba(14, 16, 19, 0.04);
+  }
+
+  .clientx-inner-card {
+    border-radius: 1.4rem;
+    background-color: #fafaf8;
+    border: 1px solid rgba(14, 16, 19, 0.06);
+  }
+
+  /* ClientX Highlighter Marker */
+  .clientx-marker {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.2em;
+  }
+  .clientx-marker::before {
+    content: "";
+    position: absolute;
+    inset: 0.1em 0;
+    background-color: rgba(50, 220, 50, 0.3);
+    border: 1px solid rgba(50, 220, 50, 0.6);
+    border-radius: 0.2rem;
+    transform: rotate(-1deg);
+    z-index: 0;
+  }
+  .clientx-marker > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ClientX Sticker Pill */
+  .clientx-sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+    border-radius: 9999px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    background-color: #32dc32;
+    color: #0e1013;
+    transform: rotate(-6deg);
+    box-shadow: 0 4px 14px -2px rgba(50, 220, 50, 0.45);
+  }
+
+  /* ClientX Button Glow */
+  .clientx-glow-button {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .clientx-glow-button:hover {
+    box-shadow: 0 10px 30px -5px rgba(50, 220, 50, 0.35);
+    transform: translateY(-1px);
+  }
+  .clientx-glow-button:active {
+    transform: translateY(0);
+  }
+
+  /* Brief form check animations */
+  @keyframes brief-check {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes brief-circle {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes brief-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .brief-fade-up {
+    opacity: 0;
+    animation: brief-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .brief-circle {
+    animation: brief-circle 0.4s ease forwards;
+  }
+
+  .brief-ring {
+    stroke-dasharray: 151;
+    stroke-dashoffset: 151;
+    animation: brief-check 0.6s ease forwards;
+  }
+
+  .brief-check {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: brief-check 0.6s 0.25s ease forwards;
+  }
+}

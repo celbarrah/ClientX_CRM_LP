@@ -6,6 +6,11 @@
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
   --color-brand: #32dc32;
+  /* Website brief (/plan-site) colour names */
+  --color-primary: #32dc32;
+  --color-foreground: #0e1013;
+  --color-muted-foreground: #5b5f66;
+  --color-destructive: #dc2626;
   --color-brand-deep: #16a34a;
   --color-brand-soft: #e8f9e8;
   --color-ink: #0a0a0a;

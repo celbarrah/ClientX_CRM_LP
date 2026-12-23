@@ -176,7 +176,7 @@ content = '<div id="page" class="site">' + content + "</div>";
 content = content.replace(/<a\b[^>]*href="\/(?:plan-2027|reserver)"[^>]*class="[^"]*\bbutton\b[\s\S]*?<\/a>/g, (a) => {
   const label = (to) => a.replace(/Votre plan marketing offert/i, to);
   return '<span class="uk-ctas">' + label("Mon Plan 2027").replace(/href="[^"]*"/, 'href="/plan-2027"') +
-    label("Mon plan site").replace(/href="[^"]*"/, 'href="https://site.clientx.ai"').replace(/\sid="[^"]*"/, "").replace('class="', 'class="uk-cta-alt ') + "</span>";
+    label("Mon plan site").replace(/href="[^"]*"/, 'href="/plan-site"').replace(/\sid="[^"]*"/, "").replace('class="', 'class="uk-cta-alt ') + "</span>";
 });
 content = content.replace(/href="\/reserver"/g, 'href="/plan-2027"');
 

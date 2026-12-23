@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui";
 import type { Lang } from "@/lib/lang";
 
-export const PLAN_SITE_URL = "https://site.clientx.ai";
+export const PLAN_SITE_URL = "/plan-site";
 
 const T = { fr: ["Mon Plan 2027", "Mon plan site"], en: ["My 2027 plan", "My website plan"] } as const;
 
