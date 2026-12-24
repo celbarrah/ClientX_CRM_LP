@@ -16,7 +16,7 @@ const STEPS = [
 
 export default function RendezVousMerci() {
   return (
-    <main className="relative isolate overflow-hidden pb-24 pt-16 sm:pt-24">
+    <main className="relative isolate overflow-hidden pb-24 pt-32 sm:pt-40">
       <div className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]" />
       <div className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[560px] w-[1000px] max-w-[170vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(50_220_50/0.3),transparent)]" />
       <div className="container-x flex flex-col items-center text-center">

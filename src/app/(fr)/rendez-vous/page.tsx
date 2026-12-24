@@ -39,7 +39,7 @@ const FAQ = [
 export default function RendezVous() {
   return (
     <main>
-      <section className="relative isolate overflow-hidden pb-16 pt-8 sm:pt-9">
+      <section className="relative isolate overflow-hidden pb-16 pt-28 sm:pt-32">
         <div className="absolute inset-0 -z-10 bg-paper [mask-image:radial-gradient(ellipse_75%_55%_at_50%_0%,black,transparent)]" />
         <div className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[520px] w-[1000px] max-w-[170vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(50_220_50/0.28),transparent)]" />
         <div className="container-x flex flex-col items-center text-center">
@@ -56,7 +56,7 @@ export default function RendezVous() {
             ))}
           </ul>
         </div>
-        <div id="calendrier" className="container-x mt-6 scroll-mt-4">
+        <div id="calendrier" className="container-x mt-6 scroll-mt-24">
           <div className="mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-line bg-white p-2 shadow-float sm:p-3">
             <BookingCalendar />
           </div>
