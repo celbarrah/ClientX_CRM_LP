@@ -11,7 +11,7 @@ export function PlanCtas({ dark = false, lang = "fr", full = false }: { dark?: b
   const wide = full ? "w-full " : "";
   return (
     <>
-      <Button href="/plan-2027" variant={dark ? "brand" : "dark"} size="lg" className={wide}>{plan}</Button>
+      <Button href="/rendez-vous" variant={dark ? "brand" : "dark"} size="lg" className={wide}>{plan}</Button>
       <Button href={PLAN_SITE_URL} variant={dark ? "light" : "ghost"} size="lg" className={wide + (dark ? "!bg-white/10 !text-white hover:!bg-white/15" : "")}>{site}</Button>
     </>
   );

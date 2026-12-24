@@ -21,7 +21,7 @@ const isGTM = GOOGLE_TAG_ID?.startsWith("GTM-");
 export function Analytics() {
   // The two landing funnels run their own Tag Manager container (GTM-WGJ3SDLL, see FunnelTags): the site container and
   // the site Meta pixels stay off there, as on the former static pages, so no event is counted twice.
-  const funnel = /^\/(reserver|plan-2027|plan-site)(\/|$)/.test(usePathname() ?? "");
+  const funnel = /^\/(reserver|plan-2027|plan-site|rendez-vous)(\/|$)/.test(usePathname() ?? "");
   useEffect(() => {
     captureAttribution();
     captureFunnelAttribution(); // same campaign parameters, kept for the landing funnels (brief webhook payload)

@@ -187,7 +187,7 @@ export function ServiceLayout({ cat, service, index, sections }: { cat: Category
             <Eyebrow>Plan 2027</Eyebrow>
             <h2 className="mt-5 text-balance text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl">Votre plan marketing <Accent>clé en main.</Accent></h2>
             <p className="mt-3 max-w-md text-muted">Commandez votre plan 2027 et recevez un plan d’acquisition prêt à exécuter.</p>
-            <Link href="/plan-2027" className="mt-7 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white">Découvrir le plan <ArrowUpRight className="size-4 text-brand" /></Link>
+            <Link href="/rendez-vous" className="mt-7 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white">Découvrir le plan <ArrowUpRight className="size-4 text-brand" /></Link>
           </div>
         </div>
       </section>

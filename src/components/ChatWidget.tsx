@@ -21,7 +21,7 @@ export function ChatWidget() {
   // The agents page runs its own chat/voice simulators from the same LeadConnector loader: the site bubble stays off there,
   // otherwise the loader starts once with the wrong widget and the demos never open.
   // Also off on the website brief (/plan-site): on phones the bubble covered the form fields.
-  const demoPage = /^\/(agents-ia|plan-site)/.test(pathname ?? "");
+  const demoPage = /^\/(agents-ia|plan-site|rendez-vous)/.test(pathname ?? "");
   useEffect(() => {
     if (!CHAT_ENABLED || demoPage || document.getElementById(SCRIPT_ID)) return;
 

@@ -101,7 +101,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         </nav>
         <div className="flex items-center gap-2">
           <LangSwitch lang={lang} label={UI.langSwitch} className="max-sm:hidden" />
-          <Button href="/plan-2027" className="whitespace-nowrap max-sm:pl-4 max-sm:text-[13px]">
+          <Button href="/rendez-vous" className="whitespace-nowrap max-sm:pl-4 max-sm:text-[13px]">
             <span className="sm:hidden">Plan 2027</span>
             <span className="max-sm:hidden">{lang === "fr" ? "Mon Plan 2027" : "My 2027 Plan"}</span>
           </Button>
@@ -165,7 +165,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         </nav>
         <div className="mt-auto flex flex-col gap-4">
           <div onClick={() => setOpen(false)}>
-            <Button href="/plan-2027" className="w-full justify-center py-4 text-base">
+            <Button href="/rendez-vous" className="w-full justify-center py-4 text-base">
               {lang === "fr" ? "Mon Plan 2027" : "My 2027 Plan"}
             </Button>
           </div>
