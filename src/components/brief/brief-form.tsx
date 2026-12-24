@@ -68,7 +68,6 @@ function triggerStepTracking(stepNumber: number) {
   if (typeof window === "undefined") return;
   const w = window as unknown as {
     dataLayer?: Array<Record<string, unknown>>;
-    gtag?: (...args: unknown[]) => void;
   };
   const eventName = `step${stepNumber}`;
   w.dataLayer = w.dataLayer || [];
@@ -77,12 +76,6 @@ function triggerStepTracking(stepNumber: number) {
     step: stepNumber,
     stepName: STEP_METAS[stepNumber - 1]?.label ?? `Étape ${stepNumber}`,
   });
-  if (typeof w.gtag === "function") {
-    w.gtag("event", eventName, {
-      step_number: stepNumber,
-      step_name: STEP_METAS[stepNumber - 1]?.label ?? `Étape ${stepNumber}`,
-    });
-  }
 }
 
 export function BriefForm({ initial }: { initial: BriefInitial }) {

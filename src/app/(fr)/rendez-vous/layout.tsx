@@ -1,13 +1,11 @@
-import { FunnelTags } from "@/components/funnel/FunnelTags";
 import { A } from "@/components/SmartLink";
 import { Logo } from "@/components/ui";
 import { HeaderCta } from "@/components/booking/HeaderCta";
 
-// Booking landing page: no site menu, one action. Same Tag Manager container as the Plan 2027 funnels.
+// Booking landing page: no site menu, one action.
 export default function BookingLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <FunnelTags />
       <header className="border-b border-line bg-white">
         <div className="container-x flex h-20 items-center justify-between gap-4">
           <A href="/" aria-label="ClientX, accueil"><Logo className="h-7 sm:h-9" /></A>

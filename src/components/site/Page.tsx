@@ -39,7 +39,7 @@ export function PageHero({
 }
 
 /** Closing call-to-action: the demo form on the home page, or the appointment funnel. */
-export function CtaBand({ title = "Parlons de votre", accent = "acquisition", text = "30 minutes avec un consultant ClientX pour identifier où se cachent vos prochains clients." }: { title?: string; accent?: string; text?: string }) {
+export function CtaBand({ title = "Parlons de votre", accent = "acquisition", text = "1 heure avec un consultant ClientX pour identifier où se cachent vos prochains clients." }: { title?: string; accent?: string; text?: string }) {
   return (
     <section className="px-3 pb-6 sm:px-4">
       <div className="grain relative isolate mx-auto max-w-[1600px] overflow-hidden rounded-[2.5rem] bg-ink px-6 py-16 text-center text-white sm:py-24">

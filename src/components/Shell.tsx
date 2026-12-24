@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { Analytics, GtmNoScript } from "@/components/Analytics";
+import { Analytics } from "@/components/Analytics";
 import { ChatWidget } from "@/components/ChatWidget";
 import { copy, type Lang } from "@/lib/i18n";
 import "@/app/globals.css";
@@ -19,6 +19,10 @@ const instrument = Instrument_Serif({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://clientx.ai";
 
+const GTM_ID = "GTM-M7BQ7HH2";
+// The "gtm.js" start event is what makes the container's page view triggers fire.
+const GTM_START = `window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`;
+
 export function siteMetadata(lang: Lang): Metadata {
   const m = copy(lang).UI.meta;
   return {
@@ -33,8 +37,12 @@ export function siteMetadata(lang: Lang): Metadata {
 export function Shell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
     <html lang={lang} data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+      <head>
+        {/* The only tracking tag of the site: everything else is configured inside this Tag Manager container. */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: GTM_START }} />
+      </head>
       <body>
-        <GtmNoScript />
         {children}
         <Analytics />
         <ChatWidget />

@@ -178,7 +178,7 @@ export function ServiceLayout({ cat, service, index, sections }: { cat: Category
         </Link>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <div className="grain relative isolate overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:p-10">
-            <Eyebrow dark>Gratuit · 30 min</Eyebrow>
+            <Eyebrow dark>Gratuit · 1 h</Eyebrow>
             <h2 className="mt-5 text-balance text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl">Parlons de votre <Accent dark>acquisition.</Accent></h2>
             <p className="mt-3 max-w-md text-white/60">Un expert ClientX analyse votre situation et vous propose un plan d’action chiffré.</p>
             <div className="mt-7"><div className="flex flex-wrap gap-3"><PlanCtas dark /></div></div>
@@ -186,8 +186,8 @@ export function ServiceLayout({ cat, service, index, sections }: { cat: Category
           <div className="relative overflow-hidden rounded-[2rem] border border-line bg-brand-soft p-8 sm:p-10">
             <Eyebrow>Plan 2027</Eyebrow>
             <h2 className="mt-5 text-balance text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl">Votre plan marketing <Accent>clé en main.</Accent></h2>
-            <p className="mt-3 max-w-md text-muted">Commandez votre plan 2027 et recevez un plan d’acquisition prêt à exécuter.</p>
-            <Link href="/plan-2027" className="mt-7 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white">Découvrir le plan <ArrowUpRight className="size-4 text-brand" /></Link>
+            <p className="mt-3 max-w-md text-muted">Répondez à notre brief, puis choisissez votre créneau avec un consultant.</p>
+            <Link href="/reserver#brief" className="mt-7 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white">Préparer mon plan <ArrowUpRight className="size-4 text-brand" /></Link>
           </div>
         </div>
       </section>

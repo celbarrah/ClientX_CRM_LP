@@ -34,11 +34,11 @@ npm run build && npm start   # production
 
 **Attribution** : `utm_source, utm_medium, utm_campaign, utm_term, utm_content, utm_id, gclid, gbraid, wbraid, fbclid, msclkid, ttclid` + `landing_page`, `referrer`, `fbp`/`fbc`. Conservés pour la session (le visiteur peut naviguer avant de convertir).
 
-**Événements formulaire** : `form_step_complete` (dataLayer / Google) et `FormStepComplete` (Meta, événement personnalisé) à chaque étape validée — paramètres `form_name`, `form_step` (1 ou 2), `form_step_name` (`coordonnees`, `entreprise`), `form_total_steps`. Une seule fois par étape, aucune donnée personnelle. Puis `generate_lead` / `Lead` sur `/merci`.
+**Événements formulaire** : `form_step_complete` (dataLayer / Google) à chaque étape validée — paramètres `form_name`, `form_step` (1 ou 2), `form_step_name` (`coordonnees`, `entreprise`), `form_total_steps`. Une seule fois par étape, aucune donnée personnelle. Puis `generate_lead` / `Lead` sur `/merci`.
 
 **Chat** : bulle LeadConnector via `NEXT_PUBLIC_CHAT_WIDGET_ID` (global) et `NEXT_PUBLIC_CHAT_WIDGET_ID_MA` (visiteurs au Maroc, détectés par IP). Chargée à la première interaction ou après 3,5 s pour ne pas ralentir l'affichage. Laisser vide pour désactiver.
 
-**Tracking** : `NEXT_PUBLIC_GOOGLE_TAG_ID` accepte un ID GTM (`GTM-…`) ou un Google tag (`G-…` / `AW-…`). `NEXT_PUBLIC_META_PIXEL_ID` charge le Pixel (PageView + Lead). Les variables `NEXT_PUBLIC_*` sont lues au build : relancer `npm run build` après modification. Quand le Pixel vient de GTM (`NEXT_PUBLIC_META_PIXEL_ID` vide), le site n'appelle jamais `fbq` lui-même : GTM gère seul les événements Meta à partir du dataLayer (sinon chaque Lead est compté deux fois).
+**Tracking** : un seul tag dans le `<head>`, le conteneur Google Tag Manager `GTM-M7BQ7HH2` (`src/components/Shell.tsx`). Aucun pixel ni tag de conversion dans le code : ils se configurent dans ce conteneur à partir des événements du dataLayer.
 
 **Tarifs** : prix en € pour tous ; les visiteurs détectés au Maroc (IP via `/api/geo` : en-tête Netlify `x-nf-geo`, Vercel `x-vercel-ip-country` ou Cloudflare `cf-ipcountry`) voient les prix MAD par défaut et un sélecteur €/MAD. Prix dans `PRICING` (`content.ts`). Test : ajouter `?pays=MA` ou `?pays=FR` à l'URL.
 

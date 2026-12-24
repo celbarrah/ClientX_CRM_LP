@@ -27,7 +27,7 @@ export const NAV = [
   { label: "Cas d'usage", href: "/cas-d-usage" },
   { label: "Agents IA", href: "/agents-ia" },
   { label: "Plan site", href: "/plan-site" },
-  { label: "Plan 2027", href: "/plan-2027" },
+  { label: "Plan 2027", href: "/reserver#brief" },
   { label: "Blog", href: "/blog" },
   { label: "Partenaires", href: "/partenaires" },
 ];

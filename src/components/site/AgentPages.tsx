@@ -111,12 +111,12 @@ function Closing() {
   return (
     <section className="container-x py-16 sm:py-24">
       <div className="grid gap-4 md:grid-cols-2">
-        <Link href="/reserver" className="group flex items-center justify-between gap-4 rounded-[2rem] bg-ink p-8 text-white sm:p-10">
-          <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand">Gratuit · 30 min</span><span className="mt-2 block text-2xl font-semibold tracking-tight sm:text-3xl">Réserver mon créneau avec un expert</span></span>
+        <Link href="/rendez-vous" className="group flex items-center justify-between gap-4 rounded-[2rem] bg-ink p-8 text-white sm:p-10">
+          <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand">Gratuit · 1 h</span><span className="mt-2 block text-2xl font-semibold tracking-tight sm:text-3xl">Réservez votre rendez-vous</span></span>
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand text-ink transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" /></span>
         </Link>
-        <Link href="/plan-2027" className="group flex items-center justify-between gap-4 rounded-[2rem] border border-line-strong p-8 sm:p-10">
-          <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Plan 2027</span><span className="mt-2 block text-2xl font-semibold tracking-tight sm:text-3xl">Commander mon plan marketing</span></span>
+        <Link href="/reserver#brief" className="group flex items-center justify-between gap-4 rounded-[2rem] border border-line-strong p-8 sm:p-10">
+          <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Plan 2027</span><span className="mt-2 block text-2xl font-semibold tracking-tight sm:text-3xl">Préparer mon plan 2027</span></span>
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-brand transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" /></span>
         </Link>
       </div>

@@ -80,12 +80,12 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
                       ))}
                     </div>
                     <div className="mt-2 grid gap-2 md:grid-cols-2">
-                      <A href="/reserver" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] bg-ink p-5 text-white">
-                        <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand">{lang === "en" ? "Free" : "Gratuit"}</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">{lang === "en" ? "Book a slot with an expert" : "Réserver mon créneau avec un expert"}</span></span>
+                      <A href="/rendez-vous" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] bg-ink p-5 text-white">
+                        <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand">{lang === "en" ? "Free" : "Gratuit"}</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">{lang === "en" ? "Book your appointment" : "Réservez votre rendez-vous"}</span></span>
                         <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-ink transition-transform group-hover:translate-x-1">→</span>
                       </A>
-                      <A href="/plan-2027" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] border border-line bg-white p-5">
-                        <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Plan 2027</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">{lang === "en" ? "Order my marketing plan" : "Commander mon plan marketing"}</span></span>
+                      <A href="/reserver#brief" onClick={() => setMega(false)} className="group flex items-center justify-between gap-4 rounded-[1.5rem] border border-line bg-white p-5">
+                        <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Plan 2027</span><span className="mt-1 block text-[17px] font-semibold tracking-tight">{lang === "en" ? "Prepare my 2027 plan" : "Préparer mon plan 2027"}</span></span>
                         <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-brand transition-transform group-hover:translate-x-1">→</span>
                       </A>
                     </div>
@@ -102,8 +102,8 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         <div className="flex items-center gap-2">
           <LangSwitch lang={lang} label={UI.langSwitch} className="max-sm:hidden" />
           <Button href="/rendez-vous" className="whitespace-nowrap max-sm:pl-4 max-sm:text-[13px]">
-            <span className="sm:hidden">Plan 2027</span>
-            <span className="max-sm:hidden">{lang === "fr" ? "Mon Plan 2027" : "My 2027 Plan"}</span>
+            <span className="sm:hidden">{lang === "fr" ? "Réserver" : "Book"}</span>
+            <span className="max-sm:hidden">{lang === "fr" ? "Réservez votre rendez-vous" : "Book your appointment"}</span>
           </Button>
           <button
             type="button"
@@ -166,7 +166,7 @@ export function Header({ home = true, lang = "fr" }: { home?: boolean; lang?: La
         <div className="mt-auto flex flex-col gap-4">
           <div onClick={() => setOpen(false)}>
             <Button href="/rendez-vous" className="w-full justify-center py-4 text-base">
-              {lang === "fr" ? "Mon Plan 2027" : "My 2027 Plan"}
+              {lang === "fr" ? "Réservez votre rendez-vous" : "Book your appointment"}
             </Button>
           </div>
           <div className="flex justify-center">

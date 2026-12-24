@@ -94,7 +94,7 @@ export function BlogArticle({ p, lang = "fr" }: { p: Post; lang?: "fr" | "en" })
           {more.map((x) => <LinkCard key={x.slug} href={`${base}/${x.slug}`} kicker={x.cat} title={x.title} text={x.excerpt} meta={fmtDate(x.date, lang)} img={x.img} />)}
         </div>
       </section>
-      <CtaBand {...(lang === "en" ? { title: "Let’s talk about your", accent: "acquisition", text: "30 minutes with a ClientX consultant to find where your next customers are hiding." } : {})} />
+      <CtaBand {...(lang === "en" ? { title: "Let’s talk about your", accent: "acquisition", text: "One hour with a ClientX consultant to find where your next customers are hiding." } : {})} />
     </SitePage>
   );
 }

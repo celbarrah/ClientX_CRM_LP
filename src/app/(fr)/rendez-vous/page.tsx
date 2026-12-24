@@ -91,7 +91,7 @@ export default function RendezVous() {
               </li>
             ))}
           </ol>
-          <div className="mt-12 flex justify-center"><Button href="#calendrier" variant="brand" size="lg">Réserver maintenant</Button></div>
+          <div className="mt-12 flex justify-center"><Button href="#calendrier" variant="brand" size="lg">Réservez votre rendez-vous</Button></div>
         </div>
       </section>
 
@@ -100,7 +100,7 @@ export default function RendezVous() {
       <section className="container-x pb-24 text-center">
         <h2 className="mx-auto max-w-3xl text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">Préparez 2027 <Accent>dès maintenant</Accent></h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-muted">Quelques places sont ouvertes chaque semaine.</p>
-        <div className="mt-8 flex justify-center"><Button href="#calendrier" size="lg">Réserver maintenant</Button></div>
+        <div className="mt-8 flex justify-center"><Button href="#calendrier" size="lg">Réservez votre rendez-vous</Button></div>
       </section>
 
       <StickyBook />
