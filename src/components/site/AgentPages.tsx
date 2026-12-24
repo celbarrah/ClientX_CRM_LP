@@ -115,7 +115,7 @@ function Closing() {
           <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand">Gratuit · 30 min</span><span className="mt-2 block text-2xl font-semibold tracking-tight sm:text-3xl">Réserver mon créneau avec un expert</span></span>
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand text-ink transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" /></span>
         </Link>
-        <Link href="/rendez-vous" className="group flex items-center justify-between gap-4 rounded-[2rem] border border-line-strong p-8 sm:p-10">
+        <Link href="/plan-2027" className="group flex items-center justify-between gap-4 rounded-[2rem] border border-line-strong p-8 sm:p-10">
           <span><span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brand-deep">Plan 2027</span><span className="mt-2 block text-2xl font-semibold tracking-tight sm:text-3xl">Commander mon plan marketing</span></span>
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-brand transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" /></span>
         </Link>

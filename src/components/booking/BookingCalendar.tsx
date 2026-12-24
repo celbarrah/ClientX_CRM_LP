@@ -19,10 +19,11 @@ export function BookingCalendar() {
     // Also in this page's own address: the CRM embed script (form_embed.js) copies the page's query string into the calendar.
     const own = new URLSearchParams(location.search);
     q.forEach((v, k) => { if (!own.has(k)) own.set(k, v); });
-    if (own.size) history.replaceState(null, "", location.pathname + "?" + own.toString() + location.hash);
+    if (own.toString()) history.replaceState(null, "", location.pathname + "?" + own.toString() + location.hash);
 
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setFrame({ src: CALENDAR + (q.size ? "?" + q.toString() : ""), id: CALENDAR.split("/").pop()! + "_" + Date.now() });
+    const query = q.toString();
+    setFrame({ src: CALENDAR + (query ? "?" + query : ""), id: CALENDAR.split("/").pop()! + "_" + Date.now() });
     const script = document.createElement("script");
     script.src = new URL(CALENDAR).origin + "/js/form_embed.js";
     document.body.appendChild(script);
